@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>托福每日作业 · 吴国易 · 2026-12-18</title>
+<script>document.documentElement.classList.add('js-enabled');</script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --text: #111827;
+    --muted: #4b5563;
+    --subtle: #6b7280;
+    --border: #e5e7eb;
+    --speaking: #0f766e;
+    --writing: #3730a3;
+    --listening: #1d4ed8;
+    --reading: #047857;
+    --ok-bg: #ecfdf5;
+    --ok-text: #065f46;
+    --err-bg: #fef2f2;
+    --err-text: #991b1b;
+    --warn-bg: #fffbeb;
+    --warn-text: #92400e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 20px 14px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+  }
+  .topbar {
+    padding: 20px 28px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .topbar-meta {
+    font-size: 13.5px;
+    color: var(--muted);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .nojs-banner {
+    padding: 9px 28px;
+    background: #f0fdf4;
+    border-bottom: 1px solid #bbf7d0;
+    font-size: 12.5px;
+    color: #166534;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .js-enabled .nojs-banner { display: none; }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    gap: 4px;
+    padding: 0 24px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    padding: 13px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--subtle);
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .js-enabled .tab-btn.active { color: var(--text); }
+  .js-enabled .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 2.5px;
+    border-radius: 2px 2px 0 0;
+    background: var(--tab-color, var(--text));
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-speaking { background: var(--speaking); }
+  .dot-writing { background: var(--writing); }
+  .dot-listening { background: var(--listening); }
+  .dot-reading { background: var(--reading); }
+
+  /* Progressive enhancement: No-JS shows all vertically; JS switches tabs */
+  .panel {
+    display: block;
+    padding: 26px 28px 34px;
+    scroll-margin-top: 52px;
+  }
+  .panel + .panel { border-top: 8px solid var(--bg); }
+  .js-enabled .panel { display: none; border-top: none; }
+  .js-enabled .panel.active { display: block; }
+
+  .panel-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--banner-accent, var(--text));
+  }
+  .panel-banner-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .panel-top-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--subtle);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .panel-top-link:hover { color: var(--text); }
+  .js-enabled .panel-banner { display: none; }
+
+  /* Overview */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .ov-card {
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ov-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    border-color: var(--card-accent);
+  }
+  .ov-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ov-subject {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .ov-metric {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--card-accent);
+    line-height: 1.25;
+  }
+  .ov-list {
+    margin: 0;
+    padding-left: 17px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .ov-list li { margin: 3px 0; }
+  .ov-go {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--card-accent);
+  }
+
+  /* Stat strip */
+  .stat-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f9fafb;
+    margin-bottom: 22px;
+  }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-k { font-size: 11.5px; color: var(--subtle); }
+  .stat-v { font-size: 15px; font-weight: 700; color: var(--text); }
+  .accent-speaking { color: var(--speaking); }
+  .accent-writing { color: var(--writing); }
+  .accent-listening { color: var(--listening); }
+  .accent-reading { color: var(--reading); }
+
+  /* Mistake highlight strip */
+  .mistake-banner {
+    padding: 12px 16px;
+    border-radius: 11px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #7f1d1d;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+  .mistake-banner strong { color: #991b1b; }
+
+  .info-banner {
+    padding: 11px 15px;
+    border-radius: 11px;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #312e81;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+
+  .section { margin-bottom: 28px; }
+  .section:last-child { margin-bottom: 0; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+  .section-title::before {
+    content: "";
+    width: 4px;
+    height: 16px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .bar-speaking::before { background: var(--speaking); }
+  .bar-writing::before { background: var(--writing); }
+  .bar-listening::before { background: var(--listening); }
+  .bar-reading::before { background: var(--reading); }
+
+  .sub-heading {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sub-heading:first-of-type { margin-top: 8px; }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: #ffffff;
+    margin-bottom: 12px;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .img-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f9fafb;
+    padding: 12px;
+    text-align: center;
+  }
+  .img-box img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+    margin: 0 auto;
+  }
+  .js-enabled .img-box img { cursor: zoom-in; }
+  .img-box.phone img { max-width: 340px; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+  .pill-err { background: var(--err-bg); color: var(--err-text); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+
+  /* Passage & Cloze styles */
+  .cloze-passage {
+    font-size: 14.5px;
+    line-height: 1.95;
+    color: #1f2937;
+    margin-top: 6px;
+  }
+  .blank-ok {
+    display: inline-block;
+    padding: 0 6px;
+    margin: 0 1px;
+    border-radius: 5px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .blank-err {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 0 7px;
+    margin: 0 2px;
+    border-radius: 6px;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    line-height: 1.55;
+  }
+  .blank-err del {
+    color: #b91c1c;
+    text-decoration-thickness: 1.5px;
+  }
+  .blank-arrow {
+    color: #6b7280;
+    font-size: 12px;
+  }
+  .blank-err strong {
+    color: #065f46;
+    font-weight: 700;
+  }
+
+  /* Tables */
+  .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: #f9fafb;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  tr:last-child td { border-bottom: none; }
+  .col-num { width: 48px; color: var(--subtle); white-space: nowrap; }
+  .col-word { font-weight: 600; }
+  .col-ipa { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  .prep { color: var(--speaking); text-decoration: underline; text-underline-offset: 2px; }
+  .word-ex { font-size: 12px; color: var(--subtle); margin-top: 2px; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #f3f4f6;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.92em;
+    color: #1f2937;
+  }
+  mark {
+    background: #fef08a;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  /* Details */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  details:last-child { margin-bottom: 0; }
+  details summary {
+    padding: 11px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    background: #f9fafb;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after {
+    content: "展开";
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--subtle);
+    flex-shrink: 0;
+  }
+  details[open] summary::after { content: "收起"; }
+  details .details-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+  details .details-body.flush { padding: 0; overflow-x: auto; }
+
+  /* Q cards */
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    background: #ffffff;
+  }
+  .q-card:last-child { margin-bottom: 0; }
+  .q-card.is-ok { border-left: 3.5px solid #059669; }
+  .q-card.is-err { border-left: 3.5px solid #dc2626; }
+  .q-card.is-warn { border-left: 3.5px solid #d97706; }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .q-prompt {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .q-ans { font-size: 14px; margin: 4px 0; }
+  .ans-label { font-size: 12.5px; color: var(--subtle); margin-right: 4px; }
+  .ans-right { color: #065f46; }
+  .q-note {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* Listening */
+  .step-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--listening);
+    margin-bottom: 8px;
+  }
+  .step-text { font-size: 14.5px; color: var(--text); }
+  .step-text ul { margin: 0; padding-left: 18px; }
+  .step-text li { margin: 8px 0; }
+  audio {
+    width: 100%;
+    height: 40px;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .speed-group {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .js-enabled .speed-group { display: inline-flex; }
+  .speed-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .speed-btn.active, .speed-btn:hover {
+    border-color: var(--listening);
+    color: var(--listening);
+    font-weight: 600;
+  }
+  .tree { list-style: none; padding-left: 0; margin: 0; }
+  .tree ul {
+    list-style: none;
+    padding-left: 20px;
+    margin: 5px 0 4px;
+    border-left: 2px solid #dbeafe;
+  }
+  .tree li { margin: 5px 0; font-size: 14px; }
+  .tree-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 5px;
+    background: #eff6ff;
+    color: var(--listening);
+    margin-right: 6px;
+  }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    font-size: 13px;
+  }
+  .mini-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .mini-list li { margin: 5px 0; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 10px; }
+
+  @media (max-width: 680px) {
+    body { padding: 8px 6px 28px; }
+    .topbar { padding: 16px 16px 12px; }
+    .nojs-banner { padding: 8px 16px; }
+    .tabs { padding: 0 10px; }
+    .tab-btn { padding: 11px 12px; font-size: 13.5px; }
+    .panel { padding: 18px 16px 24px; }
+    .overview-grid { grid-template-columns: 1fr; }
+  }
+  .back-index-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #eff6ff;
+  }
+  .back-index-link:hover { background: #dbeafe; }
+</style>
+</head>
+<body>
+<div class="shell" id="top">
+  <header class="topbar">
+    <h1>托福每日作业</h1>
+    <div class="topbar-meta">
+      <a class="back-index-link" href="../">← 全部日期</a>
+      <span>吴国易 (Sam)</span>
+      <span>2026-12-18</span>
+    </div>
+  </header>
+
+  <div class="nojs-banner">
+    <span>微信直读模式：已自动展开全部四科内容，点击上方标签或直接上下滑动即可浏览（如需分页视图或倍速播放，可点右上角用浏览器打开）。</span>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <a class="tab-btn active" href="#panel-overview" data-tab="overview" style="--tab-color:#111827">概览</a>
+    <a class="tab-btn" href="#panel-speaking" data-tab="speaking" style="--tab-color:var(--speaking)"><span class="dot dot-speaking"></span>口语</a>
+    <a class="tab-btn" href="#panel-writing" data-tab="writing" style="--tab-color:var(--writing)"><span class="dot dot-writing"></span>写作</a>
+    <a class="tab-btn" href="#panel-listening" data-tab="listening" style="--tab-color:var(--listening)"><span class="dot dot-listening"></span>听力</a>
+    <a class="tab-btn" href="#panel-reading" data-tab="reading" style="--tab-color:var(--reading)"><span class="dot dot-reading"></span>阅读</a>
+  </nav>
+
+  <main>
+    <div class="panel active" id="panel-overview">
+      <div class="overview-grid">
+        <a class="ov-card" href="#panel-speaking" data-tab-jump="speaking" style="--card-accent:var(--speaking)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-speaking"></span>口语</span>
+            <span class="pill pill-ok">全通关</span>
+          </div>
+          <div class="ov-metric">158 / 150 词</div>
+          <ul class="ov-list">
+            <li>场景：Day 11 · 校园区域与书店 (Campus Areas) 全通关（158/158）</li>
+            <li>范围：#1 classroom – #158 coffee shop（全 6 组 · 含例句）</li>
+            <li>含打卡截图、3 条重点介词搭配与 158 词完整明细</li>
+          </ul>
+          <div class="ov-go">查看口语作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-writing" data-tab-jump="writing" style="--card-accent:var(--writing)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-writing"></span>写作</span>
+            <span class="pill pill-ok">10/10 全对</span>
+          </div>
+          <div class="ov-metric">10 / 10 全对</div>
+          <ul class="ov-list">
+            <li>套题：连词成句-真题-11-260303-简单-综合混合</li>
+            <li>10 题一次性全对，无错题留档</li>
+            <li>按精简错题本规范，全对套题仅作通关记录</li>
+          </ul>
+          <div class="ov-go">查看写作作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-listening" data-tab-jump="listening" style="--card-accent:var(--listening)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-listening"></span>听力</span>
+            <span class="pill pill-warn">3/4 步完成</span>
+          </div>
+          <div class="ov-metric">AT 精听 · Investment</div>
+          <ul class="ov-list">
+            <li>金融投资讲座（00:55）：主旨、框架与 5 句卡点精析</li>
+            <li>卡点词：vehicles / equities / capital appreciation / volatility / diversification</li>
+            <li>附原声材料与带高亮原文（第四遍跟读本次未录）</li>
+          </ul>
+          <div class="ov-go">查看听力作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-reading" data-tab-jump="reading" style="--card-accent:var(--reading)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-reading"></span>阅读</span>
+            <span class="pill pill-warn">TPO 7/10 + 74%</span>
+          </div>
+          <div class="ov-metric">7/10 + 填空 74%</div>
+          <ul class="ov-list">
+            <li>New TPO 7 · 博物馆的起源 单词填空 7/10（02'58"，错 3 空）</li>
+            <li>Study.com Complete the Words 正确率 74%（37/50，5 篇错空 13 处）</li>
+            <li>全部填空原文原位批改、错因复盘与高频表达已附出</li>
+          </ul>
+          <div class="ov-go">查看阅读作业 →</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- ==================== 口语 ==================== -->
+    <div class="panel" id="panel-speaking">
+      <div class="panel-banner" style="--banner-accent:var(--speaking)">
+        <span class="panel-banner-title"><span class="dot dot-speaking"></span>一、口语作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">场景</span><span class="stat-v">Day 11 · 校园区域与书店 (Campus Areas)</span></div>
+        <div class="stat"><span class="stat-k">今日进度</span><span class="stat-v accent-speaking">158 / 150 词</span></div>
+        <div class="stat"><span class="stat-k">本场景累计</span><span class="stat-v">158 / 158 词（全通关）</span></div>
+        <div class="stat"><span class="stat-k">今日范围</span><span class="stat-v">#1 – #158（全 6 组）</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">朗读打卡截图</h2>
+        <div class="img-box phone">
+          <img loading="lazy" class="zoomable" src="assets/img-01-7310884dfb.jpg" alt="口语朗读 Day 11 校园区域与书店 158 词全通关打卡截图" />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">重点介词搭配（全场景 3 条）</h2>
+        <div class="card">
+          <div class="chip-list"><div class='chip'><strong>spine of a book</strong> · 书脊</div><div class='chip'><strong>table of contents</strong> · 目录</div><div class='chip'><strong>out of print</strong> · 绝版</div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">朗读词表（#1 – #158 · 共 158 词）</h2>
+        <details><summary>第 01 组｜校园区域｜Campus Areas (1/2)（#1–#29 · 29 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#1</td><td class='col-word'>classroom</td><td class='col-ipa'>/ˈklæsˌrum/</td><td>教室<div class='word-ex'>💬 The students are sitting quietly in the classroom.</div></td></tr><tr><td class='col-num'>#2</td><td class='col-word'>hallway / corridor</td><td class='col-ipa'>/ˈhɔlˌweɪ / ˈkɔrədɔr/</td><td>走廊<div class='word-ex'>💬 Please walk quietly in the hallway.</div></td></tr><tr><td class='col-num'>#3</td><td class='col-word'>staircase / stairs</td><td class='col-ipa'>/ˈstɛrˌkeɪs / stɛrz/</td><td>楼梯<div class='word-ex'>💬 He ran down the stairs to the playground.</div></td></tr><tr><td class='col-num'>#4</td><td class='col-word'>elevator / lift</td><td class='col-ipa'>/ˈɛləˌveɪtər / lɪft/</td><td>电梯<div class='word-ex'>💬 We took the elevator to the third floor.</div></td></tr><tr><td class='col-num'>#5</td><td class='col-word'>playground</td><td class='col-ipa'>/ˈpleɪˌgraʊnd/</td><td>操场<div class='word-ex'>💬 Children are playing on the playground.</div></td></tr><tr><td class='col-num'>#6</td><td class='col-word'>gym / gymnasium</td><td class='col-ipa'>/ʤɪm / ʤɪmˈneɪziəm/</td><td>体育馆<div class='word-ex'>💬 The PE class is in the gym today.</div></td></tr><tr><td class='col-num'>#7</td><td class='col-word'>sports field</td><td class='col-ipa'>/spɔrts fild/</td><td>运动场<div class='word-ex'>💬 The soccer team is practicing on the sports field.</div></td></tr><tr><td class='col-num'>#8</td><td class='col-word'>soccer field</td><td class='col-ipa'>/ˈsɑkər fild/</td><td>足球场<div class='word-ex'>💬 There is a big soccer field behind the school.</div></td></tr><tr><td class='col-num'>#9</td><td class='col-word'>basketball court</td><td class='col-ipa'>/ˈbæskətˌbɔl kɔrt/</td><td>篮球场<div class='word-ex'>💬 Let’s meet at the basketball court after class.</div></td></tr><tr><td class='col-num'>#10</td><td class='col-word'>track / running track</td><td class='col-ipa'>/træk / ˈrənɪŋ træk/</td><td>跑道<div class='word-ex'>💬 Students jog around the running track every morning.</div></td></tr><tr><td class='col-num'>#11</td><td class='col-word'>swimming pool</td><td class='col-ipa'>/ˈswɪmɪŋ pul/</td><td>游泳池<div class='word-ex'>💬 The swimming team trains at the pool.</div></td></tr><tr><td class='col-num'>#12</td><td class='col-word'>cafeteria / canteen</td><td class='col-ipa'>/ˌkæfəˈtɪriə / kænˈtin/</td><td>食堂<div class='word-ex'>💬 I bought lunch in the cafeteria.</div></td></tr><tr><td class='col-num'>#13</td><td class='col-word'>principal’s office</td><td class='col-ipa'>/ˈprɪnsəpəlz ˈɔfəs/</td><td>校长办公室<div class='word-ex'>💬 She has a meeting in the principal’s office.</div></td></tr><tr><td class='col-num'>#14</td><td class='col-word'>teacher’s office</td><td class='col-ipa'>/ˈtiʧərz ˈɔfəs/</td><td>教师办公室<div class='word-ex'>💬 I need to talk to my teacher in her office.</div></td></tr><tr><td class='col-num'>#15</td><td class='col-word'>staff room</td><td class='col-ipa'>/stæf rum/</td><td>教职工休息室<div class='word-ex'>💬 Teachers are having coffee in the staff room.</div></td></tr><tr><td class='col-num'>#16</td><td class='col-word'>auditorium</td><td class='col-ipa'>/ˌɔdəˈtɔriəm/</td><td>礼堂<div class='word-ex'>💬 The school concert will be held in the auditorium.</div></td></tr><tr><td class='col-num'>#17</td><td class='col-word'>assembly hall</td><td class='col-ipa'>/əˈsɛmbli hɔl/</td><td>集会厅<div class='word-ex'>💬 Students gather in the assembly hall every Monday.</div></td></tr><tr><td class='col-num'>#18</td><td class='col-word'>stage</td><td class='col-ipa'>/steɪʤ/</td><td>舞台<div class='word-ex'>💬 The drama club is rehearsing on the stage.</div></td></tr><tr><td class='col-num'>#19</td><td class='col-word'>flagpole</td><td class='col-ipa'>/ˈflægˌpoʊl/</td><td>升旗杆<div class='word-ex'>💬 The flag is raised on the flagpole every morning.</div></td></tr><tr><td class='col-num'>#20</td><td class='col-word'>parking lot</td><td class='col-ipa'>/ˈpɑrkɪŋ lɔt/</td><td>停车场<div class='word-ex'>💬 The parking lot is full of bicycles.</div></td></tr><tr><td class='col-num'>#21</td><td class='col-word'>bicycle rack</td><td class='col-ipa'>/ˈbaɪsɪkəl ræk/</td><td>自行车架<div class='word-ex'>💬 Please park your bike at the bicycle rack.</div></td></tr><tr><td class='col-num'>#22</td><td class='col-word'>entrance gate</td><td class='col-ipa'>/ˈɛntrəns geɪt/</td><td>校门入口<div class='word-ex'>💬 The main entrance gate opens at 7:30 am.</div></td></tr><tr><td class='col-num'>#23</td><td class='col-word'>exit gate</td><td class='col-ipa'>/ˈɛksət geɪt/</td><td>校门出口<div class='word-ex'>💬 Students leave the school from the exit gate.</div></td></tr><tr><td class='col-num'>#24</td><td class='col-word'>garden</td><td class='col-ipa'>/ˈgɑrdən/</td><td>花园<div class='word-ex'>💬 The garden is full of blooming flowers.</div></td></tr><tr><td class='col-num'>#25</td><td class='col-word'>flower bed</td><td class='col-ipa'>/flaʊər bɛd/</td><td>花坛<div class='word-ex'>💬 There is a new flower bed near the entrance.</div></td></tr><tr><td class='col-num'>#26</td><td class='col-word'>bench</td><td class='col-ipa'>/bɛnʧ/</td><td>长椅<div class='word-ex'>💬 I like to sit on the bench and read.</div></td></tr><tr><td class='col-num'>#27</td><td class='col-word'>vending machine</td><td class='col-ipa'>/ˈvɛndɪŋ məˈʃin/</td><td>自动售货机<div class='word-ex'>💬 I bought a snack from the vending machine.</div></td></tr><tr><td class='col-num'>#28</td><td class='col-word'>bulletin board / notice board</td><td class='col-ipa'>/ˈbʊlɪtən bɔrd / ˈnoʊtɪs bɔrd/</td><td>公告板<div class='word-ex'>💬 Check the notice board for announcements.</div></td></tr><tr><td class='col-num'>#29</td><td class='col-word'>blackboard / whiteboard</td><td class='col-ipa'>/ˈblækˌbɔrd / ˈwaɪtbɔːrd/</td><td>黑板 / 白板<div class='word-ex'>💬 The teacher wrote the homework on the whiteboard.</div></td></tr></tbody></table></div></details><details><summary>第 02 组｜校园区域 (2/2) / 图书馆内部设施｜Library Interiors (1/3)（#30–#52 · 23 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#30</td><td class='col-word'>projector</td><td class='col-ipa'>/prɑˈʤɛktər/</td><td>投影仪<div class='word-ex'>💬 The projector shows the slides in the classroom.</div></td></tr><tr><td class='col-num'>#31</td><td class='col-word'>computer lab</td><td class='col-ipa'>/kəmˈpjutər læb/</td><td>计算机实验室<div class='word-ex'>💬 We have a coding class in the computer lab.</div></td></tr><tr><td class='col-num'>#32</td><td class='col-word'>music room</td><td class='col-ipa'>/ˈmjuzɪk rum/</td><td>音乐教室<div class='word-ex'>💬 The choir practices in the music room.</div></td></tr><tr><td class='col-num'>#33</td><td class='col-word'>art room</td><td class='col-ipa'>/ɑrt rum/</td><td>美术教室<div class='word-ex'>💬 Students paint in the art room every Wednesday.</div></td></tr><tr><td class='col-num'>#34</td><td class='col-word'>science lab</td><td class='col-ipa'>/saɪəns læb/</td><td>科学实验室<div class='word-ex'>💬 Safety goggles must be worn in the science lab.</div></td></tr><tr><td class='col-num'>#35</td><td class='col-word'>lab equipment</td><td class='col-ipa'>/læb ɪˈkwɪpmənt/</td><td>实验器材<div class='word-ex'>💬 The lab equipment is carefully stored after class.</div></td></tr><tr><td class='col-num'>#36</td><td class='col-word'>desk</td><td class='col-ipa'>/dɛsk/</td><td>书桌<div class='word-ex'>💬 I put my books on the desk.</div></td></tr><tr><td class='col-num'>#37</td><td class='col-word'>chair</td><td class='col-ipa'>/ʧɛr/</td><td>椅子<div class='word-ex'>💬 Please take a chair and sit down.</div></td></tr><tr><td class='col-num'>#38</td><td class='col-word'>trash bin</td><td class='col-ipa'>/træʃ bɪn/</td><td>垃圾桶<div class='word-ex'>💬 Throw your paper in the trash bin.</div></td></tr><tr><td class='col-num'>#39</td><td class='col-word'>water fountain</td><td class='col-ipa'>/ˈwɔtər ˈfaʊntən/</td><td>饮水机<div class='word-ex'>💬 Students drink water from the fountain.</div></td></tr><tr><td class='col-num'>#40</td><td class='col-word'>clock</td><td class='col-ipa'>/klɑk/</td><td>时钟<div class='word-ex'>💬 The clock shows it’s almost lunchtime.</div></td></tr><tr><td class='col-num'>#41</td><td class='col-word'>poster</td><td class='col-ipa'>/ˈpoʊstər/</td><td>海报<div class='word-ex'>💬 There is a poster about the science fair on the wall.</div></td></tr><tr><td class='col-num'>#42</td><td class='col-word'>corridor sign</td><td class='col-ipa'>/ˈkɔrədɔr saɪn/</td><td>走廊指示牌<div class='word-ex'>💬 Follow the corridor signs to the auditorium.</div></td></tr><tr><td class='col-num'>#43</td><td class='col-word'>fire extinguisher</td><td class='col-ipa'>/faɪər ɪkˈstɪŋgwɪʃər/</td><td>灭火器<div class='word-ex'>💬 The fire extinguisher is near the staircase.</div></td></tr><tr><td class='col-num'>#44</td><td class='col-word'>emergency exit</td><td class='col-ipa'>/ˈimərʤənsi ˈɛksət/</td><td>紧急出口<div class='word-ex'>💬 Use the emergency exit in case of fire.</div></td></tr><tr><td class='col-num'>#45</td><td class='col-word'>school bus</td><td class='col-ipa'>/skul bəs/</td><td>校车<div class='word-ex'>💬 The school bus arrives at 7:45 am.</div></td></tr><tr><td class='col-num'>#46</td><td class='col-word'>shuttle stop</td><td class='col-ipa'>/ˈʃətəl stɑp/</td><td>班车站<div class='word-ex'>💬 The shuttle stop is next to the gym.</div></td></tr><tr><td class='col-num'>#47</td><td class='col-word'>observation deck</td><td class='col-ipa'>/ˌɑbzərˈveɪʃən dɛk/</td><td>观景台<div class='word-ex'>💬 You can see the whole campus from the observation deck.</div></td></tr><tr><td class='col-num'>#48</td><td class='col-word'>student lounge</td><td class='col-ipa'>/ˈstudənt laʊnʤ/</td><td>学生休息室<div class='word-ex'>💬 Students relax in the student lounge after class.</div></td></tr><tr><td class='col-num'>#49</td><td class='col-word'>locker</td><td class='col-ipa'>/ˈlɑkər/</td><td>储物柜<div class='word-ex'>💬 I put my backpack in my locker.</div></td></tr><tr><td class='col-num'>#50</td><td class='col-word'>trophy cabinet</td><td class='col-ipa'>/ˈtroʊfi ˈkæbənət/</td><td>奖杯展示柜<div class='word-ex'>💬 The trophy cabinet shows all the school awards.</div></td></tr><tr><td class='col-num'>#51</td><td class='col-word'>bookshelf</td><td class='col-ipa'>/ˈbʊkˌʃɛlf/</td><td>书架<div class='word-ex'>💬 The bookshelf is full of science books.</div></td></tr><tr><td class='col-num'>#52</td><td class='col-word'>magazine rack</td><td class='col-ipa'>/ˈmægəˌzin ræk/</td><td>杂志架<div class='word-ex'>💬 She found the latest magazine on the rack.</div></td></tr></tbody></table></div></details><details><summary>第 03 组｜图书馆内部设施｜Library Interiors (2/3)（#53–#76 · 24 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#53</td><td class='col-word'>journal section</td><td class='col-ipa'>/ˈʤərnəl ˈsɛkʃən/</td><td>期刊区<div class='word-ex'>💬 The journal section is for research articles.</div></td></tr><tr><td class='col-num'>#54</td><td class='col-word'>newspaper stand</td><td class='col-ipa'>/ˈnuzˌpeɪpər stænd/</td><td>报纸架<div class='word-ex'>💬 He picked up the newspaper from the stand.</div></td></tr><tr><td class='col-num'>#55</td><td class='col-word'>computer</td><td class='col-ipa'>/kəmˈpjutər/</td><td>电脑<div class='word-ex'>💬 I use the computer to write my essay.</div></td></tr><tr><td class='col-num'>#56</td><td class='col-word'>printer</td><td class='col-ipa'>/ˈprɪntər/</td><td>打印机<div class='word-ex'>💬 The printer is not working today.</div></td></tr><tr><td class='col-num'>#57</td><td class='col-word'>scanner</td><td class='col-ipa'>/ˈskænər/</td><td>扫描仪<div class='word-ex'>💬 Please scan your document with the scanner.</div></td></tr><tr><td class='col-num'>#58</td><td class='col-word'>photocopier</td><td class='col-ipa'>/ˈfoʊtoʊˌkɑpiər/</td><td>复印机<div class='word-ex'>💬 The photocopier is in the corner of the library.</div></td></tr><tr><td class='col-num'>#59</td><td class='col-word'>study desk</td><td class='col-ipa'>/ˈstədi dɛsk/</td><td>学习桌<div class='word-ex'>💬 I reserved a study desk for the afternoon.</div></td></tr><tr><td class='col-num'>#60</td><td class='col-word'>reading room</td><td class='col-ipa'>/ˈridɪŋ rum/</td><td>阅览室<div class='word-ex'>💬 The reading room is very quiet.</div></td></tr><tr><td class='col-num'>#61</td><td class='col-word'>librarian’s desk</td><td class='col-ipa'>/laɪˈbrɛˌriənz dɛsk/</td><td>图书管理员办公室 / 值班台<div class='word-ex'>💬 Ask for help at the librarian’s desk.</div></td></tr><tr><td class='col-num'>#62</td><td class='col-word'>library card</td><td class='col-ipa'>/ˈlaɪbrɛˌri kɑrd/</td><td>图书证<div class='word-ex'>💬 You need a library card to borrow books.</div></td></tr><tr><td class='col-num'>#63</td><td class='col-word'>catalog / search system</td><td class='col-ipa'>/ˈkætəlɔg / sərʧ ˈsɪstəm/</td><td>图书目录 / 检索系统<div class='word-ex'>💬 Search the catalog for the book title.</div></td></tr><tr><td class='col-num'>#64</td><td class='col-word'>barcode scanner</td><td class='col-ipa'>/ˈbɑːrkoʊd ˈskænər/</td><td>条码扫描器<div class='word-ex'>💬 Scan the book at the barcode scanner.</div></td></tr><tr><td class='col-num'>#65</td><td class='col-word'>checkout desk</td><td class='col-ipa'>/ˈʧɛkˌaʊt dɛsk/</td><td>借书台<div class='word-ex'>💬 Return your books at the checkout desk.</div></td></tr><tr><td class='col-num'>#66</td><td class='col-word'>return desk</td><td class='col-ipa'>/rɪˈtərn dɛsk/</td><td>还书台<div class='word-ex'>💬 The return desk is on the left.</div></td></tr><tr><td class='col-num'>#67</td><td class='col-word'>overdue book notice</td><td class='col-ipa'>/ˌoʊvərˈdu bʊk ˈnoʊtɪs/</td><td>逾期书籍通知<div class='word-ex'>💬 I got an overdue book notice yesterday.</div></td></tr><tr><td class='col-num'>#68</td><td class='col-word'>fine payment machine</td><td class='col-ipa'>/faɪn ˈpeɪmənt məˈʃin/</td><td>缴费机<div class='word-ex'>💬 Pay your fine at the payment machine.</div></td></tr><tr><td class='col-num'>#69</td><td class='col-word'>quiet zone</td><td class='col-ipa'>/kwaɪət zoʊn/</td><td>安静区<div class='word-ex'>💬 Please keep silent in the quiet zone.</div></td></tr><tr><td class='col-num'>#70</td><td class='col-word'>group study room</td><td class='col-ipa'>/grup ˈstədi rum/</td><td>小组讨论室<div class='word-ex'>💬 We booked a group study room for our project.</div></td></tr><tr><td class='col-num'>#71</td><td class='col-word'>headphones</td><td class='col-ipa'>/ˈhɛdˌfoʊnz/</td><td>耳机<div class='word-ex'>💬 Use headphones when listening to audio books.</div></td></tr><tr><td class='col-num'>#72</td><td class='col-word'>notebook</td><td class='col-ipa'>/ˈnoʊtˌbʊk/</td><td>笔记本<div class='word-ex'>💬 Take notes in your notebook.</div></td></tr><tr><td class='col-num'>#73</td><td class='col-word'>pen / pencil</td><td class='col-ipa'>/pɛn / ˈpɛnsəl/</td><td>钢笔 / 铅笔<div class='word-ex'>💬 Don’t forget your pen or pencil.</div></td></tr><tr><td class='col-num'>#74</td><td class='col-word'>reference book</td><td class='col-ipa'>/ˈrɛfərəns bʊk/</td><td>参考书<div class='word-ex'>💬 Reference books cannot be borrowed.</div></td></tr><tr><td class='col-num'>#75</td><td class='col-word'>dictionary</td><td class='col-ipa'>/ˈdɪkʃəˌnɛri/</td><td>字典<div class='word-ex'>💬 I checked the word in the dictionary.</div></td></tr><tr><td class='col-num'>#76</td><td class='col-word'>encyclopedia</td><td class='col-ipa'>/ɪnˌsaɪkləˈpidiə/</td><td>百科全书<div class='word-ex'>💬 Look it up in the encyclopedia.</div></td></tr></tbody></table></div></details><details><summary>第 04 组｜图书馆内部设施｜Library Interiors (3/3)（#77–#99 · 23 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#77</td><td class='col-word'>atlas</td><td class='col-ipa'>/ˈætləs/</td><td>地图册<div class='word-ex'>💬 The atlas shows maps of all countries.</div></td></tr><tr><td class='col-num'>#78</td><td class='col-word'>e-book terminal</td><td class='col-ipa'>/ˈiːbʊk ˈtərmənəl/</td><td>电子书终端<div class='word-ex'>💬 Read the e-book on the terminal.</div></td></tr><tr><td class='col-num'>#79</td><td class='col-word'>Wi-Fi hotspot</td><td class='col-ipa'>/ˈwaɪfaɪ ˈhɑtˌspɑt/</td><td>无线网络热点<div class='word-ex'>💬 Connect your laptop to the Wi-Fi hotspot.</div></td></tr><tr><td class='col-num'>#80</td><td class='col-word'>power outlet</td><td class='col-ipa'>/paʊər ˈaʊtˌlɛt/</td><td>电源插座<div class='word-ex'>💬 Plug your laptop into the power outlet.</div></td></tr><tr><td class='col-num'>#81</td><td class='col-word'>desk lamp</td><td class='col-ipa'>/dɛsk læmp/</td><td>台灯<div class='word-ex'>💬 Turn on the desk lamp to read.</div></td></tr><tr><td class='col-num'>#82</td><td class='col-word'>window</td><td class='col-ipa'>/ˈwɪndoʊ/</td><td>窗户<div class='word-ex'>💬 The window lets in natural light.</div></td></tr><tr><td class='col-num'>#83</td><td class='col-word'>door</td><td class='col-ipa'>/dɔr/</td><td>门<div class='word-ex'>💬 Close the door quietly.</div></td></tr><tr><td class='col-num'>#84</td><td class='col-word'>security gate</td><td class='col-ipa'>/sɪˈkjʊrəti geɪt/</td><td>安检门<div class='word-ex'>💬 Walk through the security gate slowly.</div></td></tr><tr><td class='col-num'>#85</td><td class='col-word'>ID card scanner</td><td class='col-ipa'>/ˌaɪˈdiː kɑrd ˈskænər/</td><td>身份证扫描器<div class='word-ex'>💬 Scan your ID card to enter.</div></td></tr><tr><td class='col-num'>#86</td><td class='col-word'>reservation terminal</td><td class='col-ipa'>/ˌrɛzərˈveɪʃən ˈtərmənəl/</td><td>预约终端<div class='word-ex'>💬 Use the reservation terminal to book a room.</div></td></tr><tr><td class='col-num'>#87</td><td class='col-word'>book cover</td><td class='col-ipa'>/bʊk ˈkəvər/</td><td>书皮<div class='word-ex'>💬 Check the book cover for the title.</div></td></tr><tr><td class='col-num'>#88</td><td class='col-word'>bookmark</td><td class='col-ipa'>/ˈbʊkmɑrk/</td><td>书签<div class='word-ex'>💬 Mark the page with a bookmark.</div></td></tr><tr><td class='col-num'>#89</td><td class='col-word'>spine <strong class='prep'>of</strong> a book</td><td class='col-ipa'>/spaɪn əv ə bʊk/</td><td>书脊<div class='word-ex'>💬 Look at the spine to find the author.</div></td></tr><tr><td class='col-num'>#90</td><td class='col-word'>title page</td><td class='col-ipa'>/ˈtaɪtəl peɪʤ/</td><td>书名页<div class='word-ex'>💬 The title page shows the book name.</div></td></tr><tr><td class='col-num'>#91</td><td class='col-word'>table <strong class='prep'>of</strong> contents</td><td class='col-ipa'>/ˈteɪbəl əv ˈkɑntɛnts/</td><td>目录<div class='word-ex'>💬 Check the table of contents first.</div></td></tr><tr><td class='col-num'>#92</td><td class='col-word'>index</td><td class='col-ipa'>/ˈɪndɛks/</td><td>索引<div class='word-ex'>💬 Find the topic in the index.</div></td></tr><tr><td class='col-num'>#93</td><td class='col-word'>library map</td><td class='col-ipa'>/ˈlaɪbrɛˌri mæp/</td><td>图书馆平面图<div class='word-ex'>💬 The library map helps you find the sections.</div></td></tr><tr><td class='col-num'>#94</td><td class='col-word'>suggestion box</td><td class='col-ipa'>/səˈʤɛsʧən bɑks/</td><td>建议箱<div class='word-ex'>💬 Put your idea in the suggestion box.</div></td></tr><tr><td class='col-num'>#95</td><td class='col-word'>reading lamp</td><td class='col-ipa'>/ˈridɪŋ læmp/</td><td>阅读灯<div class='word-ex'>💬 Turn on the reading lamp at your desk.</div></td></tr><tr><td class='col-num'>#96</td><td class='col-word'>armchair</td><td class='col-ipa'>/ˈɑrmˌʧɛr/</td><td>扶手椅<div class='word-ex'>💬 Sit comfortably in the armchair.</div></td></tr><tr><td class='col-num'>#97</td><td class='col-word'>magazine table</td><td class='col-ipa'>/ˈmægəˌzin ˈteɪbəl/</td><td>杂志桌<div class='word-ex'>💬 The magazine table is near the entrance.</div></td></tr><tr><td class='col-num'>#98</td><td class='col-word'>coat rack</td><td class='col-ipa'>/koʊt ræk/</td><td>衣帽架<div class='word-ex'>💬 Hang your coat on the coat rack.</div></td></tr><tr><td class='col-num'>#99</td><td class='col-word'>shoe rack</td><td class='col-ipa'>/ʃu ræk/</td><td>鞋架<div class='word-ex'>💬 Place your shoes on the shoe rack.</div></td></tr></tbody></table></div></details><details><summary>第 05 组｜Repeat900 校园例句词（#100–#129 · 30 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#100</td><td class='col-word'>student</td><td class='col-ipa'>/ˈstudənt/</td><td>学生<div class='word-ex'>💬 Most students live on campus.</div></td></tr><tr><td class='col-num'>#101</td><td class='col-word'>professor</td><td class='col-ipa'>/prəˈfɛsər/</td><td>教授<div class='word-ex'>💬 The professor holds office hours on Tuesday.</div></td></tr><tr><td class='col-num'>#102</td><td class='col-word'>class</td><td class='col-ipa'>/klæs/</td><td>课<div class='word-ex'>💬 I have a class in ten minutes.</div></td></tr><tr><td class='col-num'>#103</td><td class='col-word'>lecture</td><td class='col-ipa'>/ˈlɛkʧər/</td><td>讲座<div class='word-ex'>💬 The lecture hall is full.</div></td></tr><tr><td class='col-num'>#104</td><td class='col-word'>library</td><td class='col-ipa'>/ˈlaɪbrɛˌri/</td><td>图书馆<div class='word-ex'>💬 I’m studying in the library until it closes.</div></td></tr><tr><td class='col-num'>#105</td><td class='col-word'>dorm</td><td class='col-ipa'>/dɔrm/</td><td>宿舍<div class='word-ex'>💬 My dorm is near the cafeteria.</div></td></tr><tr><td class='col-num'>#106</td><td class='col-word'>cafeteria</td><td class='col-ipa'>/ˌkæfəˈtɪriə/</td><td>食堂<div class='word-ex'>💬 The cafeteria has a salad bar.</div></td></tr><tr><td class='col-num'>#107</td><td class='col-word'>student union</td><td class='col-ipa'>/ˈstudənt ˈjunjən/</td><td>学生会<div class='word-ex'>💬 We met at the student union building.</div></td></tr><tr><td class='col-num'>#108</td><td class='col-word'>quad</td><td class='col-ipa'>/kwɑd/</td><td>四方院<div class='word-ex'>💬 Students are playing frisbee on the quad.</div></td></tr><tr><td class='col-num'>#109</td><td class='col-word'>pathway</td><td class='col-ipa'>/ˈpæθˌweɪ/</td><td>小径<div class='word-ex'>💬 Take the brick pathway through the trees.</div></td></tr><tr><td class='col-num'>#110</td><td class='col-word'>parking</td><td class='col-ipa'>/ˈpɑrkɪŋ/</td><td>停车场<div class='word-ex'>💬 Student parking is in lot C.</div></td></tr><tr><td class='col-num'>#111</td><td class='col-word'>bookstore</td><td class='col-ipa'>/ˈbʊkˌstɔr/</td><td>书店<div class='word-ex'>💬 I bought my textbooks at the campus bookstore.</div></td></tr><tr><td class='col-num'>#112</td><td class='col-word'>gym</td><td class='col-ipa'>/ʤɪm/</td><td>体育馆<div class='word-ex'>💬 The gym has a climbing wall.</div></td></tr><tr><td class='col-num'>#113</td><td class='col-word'>lab</td><td class='col-ipa'>/læb/</td><td>实验室<div class='word-ex'>💬 My lab class is in the science building.</div></td></tr><tr><td class='col-num'>#114</td><td class='col-word'>lecture hall</td><td class='col-ipa'>/ˈlɛkʧər hɔl/</td><td>大讲堂<div class='word-ex'>💬 The guest speaker is in the main lecture hall.</div></td></tr><tr><td class='col-num'>#115</td><td class='col-word'>semester</td><td class='col-ipa'>/səˈmɛstər/</td><td>学期<div class='word-ex'>💬 This semester is going by fast.</div></td></tr><tr><td class='col-num'>#116</td><td class='col-word'>tuition</td><td class='col-ipa'>/tjuˈɪʃən/</td><td>学费<div class='word-ex'>💬 Tuition is due by the end of the month.</div></td></tr><tr><td class='col-num'>#117</td><td class='col-word'>scholarship</td><td class='col-ipa'>/ˈskɑlərˌʃɪp/</td><td>奖学金<div class='word-ex'>💬 I received a merit scholarship.</div></td></tr><tr><td class='col-num'>#118</td><td class='col-word'>major</td><td class='col-ipa'>/ˈmeɪʤər/</td><td>专业<div class='word-ex'>💬 I’m a history major.</div></td></tr><tr><td class='col-num'>#119</td><td class='col-word'>minor</td><td class='col-ipa'>/ˈmaɪnər/</td><td>辅修<div class='word-ex'>💬 I’m doing a minor in economics.</div></td></tr><tr><td class='col-num'>#120</td><td class='col-word'>advisor</td><td class='col-ipa'>/ædˈvaɪzər/</td><td>指导老师<div class='word-ex'>💬 I need to meet with my academic advisor.</div></td></tr><tr><td class='col-num'>#121</td><td class='col-word'>registration</td><td class='col-ipa'>/ˌrɛʤɪˈstreɪʃən/</td><td>注册<div class='word-ex'>💬 Registration for fall classes opens tomorrow.</div></td></tr><tr><td class='col-num'>#122</td><td class='col-word'>transcript</td><td class='col-ipa'>/ˈtrænˌskrɪpt/</td><td>成绩单<div class='word-ex'>💬 I ordered an official transcript.</div></td></tr><tr><td class='col-num'>#123</td><td class='col-word'>diploma</td><td class='col-ipa'>/dɪˈploʊmɑ/</td><td>学位证书<div class='word-ex'>💬 I’ll receive my diploma at graduation.</div></td></tr><tr><td class='col-num'>#124</td><td class='col-word'>graduation</td><td class='col-ipa'>/ˌgræʤəˈweɪʃən/</td><td>毕业<div class='word-ex'>💬 Graduation is held in the stadium.</div></td></tr><tr><td class='col-num'>#125</td><td class='col-word'>club</td><td class='col-ipa'>/kləb/</td><td>社团<div class='word-ex'>💬 I joined the photography club.</div></td></tr><tr><td class='col-num'>#126</td><td class='col-word'>activity</td><td class='col-ipa'>/ækˈtɪvɪti/</td><td>活动<div class='word-ex'>💬 There’s a campus activity fair today.</div></td></tr><tr><td class='col-num'>#127</td><td class='col-word'>campus map</td><td class='col-ipa'>/ˈkæmpəs mæp/</td><td>校园地图<div class='word-ex'>💬 Check the campus map to find the hall.</div></td></tr><tr><td class='col-num'>#128</td><td class='col-word'>shuttle</td><td class='col-ipa'>/ˈʃətəl/</td><td>班车<div class='word-ex'>💬 The campus shuttle runs every fifteen minutes.</div></td></tr><tr><td class='col-num'>#129</td><td class='col-word'>ID card</td><td class='col-ipa'>/ˌaɪˈdiː kɑrd/</td><td>校园卡<div class='word-ex'>💬 You need your ID card to enter the building.</div></td></tr></tbody></table></div></details><details><summary>第 06 组｜Repeat900 书店例句词（#130–#158 · 29 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#130</td><td class='col-word'>novel</td><td class='col-ipa'>/ˈnɑvəl/</td><td>小说<div class='word-ex'>💬 I’m looking for a new mystery novel.</div></td></tr><tr><td class='col-num'>#131</td><td class='col-word'>fiction</td><td class='col-ipa'>/ˈfɪkʃən/</td><td>虚构类作品<div class='word-ex'>💬 The fiction section is on the second floor.</div></td></tr><tr><td class='col-num'>#132</td><td class='col-word'>non-fiction</td><td class='col-ipa'>/nɑn ˈfɪkʃən/</td><td>非虚构类<div class='word-ex'>💬 The non-fiction area includes history and science.</div></td></tr><tr><td class='col-num'>#133</td><td class='col-word'>bestseller</td><td class='col-ipa'>/ˈbɛstˌsɛlər/</td><td>畅销书<div class='word-ex'>💬 That book has been a bestseller for months.</div></td></tr><tr><td class='col-num'>#134</td><td class='col-word'>paperback</td><td class='col-ipa'>/ˈpeɪpərˌbæk/</td><td>平装本<div class='word-ex'>💬 Do you have this in paperback?</div></td></tr><tr><td class='col-num'>#135</td><td class='col-word'>hardcover</td><td class='col-ipa'>/ˈhɑrdˌkəvər/</td><td>精装本<div class='word-ex'>💬 The hardcover edition is more expensive.</div></td></tr><tr><td class='col-num'>#136</td><td class='col-word'>magazine</td><td class='col-ipa'>/ˈmægəˌzin/</td><td>杂志<div class='word-ex'>💬 Where are the science magazines?</div></td></tr><tr><td class='col-num'>#137</td><td class='col-word'>textbook</td><td class='col-ipa'>/ˈtɛkstˌbʊk/</td><td>教科书<div class='word-ex'>💬 I reserved my textbooks online.</div></td></tr><tr><td class='col-num'>#138</td><td class='col-word'>staff picks</td><td class='col-ipa'>/stæf pɪks/</td><td>员工推荐<div class='word-ex'>💬 Check the staff picks table for ideas.</div></td></tr><tr><td class='col-num'>#139</td><td class='col-word'>discount</td><td class='col-ipa'>/ˈdɪskaʊnt/</td><td>折扣<div class='word-ex'>💬 This shelf is all at a fifty percent discount.</div></td></tr><tr><td class='col-num'>#140</td><td class='col-word'>bargain bin</td><td class='col-ipa'>/ˈbɑrgɪn bɪn/</td><td>特价区<div class='word-ex'>💬 I found a classic in the bargain bin.</div></td></tr><tr><td class='col-num'>#141</td><td class='col-word'>second-hand</td><td class='col-ipa'>/ˈsɛkənd hænd/</td><td>二手<div class='word-ex'>💬 They sell second-hand books on the top floor.</div></td></tr><tr><td class='col-num'>#142</td><td class='col-word'><strong class='prep'>out</strong> <strong class='prep'>of</strong> print</td><td class='col-ipa'>/aʊt əv prɪnt/</td><td>绝版<div class='word-ex'>💬 This title is out of print and hard to find.</div></td></tr><tr><td class='col-num'>#143</td><td class='col-word'>genre</td><td class='col-ipa'>/ˈʒɑnrə/</td><td>体裁<div class='word-ex'>💬 The science fiction genre is very popular.</div></td></tr><tr><td class='col-num'>#144</td><td class='col-word'>author</td><td class='col-ipa'>/ˈɔθər/</td><td>作者<div class='word-ex'>💬 Who is your favorite author?</div></td></tr><tr><td class='col-num'>#145</td><td class='col-word'>reading</td><td class='col-ipa'>/ˈridɪŋ/</td><td>阅读<div class='word-ex'>💬 I love reading historical fiction.</div></td></tr><tr><td class='col-num'>#146</td><td class='col-word'>e-reader</td><td class='col-ipa'>/i ˈridər/</td><td>电子阅读器<div class='word-ex'>💬 I downloaded the book to my e-reader.</div></td></tr><tr><td class='col-num'>#147</td><td class='col-word'>shelf</td><td class='col-ipa'>/ʃɛlf/</td><td>书架<div class='word-ex'>💬 The cookbooks are on that shelf.</div></td></tr><tr><td class='col-num'>#148</td><td class='col-word'>section</td><td class='col-ipa'>/ˈsɛkʃən/</td><td>区域<div class='word-ex'>💬 Where’s the children’s section?</div></td></tr><tr><td class='col-num'>#149</td><td class='col-word'>clerk</td><td class='col-ipa'>/klərk/</td><td>店员<div class='word-ex'>💬 The clerk helped me find the book.</div></td></tr><tr><td class='col-num'>#150</td><td class='col-word'>order</td><td class='col-ipa'>/ˈɔrdər/</td><td>订购<div class='word-ex'>💬 We can order that title for you.</div></td></tr><tr><td class='col-num'>#151</td><td class='col-word'>pre-order</td><td class='col-ipa'>/pri ˈɔrdər/</td><td>预订<div class='word-ex'>💬 I pre-ordered the next book in the series.</div></td></tr><tr><td class='col-num'>#152</td><td class='col-word'>book signing</td><td class='col-ipa'>/bʊk ˈsaɪnɪŋ/</td><td>签售会<div class='word-ex'>💬 She’s doing a book signing here Saturday.</div></td></tr><tr><td class='col-num'>#153</td><td class='col-word'>gift card</td><td class='col-ipa'>/gɪft kɑrd/</td><td>礼品卡<div class='word-ex'>💬 I used a gift card to pay.</div></td></tr><tr><td class='col-num'>#154</td><td class='col-word'>audiobook</td><td class='col-ipa'>/ˈɔːdioʊbʊk/</td><td>有声书<div class='word-ex'>💬 I love listening to an audiobook on my commute.</div></td></tr><tr><td class='col-num'>#155</td><td class='col-word'>cookbook</td><td class='col-ipa'>/ˈkʊkˌbʊk/</td><td>烹饪书<div class='word-ex'>💬 This cookbook has amazing recipes.</div></td></tr><tr><td class='col-num'>#156</td><td class='col-word'>travel guide</td><td class='col-ipa'>/ˈtrævəl gaɪd/</td><td>旅行指南<div class='word-ex'>💬 I need a travel guide for Japan.</div></td></tr><tr><td class='col-num'>#157</td><td class='col-word'>children’s books</td><td class='col-ipa'>/ˈʧɪldrənz bʊks/</td><td>童书<div class='word-ex'>💬 The children’s books have a cozy reading nook.</div></td></tr><tr><td class='col-num'>#158</td><td class='col-word'>coffee shop</td><td class='col-ipa'>/ˈkɔfi ʃɑp/</td><td>咖啡店<div class='word-ex'>💬 The bookstore has a great coffee shop inside.</div></td></tr></tbody></table></div></details>
+      </section>
+    </div>
+
+    <!-- ==================== 写作 ==================== -->
+    <div class="panel" id="panel-writing">
+      <div class="panel-banner" style="--banner-accent:var(--writing)">
+        <span class="panel-banner-title"><span class="dot dot-writing"></span>二、写作作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">每日拼句</span><span class="stat-v accent-writing">10 / 10（全对）</span></div>
+        <div class="stat"><span class="stat-k">练习套题</span><span class="stat-v">连词成句-真题-11-260303（简单 · 综合混合）</span></div>
+        <div class="stat"><span class="stat-k">错题记录</span><span class="stat-v">0 题（无错题留档）</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-writing">一、每日作业：Build a Sentence（全对通关）</h2>
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">连词成句-真题-11-260303-简单-综合混合</div>
+            <span class="pill pill-ok">10 / 10 全对</span>
+          </div>
+          <div class="q-note" style="margin-top:6px;">
+            今日完成 1 套每日 Build a Sentence 综合混合真题，全部 10 题一次性做对；按精简错题本规范，全对套题仅作通关打卡记录，无错题需展开复盘。
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 听力 ==================== -->
+    <div class="panel" id="panel-listening">
+      <div class="panel-banner" style="--banner-accent:var(--listening)">
+        <span class="panel-banner-title"><span class="dot dot-listening"></span>三、听力作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">Academic Talk 精听</span><span class="stat-v accent-listening">Investment（3/4 步）</span></div>
+        <div class="stat"><span class="stat-k">学科分类</span><span class="stat-v">金融与投资（Study.com 讲座）</span></div>
+        <div class="stat"><span class="stat-k">原声时长 / 跟读</span><span class="stat-v">00:55 / 未附录音</span></div>
+        <div class="stat"><span class="stat-k">卡点精析</span><span class="stat-v">5 句</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-listening">Academic Talk 精听：Investment</h2>
+
+        <div class="card">
+          <div class="step-label">原声材料（00:55）</div>
+          <audio id="audio-orig" controls preload="none" src="assets/audio-01-f9b189473e.mp3"></audio>
+          <div class="speed-group" data-target="audio-orig">
+            <span>倍速</span>
+            <button type="button" class="speed-btn" data-rate="0.8">0.8x</button>
+            <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
+            <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+            <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+          </div>
+          <details open data-js-collapse="true" style="margin-top:12px;margin-bottom:0;">
+            <summary>讲座原文 · Investment（据 Study.com 录音转写）</summary>
+            <div class="details-body" style="font-size:14px;line-height:1.8;color:#1f2937;">
+              <p style="margin:0 0 10px;">Investment, at its core, is the strategic allocation of financial resources into <mark>vehicles</mark> such as <mark>equities</mark>, <mark>fixed-income securities</mark>, <mark>real estate</mark>, or <mark>alternative</mark> assets with the intention of generating returns, <mark>either</mark> through income <mark>or</mark> <mark>capital appreciation</mark>.</p>
+              <p style="margin:0 0 10px;">The motivations behind investing range from wealth accumulation and retirement planning to <mark>funding future projects</mark> or creating a financial safety net.</p>
+              <p style="margin:0 0 10px;">However, all investments carry inherent risks, with <mark>returns often</mark> correlating to the level of <mark>risk assumed</mark>.</p>
+              <p style="margin:0 0 10px;">For instance, equities may offer high growth potential but are susceptible to <mark>market volatility</mark>.</p>
+              <p style="margin:0;"><mark>Mastery</mark> of investment principles, including <mark>diversification</mark>, <mark>risk assessment</mark>, and long-term planning, is essential for optimizing outcomes.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第一遍 · 标主旨</div>
+          <div class="step-text">良好的投资要平衡风险和收益，注意支出。</div>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第二遍 · 写框架</div>
+          <ul class="tree">
+            <li>
+              <span class="tree-tag">begin</span> investment's core is utilizing the financial resources.
+              <ul>
+                <li><span class="tree-tag">advantage</span> investment can accumulate wealth and invest for long-term security.</li>
+                <li><span class="tree-tag">drawback</span> all investment have inherent risk, so you have to balance your out come.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第三遍 · 听不出来的句子（5 句）</div>
+          <div class="step-text">
+            <ul>
+              <li>
+                <code>Investment, at its core, is the strategic allocation of financial resources into vehicles such as equities, fixed-income securities, real estate, or alternative assets with the intention of generating returns, either through income or capital appreciation.</code>
+                <div style="margin-top:3px;font-size:13px;color:var(--subtle);">译：投资的本质是将财务资源战略性地配置到股票、固定收益证券、房地产或另类资产等工具中，以期通过收益或资本增值获得回报。</div>
+                <div style="margin-top:4px;color:var(--muted);">卡点：<code>vehicles</code>（工具）；<code>equities</code>（股票）；<code>fixed-income securities</code>（固定收益证券）；<code>real estate</code>（房地产）；<code>alternative</code>（另类的/非传统的）；<code>capital appreciation</code>（资本增值，<code>appreciation</code> 经济语境下指升值）；<code>either ... or ...</code>（或者）。</div>
+              </li>
+              <li>
+                <code>The motivations behind investing range from wealth accumulation and retirement planning to funding future projects or creating a financial safety net.</code>
+                <div style="margin-top:3px;font-size:13px;color:var(--subtle);">译：投资背后的动机涵盖财富积累、退休规划、为未来项目提供资金以及建立财务安全网。</div>
+                <div style="margin-top:4px;color:var(--muted);">卡点：<code>funding future projects</code>（为未来项目提供资金）。</div>
+              </li>
+              <li>
+                <code>However, all investments carry inherent risks, with returns often correlating to the level of risk assumed.</code>
+                <div style="margin-top:3px;font-size:13px;color:var(--subtle);">译：然而，所有投资都伴随着固有风险，回报往往与所承担的风险水平相关。</div>
+                <div style="margin-top:4px;color:var(--muted);">卡点：<code>returns often</code> 连读；<code>risk assumed</code>（所承担的风险，过去分词作后置定语）。</div>
+              </li>
+              <li>
+                <code>For instance, equities may offer high growth potential but are susceptible to market volatility.</code>
+                <div style="margin-top:3px;font-size:13px;color:var(--subtle);">译：例如，股票可能具有高增长潜力，但容易受到市场波动的影响。</div>
+                <div style="margin-top:4px;color:var(--muted);">卡点：<code>market volatility</code>（市场波动；<code>volatility</code> 波动性/不稳定性/挥发性）。</div>
+              </li>
+              <li>
+                <code>Mastery of investment principles, including diversification, risk assessment, and long-term planning, is essential for optimizing outcomes.</code>
+                <div style="margin-top:3px;font-size:13px;color:var(--subtle);">译：精通包括多元化、风险评估和长期规划在内的投资原则，对于优化投资结果至关重要。</div>
+                <div style="margin-top:4px;color:var(--muted);">卡点：<code>Mastery</code>（精通）；<code>diversification</code>（分散化/多元化）；<code>risk assessment</code>（风险评估）。</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第四遍 · 全文跟读</div>
+          <div class="step-text" style="color:var(--muted);font-size:13.5px;">本次作业未附全文跟读录音，已完成前 3 步主旨抓取、结构框架与 5 句卡点精析。</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 阅读 ==================== -->
+    <div class="panel" id="panel-reading">
+      <div class="panel-banner" style="--banner-accent:var(--reading)">
+        <span class="panel-banner-title"><span class="dot dot-reading"></span>四、阅读作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">每日单词填空</span><span class="stat-v accent-reading">New TPO 7 · 7 / 10（02'58"）</span></div>
+        <div class="stat"><span class="stat-k">Study.com 单词填空</span><span class="stat-v">正确率 74%（37 / 50）</span></div>
+        <div class="stat"><span class="stat-k">今日错空合计</span><span class="stat-v">TPO 错 3 空 + Study.com 错 13 空</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">一、每日作业：New TPO 7 · 博物馆的起源（单词填空 7 / 10 · 用时 02'58"）</h2>
+        <div class="card" style="margin-bottom:14px;">
+          <div class="cloze-passage" style="margin-top:0;">Museums play a crucial role in preserving and showcasing art, history, and culture. The <span class='blank-ok'>idea</span> of <span class='blank-ok'>collecting</span> and <span class='blank-ok'>displaying</span> objects <span class='blank-err' title='我的作答：dated → 正确答案：dates'><del>dated</del><span class='blank-arrow'>→</span><strong>dates</strong></span> back <span class='blank-ok'>to</span> ancient <span class='blank-ok'>times</span>. Many <span class='blank-err' title='我的作答：consults → 正确答案：consider'><del>consults</del><span class='blank-arrow'>→</span><strong>consider</strong></span> Princess Ennigaldi of Babylon <span class='blank-err' title='我的作答：未填（仅 t） → 正确答案：to'><del>未填（仅 t）</del><span class='blank-arrow'>→</span><strong>to</strong></span> have <span class='blank-ok'>founded</span> the <span class='blank-ok'>earliest</span> museum around 530 B.C.E. She curated a collection of Mesopotamian artifacts, which were displayed along with clay tablets or cones containing descriptions of the objects in different languages. This ancient collection exemplifies the enduring purpose of museums: to protect and interpret cultural treasures as well as to inspire and educate the public.</div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>空位</th>
+                <th>我的作答</th>
+                <th>正确答案</th>
+                <th>复盘要点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;"><code>da【___】</code></td>
+                <td>dated</td>
+                <td><strong class="ans-right">dates</strong></td>
+                <td>遮住介词短语 <code>of collecting and displaying objects</code>，主干是 <code>The idea dates back to ...</code>，用一般现在时说明这一理念可追溯至古代。</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><code>cons【____】</code></td>
+                <td>consults</td>
+                <td><strong class="ans-right">consider</strong></td>
+                <td>主语 <code>Many</code> 指“许多人”（复数），谓语用原形；固定搭配 <code>consider sb. to have done sth.</code> 表示“认为某人曾做过某事”。</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><code>t【_】</code></td>
+                <td>未填（仅有 t）</td>
+                <td><strong class="ans-right">to</strong></td>
+                <td>跳过公主的长名字，连读主干 <code>Many consider her to have founded ...</code>，建馆发生在先，用完成式不定式 <code>to have done</code>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;color:var(--reading);margin-bottom:8px;">高频表达积累</div>
+          <div class="chip-list">
+            <div class="chip"><strong>play a crucial role in ...</strong> · 在……中起关键作用</div>
+            <div class="chip"><strong>date back to ancient times</strong> · 追溯到古代</div>
+            <div class="chip"><strong>consider sb. to have done sth.</strong> · 认为某人曾做过某事</div>
+            <div class="chip"><strong>curate a collection of ...</strong> · 策展/整理一批……藏品</div>
+            <div class="chip"><strong>exemplify the enduring purpose of ...</strong> · 体现……经久不衰的宗旨</div>
+            <div class="chip"><strong>protect and interpret cultural treasures</strong> · 保护并诠释文化瑰宝</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">二、今日刷题：Study.com · Complete the Words（74% · 5 篇共 13 空）</h2>
+
+        <div class="mistake-banner">
+          <strong>本套错题速览（5 篇合计 37/50，共错 13 空，均已在原位红标高亮）：</strong><br />
+          ① <strong>Q12 城市如何应对极端天气（8/10）</strong>：<code>increditable</code>→<strong>increasingly</strong>、<code>authoritors</code>→<strong>authorities</strong>；<br />
+          ② <strong>Q13 可持续生活与教育（8/10）</strong>：<code>practical</code>→<strong>practices</strong>、<code>stewardions</code>→<strong>stewardship</strong>；<br />
+          ③ <strong>Q14 预算与自律（6/10）</strong>：<code>fundational</code>→<strong>fundamental</strong>、<code>recoment</code>→<strong>requires</strong>、<code>adherance</code>→<strong>adherence</strong>、<code>self-discitions</code>→<strong>self-discipline</strong>；<br />
+          ④ <strong>Q15 税务规划（8/10）</strong>：<code>examine</code>→<strong>experts</strong>、<code>reliants</code>→<strong>resource</strong>；<br />
+          ⑤ <strong>Q16 城市扩张的影响（7/10）</strong>：<code>imposibility</code>→<strong>implications</strong>、<code>extension</code>→<strong>expansion</strong>、<code>increasings</code>→<strong>intensifies</strong>。
+        </div>
+
+        <div class="sub-heading">
+          <span>Complete the Words 错题篇目原位批改（5 篇 · 37 / 50）</span>
+          <span class="pill pill-warn">错 13 空 · 绿标为填对 / 红划为错填</span>
+        </div>
+        <div class='q-card is-err'><div class='q-head'><div class='q-prompt'>Q12 · 城市如何应对极端天气（Urban Climate Adaptation）</div><span class='pill pill-err'>8 / 10</span></div><div class='cloze-passage'>As storms and floods grow more frequent and less predictable, cities are being compelled to reimagine infrastructure built for a climate that no longer exists. Urban <span class='blank-ok'>resilience</span> is <span class='blank-err' title='我的作答：increditable → 正确答案：increasingly'><del>increditable</del><span class='blank-arrow'>→</span><strong>increasingly</strong></span> important in <span class='blank-ok'>addressing</span> the impact of climate change. Flood-prone cities, for <span class='blank-ok'>example</span>, are implementing <span class='blank-ok'>infrastructural</span> solutions to <span class='blank-ok'>adapt</span> to extreme <span class='blank-ok'>weather</span> events. Meanwhile, municipal <span class='blank-err' title='我的作答：authoritors → 正确答案：authorities'><del>authoritors</del><span class='blank-arrow'>→</span><strong>authorities</strong></span> are also <span class='blank-ok'>prioritizing</span> resilient design standards intended to <span class='blank-ok'>mitigate</span> long-term vulnerabilities. Cities that commit to these adaptations now will likely spare themselves the far steeper costs of reconstruction later.</div><div class='q-note'><ul class='mini-list' style='margin:0;'><li><code>increditable</code> → <strong class='ans-right'>increasingly</strong>：空后是形容词 <code>important</code>，前文说风暴和洪水越来越频繁，<code>increasingly important</code> 正好表示“越来越重要”。</li><li><code>authoritors</code> → <strong class='ans-right'>authorities</strong>：<code>municipal authorities</code> 指市政当局；<code>authority</code> 变复数时将 <code>y</code> 改为 <code>ies</code>，后文谓语 <code>are</code> 也提示复数。</li></ul></div></div><div class='q-card is-err'><div class='q-head'><div class='q-prompt'>Q13 · 可持续生活与教育（Sustainable Living &amp; Education）</div><span class='pill pill-err'>8 / 10</span></div><div class='cloze-passage'>Changing how people live often starts with changing how they think. <span class='blank-ok'>Sustainable</span> living also requires a shift in <span class='blank-ok'>social</span> attitudes and <span class='blank-ok'>expectations</span> overall. <span class='blank-ok'>Education</span> is key to raising <span class='blank-ok'>awareness</span> about the long-term <span class='blank-ok'>benefits</span> of sustainable <span class='blank-err' title='我的作答：practical → 正确答案：practices'><del>practical</del><span class='blank-arrow'>→</span><strong>practices</strong></span> and <span class='blank-ok'>fostering</span> a <span class='blank-ok'>culture</span> of environmental <span class='blank-err' title='我的作答：stewardions → 正确答案：stewardship'><del>stewardions</del><span class='blank-arrow'>→</span><strong>stewardship</strong></span>. As this awareness spreads across generations, it may prove to be the most lasting foundation for any sustainable future.</div><div class='q-note'><ul class='mini-list' style='margin:0;'><li><code>practical</code> → <strong class='ans-right'>practices</strong>：形容词 <code>sustainable</code> 修饰名词，<code>sustainable practices</code> 指“可持续的做法”；<code>practical</code> 是形容词，意为“实用的”（另注：英式动词拼作 <code>practise</code>）。</li><li><code>stewardions</code> → <strong class='ans-right'>stewardship</strong>：<code>steward</code> 是管理者，加后缀 <code>-ship</code> 表示管理职责；<code>environmental stewardship</code> 指保护和妥善管理环境的责任。</li></ul></div></div><div class='q-card is-err'><div class='q-head'><div class='q-prompt'>Q14 · 预算与自律（Budgeting &amp; Self-Discipline）</div><span class='pill pill-err'>6 / 10</span></div><div class='cloze-passage'>Understanding finance means having a grasp on several different topics. Budgeting is a <span class='blank-err' title='我的作答：fundational → 正确答案：fundamental'><del>fundational</del><span class='blank-arrow'>→</span><strong>fundamental</strong></span> financial skill. It <span class='blank-err' title='我的作答：recoment → 正确答案：requires'><del>recoment</del><span class='blank-arrow'>→</span><strong>requires</strong></span> individuals to track their <span class='blank-ok'>income</span> and <span class='blank-ok'>expenses</span>. Effective budgeting can help prevent debt <span class='blank-ok'>accumulation</span> and promote long-term financial <span class='blank-ok'>stability</span>. Yet sustained <span class='blank-err' title='我的作答：adherance → 正确答案：adherence'><del>adherance</del><span class='blank-arrow'>→</span><strong>adherence</strong></span> to a budget demands a degree of <span class='blank-err' title='我的作答：self-discitions → 正确答案：self-discipline'><del>self-discitions</del><span class='blank-arrow'>→</span><strong>self-discipline</strong></span> and financial <span class='blank-ok'>self-awareness</span> that many individuals find <span class='blank-ok'>difficult</span> to maintain. While budgeting necessitates an investment of time, the return on that investment is well worth it.</div><div class='q-note'><ul class='mini-list' style='margin:0;'><li><code>fundational</code> → <strong class='ans-right'>fundamental</strong>：“一项基本技能”作 <code>a fundamental skill</code>；题目已给 <code>funda</code>，后补 <code>mental</code> 正好 6 个字母（区分 <code>foundational</code> 词头为 <code>founda-</code>）。</li><li><code>recoment</code> → <strong class='ans-right'>requires</strong>：固定结构 <code>require sb. to do sth.</code>（要求某人做某事）；主语 <code>It</code> 指代做预算这件事，谓语用三单 <code>requires</code>。</li><li><code>adherance</code> → <strong class='ans-right'>adherence</strong>：<code>adherence to a budget</code> 指“遵守预算”；注意派生拼写 <code>adhere → adherence</code>，词尾是 <code>-ence</code> 而非 <code>-ance</code>。</li><li><code>self-discitions</code> → <strong class='ans-right'>self-discipline</strong>：<code>a degree of self-discipline</code> 表示“一定程度的自律”，按 <code>disci + pline</code> 拆分记忆拼写。</li></ul></div></div><div class='q-card is-err'><div class='q-head'><div class='q-prompt'>Q15 · 税务规划（Tax Planning）</div><span class='pill pill-err'>8 / 10</span></div><div class='cloze-passage'>Taxes are complicated, especially for those with multiple streams of revenue. <span class='blank-ok'>Understanding</span> tax <span class='blank-ok'>strategies</span> is <span class='blank-ok'>crucial</span> for <span class='blank-ok'>minimizing</span> liabilities. <span class='blank-ok'>Tax-efficient</span> investments can <span class='blank-ok'>increase</span> one&#x27;s net <span class='blank-ok'>return</span>. Failure to plan for tax <span class='blank-ok'>obligations</span> can erode wealth. Tax <span class='blank-err' title='我的作答：examine → 正确答案：experts'><del>examine</del><span class='blank-arrow'>→</span><strong>experts</strong></span> are a great <span class='blank-err' title='我的作答：reliants → 正确答案：resource'><del>reliants</del><span class='blank-arrow'>→</span><strong>resource</strong></span> in this area. Tax services are a convenient way to get in touch with a tax professional.</div><div class='q-note'><ul class='mini-list' style='margin:0;'><li><code>examine</code> → <strong class='ans-right'>experts</strong>：谓语 <code>are</code> 前需要复数主语；下一句的 <code>a tax professional</code> 提示这里指“税务专家” <code>tax experts</code>。</li><li><code>reliants</code> → <strong class='ans-right'>resource</strong>：<code>a great</code> 后接单数可数名词；称某人/某群体为 <code>a great resource</code>，意为能从中获得极有价值的建议或帮助。</li></ul></div></div><div class='q-card is-err'><div class='q-head'><div class='q-prompt'>Q16 · 城市扩张的影响（Impacts of Urban Expansion）</div><span class='pill pill-err'>7 / 10</span></div><div class='cloze-passage'>Every skyline that ascends above a burgeoning metropolis carries consequences extending far beyond its physical footprint. Urban development has far-reaching <span class='blank-err' title='我的作答：imposibility → 正确答案：implications'><del>imposibility</del><span class='blank-arrow'>→</span><strong>implications</strong></span> for <span class='blank-ok'>societies</span> and the <span class='blank-ok'>environment</span>. The <span class='blank-err' title='我的作答：extension → 正确答案：expansion'><del>extension</del><span class='blank-arrow'>→</span><strong>expansion</strong></span> of cities often leads to the displacement of <span class='blank-ok'>vulnerable</span> communities, while <span class='blank-ok'>increased</span> construction <span class='blank-err' title='我的作答：increasings → 正确答案：intensifies'><del>increasings</del><span class='blank-arrow'>→</span><strong>intensifies</strong></span> carbon emissions. Governments must balance <span class='blank-ok'>economic</span> growth with <span class='blank-ok'>sustainable</span> urban planning to ensure <span class='blank-ok'>livable</span> futures. How governments choose to reconcile economic growth with environmental responsibility will ultimately determine whether cities become more equitable places to live, or simply more profitable ones.</div><div class='q-note'><ul class='mini-list' style='margin:0;'><li><code>imposibility</code> → <strong class='ans-right'>implications</strong>：首句的 <code>consequences</code> 是语义线索；<code>have far-reaching implications for ...</code> 表示“对……有深远影响”（另注意“不可能”拼作 <code>impossibility</code>，双写 <code>s</code>）。</li><li><code>extension</code> → <strong class='ans-right'>expansion</strong>：后文提到居民被迫搬迁，强调城市规模扩张，常用 <code>urban expansion</code>；<code>extension</code> 多指道路、线路或期限的延伸。</li><li><code>increasings</code> → <strong class='ans-right'>intensifies</strong>：<code>while</code> 后的主语是不可数名词短语 <code>increased construction</code>，空处缺三单谓语动词；<code>intensify → intensifies</code>（加剧），表示施工增多加剧碳排放。</li></ul></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img loading="lazy" id="lightbox-img" src="" alt="预览" />
+</div>
+
+<script>
+  const validTabs = ['overview', 'speaking', 'writing', 'listening', 'reading'];
+  function switchTab(tab, updateHash = true) {
+    if (!validTabs.includes(tab)) tab = 'overview';
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    document.querySelectorAll('.panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'panel-' + tab);
+    });
+    if (updateHash && location.hash !== '#' + tab) {
+      try {
+        history.replaceState(null, '', '#' + tab);
+      } catch (e) {}
+    }
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      switchTab(btn.dataset.tab);
+    });
+  });
+
+  document.querySelectorAll('[data-tab-jump]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      switchTab(el.dataset.tabJump);
+    });
+  });
+
+  document.querySelectorAll('details[data-js-collapse="true"]').forEach(d => {
+    d.removeAttribute('open');
+  });
+
+  function syncFromHash() {
+    const raw = location.hash.replace('#', '').replace(/^panel-/, '');
+    if (validTabs.includes(raw)) switchTab(raw, false);
+  }
+  window.addEventListener('hashchange', syncFromHash);
+  if (location.hash) syncFromHash();
+
+  document.querySelectorAll('.zoomable').forEach(img => {
+    img.addEventListener('click', () => {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  document.querySelectorAll('.speed-group').forEach(group => {
+    const audio = document.getElementById(group.dataset.target);
+    group.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        audio.playbackRate = parseFloat(btn.dataset.rate);
+        group.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  });
+</script>
+</body>
+</html>
