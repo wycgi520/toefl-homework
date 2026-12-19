@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>托福每日作业 · 吴国易 · 2026-12-19</title>
+<script>document.documentElement.classList.add('js-enabled');</script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --text: #111827;
+    --muted: #4b5563;
+    --subtle: #6b7280;
+    --border: #e5e7eb;
+    --speaking: #0f766e;
+    --writing: #3730a3;
+    --listening: #1d4ed8;
+    --reading: #047857;
+    --ok-bg: #ecfdf5;
+    --ok-text: #065f46;
+    --err-bg: #fef2f2;
+    --err-text: #991b1b;
+    --warn-bg: #fffbeb;
+    --warn-text: #92400e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 20px 14px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+  }
+  .topbar {
+    padding: 20px 28px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .topbar-meta {
+    font-size: 13.5px;
+    color: var(--muted);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .nojs-banner {
+    padding: 9px 28px;
+    background: #f0fdf4;
+    border-bottom: 1px solid #bbf7d0;
+    font-size: 12.5px;
+    color: #166534;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .js-enabled .nojs-banner { display: none; }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    gap: 4px;
+    padding: 0 24px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    padding: 13px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--subtle);
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .js-enabled .tab-btn.active { color: var(--text); }
+  .js-enabled .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 2.5px;
+    border-radius: 2px 2px 0 0;
+    background: var(--tab-color, var(--text));
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-speaking { background: var(--speaking); }
+  .dot-writing { background: var(--writing); }
+  .dot-listening { background: var(--listening); }
+  .dot-reading { background: var(--reading); }
+
+  /* Progressive enhancement: No-JS shows all vertically; JS switches tabs */
+  .panel {
+    display: block;
+    padding: 26px 28px 34px;
+    scroll-margin-top: 52px;
+  }
+  .panel + .panel { border-top: 8px solid var(--bg); }
+  .js-enabled .panel { display: none; border-top: none; }
+  .js-enabled .panel.active { display: block; }
+
+  .panel-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--banner-accent, var(--text));
+  }
+  .panel-banner-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .panel-top-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--subtle);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .panel-top-link:hover { color: var(--text); }
+  .js-enabled .panel-banner { display: none; }
+
+  /* Overview */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .ov-card {
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ov-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    border-color: var(--card-accent);
+  }
+  .ov-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ov-subject {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .ov-metric {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--card-accent);
+    line-height: 1.25;
+  }
+  .ov-list {
+    margin: 0;
+    padding-left: 17px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .ov-list li { margin: 3px 0; }
+  .ov-go {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--card-accent);
+  }
+
+  /* Stat strip */
+  .stat-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f9fafb;
+    margin-bottom: 22px;
+  }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-k { font-size: 11.5px; color: var(--subtle); }
+  .stat-v { font-size: 15px; font-weight: 700; color: var(--text); }
+  .accent-speaking { color: var(--speaking); }
+  .accent-writing { color: var(--writing); }
+  .accent-listening { color: var(--listening); }
+  .accent-reading { color: var(--reading); }
+
+  /* Mistake highlight strip */
+  .mistake-banner {
+    padding: 12px 16px;
+    border-radius: 11px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #7f1d1d;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+  .mistake-banner strong { color: #991b1b; }
+
+  .info-banner {
+    padding: 11px 15px;
+    border-radius: 11px;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #312e81;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+
+  .section { margin-bottom: 28px; }
+  .section:last-child { margin-bottom: 0; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+  .section-title::before {
+    content: "";
+    width: 4px;
+    height: 16px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .bar-speaking::before { background: var(--speaking); }
+  .bar-writing::before { background: var(--writing); }
+  .bar-listening::before { background: var(--listening); }
+  .bar-reading::before { background: var(--reading); }
+
+  .sub-heading {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sub-heading:first-of-type { margin-top: 8px; }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: #ffffff;
+    margin-bottom: 12px;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .img-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f9fafb;
+    padding: 12px;
+    text-align: center;
+  }
+  .img-box img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+    margin: 0 auto;
+  }
+  .js-enabled .img-box img { cursor: zoom-in; }
+  .img-box.phone img { max-width: 340px; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+  .pill-err { background: var(--err-bg); color: var(--err-text); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+
+  /* Passage & Cloze styles */
+  .passage-box {
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--reading);
+    border-radius: 11px;
+    background: #fafafa;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #1f2937;
+  }
+  .passage-box p { margin: 0 0 10px; }
+  .passage-box p:last-child { margin-bottom: 0; }
+  .cloze-passage {
+    font-size: 14.5px;
+    line-height: 1.95;
+    color: #1f2937;
+    margin-top: 6px;
+  }
+  .blank-ok {
+    display: inline-block;
+    padding: 0 6px;
+    margin: 0 1px;
+    border-radius: 5px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .blank-err {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 0 7px;
+    margin: 0 2px;
+    border-radius: 6px;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    line-height: 1.55;
+  }
+  .blank-err del {
+    color: #b91c1c;
+    text-decoration-thickness: 1.5px;
+  }
+  .blank-arrow {
+    color: #6b7280;
+    font-size: 12px;
+  }
+  .blank-err strong {
+    color: #065f46;
+    font-weight: 700;
+  }
+
+  /* MCQ option list */
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 8px 0 4px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #374151;
+    background: #f9fafb;
+    border: 1px solid transparent;
+  }
+  .opt-letter { font-weight: 700; color: var(--muted); flex-shrink: 0; }
+  .opt-text { flex: 1; }
+  .opt-item.opt-right {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+    font-weight: 600;
+  }
+  .opt-item.opt-right .opt-letter { color: #065f46; }
+  .opt-item.opt-wrong {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+    font-weight: 600;
+  }
+  .opt-item.opt-wrong .opt-letter { color: #991b1b; }
+  .opt-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .tag-ok { background: #d1fae5; color: #065f46; }
+  .tag-err { background: #fee2e2; color: #991b1b; }
+
+  /* Tables */
+  .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: #f9fafb;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  tr:last-child td { border-bottom: none; }
+  .col-num { width: 48px; color: var(--subtle); white-space: nowrap; }
+  .col-word { font-weight: 600; }
+  .col-ipa { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  .prep { color: var(--speaking); text-decoration: underline; text-underline-offset: 2px; }
+  .word-ex { font-size: 12px; color: var(--subtle); margin-top: 2px; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #f3f4f6;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.92em;
+    color: #1f2937;
+  }
+  mark {
+    background: #fef08a;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  /* Details */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  details:last-child { margin-bottom: 0; }
+  details summary {
+    padding: 11px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    background: #f9fafb;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after {
+    content: "展开";
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--subtle);
+    flex-shrink: 0;
+  }
+  details[open] summary::after { content: "收起"; }
+  details .details-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+  details .details-body.flush { padding: 0; overflow-x: auto; }
+
+  /* Q cards */
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    background: #ffffff;
+  }
+  .q-card:last-child { margin-bottom: 0; }
+  .q-card.is-ok { border-left: 3.5px solid #059669; }
+  .q-card.is-err { border-left: 3.5px solid #dc2626; }
+  .q-card.is-warn { border-left: 3.5px solid #d97706; }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .q-prompt {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .q-ans { font-size: 14px; margin: 4px 0; }
+  .ans-label { font-size: 12.5px; color: var(--subtle); margin-right: 4px; }
+  .ans-right { color: #065f46; }
+  .q-note {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* Listening */
+  .step-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--listening);
+    margin-bottom: 8px;
+  }
+  .step-text { font-size: 14.5px; color: var(--text); }
+  .step-text ul { margin: 0; padding-left: 18px; }
+  .step-text li { margin: 8px 0; }
+  audio {
+    width: 100%;
+    height: 40px;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .speed-group {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .js-enabled .speed-group { display: inline-flex; }
+  .speed-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .speed-btn.active, .speed-btn:hover {
+    border-color: var(--listening);
+    color: var(--listening);
+    font-weight: 600;
+  }
+  .tree { list-style: none; padding-left: 0; margin: 0; }
+  .tree ul {
+    list-style: none;
+    padding-left: 20px;
+    margin: 5px 0 4px;
+    border-left: 2px solid #dbeafe;
+  }
+  .tree li { margin: 5px 0; font-size: 14px; }
+  .tree-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 5px;
+    background: #eff6ff;
+    color: var(--listening);
+    margin-right: 6px;
+  }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    font-size: 13px;
+  }
+  .mini-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .mini-list li { margin: 5px 0; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 10px; }
+
+  @media (max-width: 680px) {
+    body { padding: 8px 6px 28px; }
+    .topbar { padding: 16px 16px 12px; }
+    .nojs-banner { padding: 8px 16px; }
+    .tabs { padding: 0 10px; }
+    .tab-btn { padding: 11px 12px; font-size: 13.5px; }
+    .panel { padding: 18px 16px 24px; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .opt-item { flex-wrap: wrap; }
+  }
+  .back-index-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #eff6ff;
+  }
+  .back-index-link:hover { background: #dbeafe; }
+</style>
+</head>
+<body>
+<div class="shell" id="top">
+  <header class="topbar">
+    <h1>托福每日作业</h1>
+    <div class="topbar-meta">
+      <a class="back-index-link" href="../">← 全部日期</a>
+      <span>吴国易 (Sam)</span>
+      <span>2026-12-19</span>
+    </div>
+  </header>
+
+  <div class="nojs-banner">
+    <span>微信直读模式：已自动展开全部四科内容，点击上方标签或直接上下滑动即可浏览（如需分页视图或倍速播放，可点右上角用浏览器打开）。</span>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <a class="tab-btn active" href="#panel-overview" data-tab="overview" style="--tab-color:#111827">概览</a>
+    <a class="tab-btn" href="#panel-speaking" data-tab="speaking" style="--tab-color:var(--speaking)"><span class="dot dot-speaking"></span>口语</a>
+    <a class="tab-btn" href="#panel-writing" data-tab="writing" style="--tab-color:var(--writing)"><span class="dot dot-writing"></span>写作</a>
+    <a class="tab-btn" href="#panel-listening" data-tab="listening" style="--tab-color:var(--listening)"><span class="dot dot-listening"></span>听力</a>
+    <a class="tab-btn" href="#panel-reading" data-tab="reading" style="--tab-color:var(--reading)"><span class="dot dot-reading"></span>阅读</a>
+  </nav>
+
+  <main>
+    <div class="panel active" id="panel-overview">
+      <div class="overview-grid">
+        <a class="ov-card" href="#panel-speaking" data-tab-jump="speaking" style="--card-accent:var(--speaking)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-speaking"></span>口语</span>
+            <span class="pill pill-ok">已达标</span>
+          </div>
+          <div class="ov-metric">180 / 150 词</div>
+          <ul class="ov-list">
+            <li>Day 12 · 游乐园与售票处 全通关（143/143）</li>
+            <li>Day 13 · 购物与生活消费 推进第 01 组 超市（#1–#29，另含复听 8 词）</li>
+            <li>含打卡截图、15 条重点介词搭配与 172 词完整明细</li>
+          </ul>
+          <div class="ov-go">查看口语作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-writing" data-tab-jump="writing" style="--card-accent:var(--writing)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-writing"></span>写作</span>
+            <span class="pill pill-ok">错 1 题 · 已订正</span>
+          </div>
+          <div class="ov-metric">9 / 10 题</div>
+          <ul class="ov-list">
+            <li>每日 Build a Sentence 10 题，仅留错题 1 道深度复盘</li>
+            <li>固定搭配 <code>study for + 考试</code> 与名词短语 <code>my calculus test</code> 已订正</li>
+            <li>附词块模板、单数可数名词限定词排查铁律与高频搭配</li>
+          </ul>
+          <div class="ov-go">查看写作作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-listening" data-tab-jump="listening" style="--card-accent:var(--listening)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-listening"></span>听力</span>
+            <span class="pill pill-ok">4/4 步完成</span>
+          </div>
+          <div class="ov-metric">AT 精听 · Consumerism</div>
+          <ul class="ov-list">
+            <li>消费主义讲座（01:00）：主旨、三层框架与 5 句卡点精析</li>
+            <li>卡点词：relentless pursuit / perpetuate / equate … with / degradation</li>
+            <li>附原声材料、带高亮原文与全文跟读录音（01:22）</li>
+          </ul>
+          <div class="ov-go">查看听力作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-reading" data-tab-jump="reading" style="--card-accent:var(--reading)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-reading"></span>阅读</span>
+            <span class="pill pill-warn">TPO 6/10 + 78% + 学术 5/6</span>
+          </div>
+          <div class="ov-metric">6/10 + 78% · 学术 5/6</div>
+          <ul class="ov-list">
+            <li>New TPO 6 · 降雨与生态平衡 单词填空 6/10（03'00"，错 4 空）</li>
+            <li>Study.com Complete the Words 78%（39/50，5 篇错空 11 处）</li>
+            <li>Study.com 学术阅读《科技发展与伦理》5/6（仅错 Q7，附原文与复盘）</li>
+          </ul>
+          <div class="ov-go">查看阅读作业 →</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- ==================== 口语 ==================== -->
+    <div class="panel" id="panel-speaking">
+      <div class="panel-banner" style="--banner-accent:var(--speaking)">
+        <span class="panel-banner-title"><span class="dot dot-speaking"></span>一、口语作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">今日场景</span><span class="stat-v">Day 12 游乐园（全通关） + Day 13 购物与生活消费（G01）</span></div>
+        <div class="stat"><span class="stat-k">今日进度</span><span class="stat-v accent-speaking">180 / 150 词（已达标）</span></div>
+        <div class="stat"><span class="stat-k">场景明细</span><span class="stat-v">Day 12: 143/143 · Day 13: 29/173（另含复听 8 词）</span></div>
+        <div class="stat"><span class="stat-k">今日范围</span><span class="stat-v">Day 12 #1–#143 + Day 13 #1–#29（共 5 组）</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">朗读打卡截图</h2>
+        <div class="img-box phone">
+          <img loading="lazy" class="zoomable" src="assets/img-01-4d50c1caa3.jpg" alt="口语朗读 Day 12 全通关并推进 Day 13 超市组 今日 180/150 词打卡截图" />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">重点介词搭配（Day 12 全场景 15 条）</h2>
+        <div class="card">
+          <div class="chip-list"><div class='chip'><strong>wait in line</strong> · 排队等候</div><div class='chip'><strong>get in line</strong> · 去排队</div><div class='chip'><strong>get off the ride</strong> · 下项目</div><div class='chip'><strong>not scary at all</strong> · 一点也不可怕</div><div class='chip'><strong>listen to instructions</strong> · 听从指示</div><div class='chip'><strong>cool off</strong> · 降温</div><div class='chip'><strong>eat between rides</strong> · 项目之间吃东西</div><div class='chip'><strong>head to the next ride</strong> · 去下一个项目</div><div class='chip'><strong>walk across the park</strong> · 横穿园区</div><div class='chip'><strong>meet at a landmark</strong> · 在地标处集合</div><div class='chip'><strong>stick to the plan</strong> · 按计划来</div><div class='chip'><strong>fun for all ages</strong> · 老少皆宜</div><div class='chip'><strong>highlight of the trip</strong> · 行程亮点</div><div class='chip'><strong>sold out</strong> · 售罄</div><div class='chip'><strong>pick up</strong> · 取票</div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">朗读词表（Day 12 全 4 组 143 词 + Day 13 第 01 组 29 词 · 共 172 词）</h2>
+        <details><summary>Day 12 · 第 01 组｜Rides &amp; Waiting / Safety &amp; Instructions（#1–#35 · 35 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#1</td><td class='col-word'>wait <strong class='prep'>in</strong> line</td><td class='col-ipa'>/weɪt ɪn laɪn/</td><td>排队等候</td></tr><tr><td class='col-num'>#2</td><td class='col-word'>long wait time</td><td class='col-ipa'>/lɔŋ weɪt taɪm/</td><td>等待时间长</td></tr><tr><td class='col-num'>#3</td><td class='col-word'>short wait</td><td class='col-ipa'>/ʃɔrt weɪt/</td><td>等待时间短</td></tr><tr><td class='col-num'>#4</td><td class='col-word'>line moves slowly</td><td class='col-ipa'>/laɪn muvz sˈloʊli/</td><td>队伍走得慢</td></tr><tr><td class='col-num'>#5</td><td class='col-word'>line moves quickly</td><td class='col-ipa'>/laɪn muvz ˈkwɪkli/</td><td>队伍走得快</td></tr><tr><td class='col-num'>#6</td><td class='col-word'>get <strong class='prep'>in</strong> line</td><td class='col-ipa'>/gɛt ɪn laɪn/</td><td>去排队</td></tr><tr><td class='col-num'>#7</td><td class='col-word'>join the queue</td><td class='col-ipa'>/ʤɔɪn ðə kju/</td><td>加入队伍</td></tr><tr><td class='col-num'>#8</td><td class='col-word'>skip the line</td><td class='col-ipa'>/skɪp ðə laɪn/</td><td>插队 / 快速通行</td></tr><tr><td class='col-num'>#9</td><td class='col-word'>use a fast pass</td><td class='col-ipa'>/juz ə fæst pæs/</td><td>使用快速通行证</td></tr><tr><td class='col-num'>#10</td><td class='col-word'>estimated wait time</td><td class='col-ipa'>/ˈɛstəˌmeɪtɪd weɪt taɪm/</td><td>预计等待时间</td></tr><tr><td class='col-num'>#11</td><td class='col-word'>board the ride</td><td class='col-ipa'>/bɔrd ðə raɪd/</td><td>上项目</td></tr><tr><td class='col-num'>#12</td><td class='col-word'>get <strong class='prep'>off</strong> the ride</td><td class='col-ipa'>/gɛt ɔf ðə raɪd/</td><td>下项目</td></tr><tr><td class='col-num'>#13</td><td class='col-word'>enjoy the ride</td><td class='col-ipa'>/ˌɛnˈʤɔɪ ðə raɪd/</td><td>享受项目</td></tr><tr><td class='col-num'>#14</td><td class='col-word'>scream the whole time</td><td class='col-ipa'>/skrim ðə hoʊl taɪm/</td><td>全程尖叫</td></tr><tr><td class='col-num'>#15</td><td class='col-word'>feel dizzy</td><td class='col-ipa'>/fil ˈdɪzi/</td><td>感到头晕</td></tr><tr><td class='col-num'>#16</td><td class='col-word'>feel thrilled</td><td class='col-ipa'>/fil θrɪld/</td><td>感到兴奋</td></tr><tr><td class='col-num'>#17</td><td class='col-word'>too intense</td><td class='col-ipa'>/tu ˌɪnˈtɛns/</td><td>太刺激</td></tr><tr><td class='col-num'>#18</td><td class='col-word'>not scary <strong class='prep'>at</strong> all</td><td class='col-ipa'>/nɑt ˈskɛri æt ɔl/</td><td>一点也不可怕</td></tr><tr><td class='col-num'>#19</td><td class='col-word'>ride is closed</td><td class='col-ipa'>/raɪd ɪz kloʊzd/</td><td>项目关闭</td></tr><tr><td class='col-num'>#20</td><td class='col-word'>ride reopens</td><td class='col-ipa'>/raɪd riˈoʊpənz/</td><td>项目重新开放</td></tr><tr><td class='col-num'>#21</td><td class='col-word'>secure your belongings</td><td class='col-ipa'>/sɪˈkjʊr jʊr bɪˈlɔŋɪŋz/</td><td>固定好随身物品</td></tr><tr><td class='col-num'>#22</td><td class='col-word'>remove loose items</td><td class='col-ipa'>/riˈmuv lus ˈaɪtəmz/</td><td>取下松散物品</td></tr><tr><td class='col-num'>#23</td><td class='col-word'>fasten the seatbelt</td><td class='col-ipa'>/ˈfæsən ðə ˈsitˌbɛlt/</td><td>系好安全带</td></tr><tr><td class='col-num'>#24</td><td class='col-word'>pull down the lap bar</td><td class='col-ipa'>/pʊl daʊn ðə læp bɑr/</td><td>放下压杆</td></tr><tr><td class='col-num'>#25</td><td class='col-word'>keep hands inside</td><td class='col-ipa'>/kip hændz ˌɪnˈsaɪd/</td><td>手放在里面</td></tr><tr><td class='col-num'>#26</td><td class='col-word'>follow safety rules</td><td class='col-ipa'>/ˈfɑloʊ ˈseɪfti rulz/</td><td>遵守安全规则</td></tr><tr><td class='col-num'>#27</td><td class='col-word'>listen <strong class='prep'>to</strong> instructions</td><td class='col-ipa'>/ˈlɪsən tu ˌɪnˈstrəkʃənz/</td><td>听从指示</td></tr><tr><td class='col-num'>#28</td><td class='col-word'>minimum height required</td><td class='col-ipa'>/ˈmɪnəməm haɪt rɪˈkwaɪərd/</td><td>需要最低身高</td></tr><tr><td class='col-num'>#29</td><td class='col-word'>height requirement applies</td><td class='col-ipa'>/haɪt rɪˈkwaɪrmənt əˈplaɪz/</td><td>有身高限制</td></tr><tr><td class='col-num'>#30</td><td class='col-word'>safety check completed</td><td class='col-ipa'>/ˈseɪfti ʧɛk kəmˈplitɪd/</td><td>安检完成</td></tr><tr><td class='col-num'>#31</td><td class='col-word'>ride attendant</td><td class='col-ipa'>/raɪd əˈtɛndənt/</td><td>项目工作人员</td></tr><tr><td class='col-num'>#32</td><td class='col-word'>safety briefing</td><td class='col-ipa'>/ˈseɪfti ˈbrifɪŋ/</td><td>安全说明</td></tr><tr><td class='col-num'>#33</td><td class='col-word'>emergency stop</td><td class='col-ipa'>/ˈimərʤənsi stɑp/</td><td>紧急停止</td></tr><tr><td class='col-num'>#34</td><td class='col-word'>exit calmly</td><td class='col-ipa'>/ˈɛksət ˈkɑmli/</td><td>冷静离开</td></tr><tr><td class='col-num'>#35</td><td class='col-word'>report an issue</td><td class='col-ipa'>/rɪˈpɔrt ən ˈɪʃu/</td><td>报告问题</td></tr></tbody></table></div></details><details><summary>Day 12 · 第 02 组｜Tickets &amp; Access / Food &amp; Breaks / Navigation &amp; Planning（#36–#72 · 37 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#36</td><td class='col-word'>scan the wristband</td><td class='col-ipa'>/skæn ðə ˈrɪstbænd/</td><td>扫描手环</td></tr><tr><td class='col-num'>#37</td><td class='col-word'>ticket not valid</td><td class='col-ipa'>/ˈtɪkɪt nɑt ˈvælɪd/</td><td>门票无效</td></tr><tr><td class='col-num'>#38</td><td class='col-word'>upgrade the ticket</td><td class='col-ipa'>/əpˈgreɪd ðə ˈtɪkɪt/</td><td>升级门票</td></tr><tr><td class='col-num'>#39</td><td class='col-word'>pay the difference</td><td class='col-ipa'>/peɪ ðə ˈdɪfərəns/</td><td>补差价</td></tr><tr><td class='col-num'>#40</td><td class='col-word'>re-entry permitted</td><td class='col-ipa'>/ri ˈɛntri pərˈmɪtɪd/</td><td>允许再次入园</td></tr><tr><td class='col-num'>#41</td><td class='col-word'>no re-entry allowed</td><td class='col-ipa'>/noʊ ri ˈɛntri əˈlaʊd/</td><td>不可再次入园</td></tr><tr><td class='col-num'>#42</td><td class='col-word'>lost ticket</td><td class='col-ipa'>/lɔst ˈtɪkɪt/</td><td>门票丢失</td></tr><tr><td class='col-num'>#43</td><td class='col-word'>replace the ticket</td><td class='col-ipa'>/ˌriˈpleɪs ðə ˈtɪkɪt/</td><td>补办门票</td></tr><tr><td class='col-num'>#44</td><td class='col-word'>enter the park</td><td class='col-ipa'>/ˈɛntər ðə pɑrk/</td><td>进入园区</td></tr><tr><td class='col-num'>#45</td><td class='col-word'>leave the park</td><td class='col-ipa'>/liv ðə pɑrk/</td><td>离开园区</td></tr><tr><td class='col-num'>#46</td><td class='col-word'>last entry time</td><td class='col-ipa'>/læst ˈɛntri taɪm/</td><td>最晚入园时间</td></tr><tr><td class='col-num'>#47</td><td class='col-word'>park closing soon</td><td class='col-ipa'>/pɑrk ˈkloʊzɪŋ sun/</td><td>园区即将关闭</td></tr><tr><td class='col-num'>#48</td><td class='col-word'>final ride call</td><td class='col-ipa'>/ˈfaɪnəl raɪd kɔl/</td><td>最后一轮项目</td></tr><tr><td class='col-num'>#49</td><td class='col-word'>grab a snack</td><td class='col-ipa'>/græb ə snæk/</td><td>吃点零食</td></tr><tr><td class='col-num'>#50</td><td class='col-word'>take a break</td><td class='col-ipa'>/teɪk ə breɪk/</td><td>休息一下</td></tr><tr><td class='col-num'>#51</td><td class='col-word'>cool <strong class='prep'>off</strong></td><td class='col-ipa'>/kul ɔf/</td><td>降温</td></tr><tr><td class='col-num'>#52</td><td class='col-word'>stay hydrated</td><td class='col-ipa'>/steɪ ˈhaɪˌdreɪtəd/</td><td>多喝水</td></tr><tr><td class='col-num'>#53</td><td class='col-word'>refill a bottle</td><td class='col-ipa'>/ˌriˈfɪl ə ˈbɑtəl/</td><td>续水</td></tr><tr><td class='col-num'>#54</td><td class='col-word'>eat <strong class='prep'>between</strong> rides</td><td class='col-ipa'>/it bɪˈtwin raɪdz/</td><td>项目之间吃东西</td></tr><tr><td class='col-num'>#55</td><td class='col-word'>picnic area</td><td class='col-ipa'>/ˈpɪkˌnɪk ˈɛriə/</td><td>野餐区</td></tr><tr><td class='col-num'>#56</td><td class='col-word'>find a seat</td><td class='col-ipa'>/faɪnd ə sit/</td><td>找座位</td></tr><tr><td class='col-num'>#57</td><td class='col-word'>shaded seating</td><td class='col-ipa'>/ˈʃeɪdɪd ˈsitɪŋ/</td><td>阴凉座位</td></tr><tr><td class='col-num'>#58</td><td class='col-word'>rest your feet</td><td class='col-ipa'>/rɛst jʊr fit/</td><td>歇歇脚</td></tr><tr><td class='col-num'>#59</td><td class='col-word'>food prices are high</td><td class='col-ipa'>/fud ˈpraɪsɪz ər haɪ/</td><td>食物价格高</td></tr><tr><td class='col-num'>#60</td><td class='col-word'>worth the price</td><td class='col-ipa'>/wərθ ðə praɪs/</td><td>值得这个价</td></tr><tr><td class='col-num'>#61</td><td class='col-word'>share food</td><td class='col-ipa'>/ʃɛr fud/</td><td>分着吃</td></tr><tr><td class='col-num'>#62</td><td class='col-word'>check the park map</td><td class='col-ipa'>/ʧɛk ðə pɑrk mæp/</td><td>查看园区地图</td></tr><tr><td class='col-num'>#63</td><td class='col-word'>plan the route</td><td class='col-ipa'>/plæn ðə rut/</td><td>规划路线</td></tr><tr><td class='col-num'>#64</td><td class='col-word'>head <strong class='prep'>to</strong> the next ride</td><td class='col-ipa'>/hɛd tu ðə nɛkst raɪd/</td><td>去下一个项目</td></tr><tr><td class='col-num'>#65</td><td class='col-word'>nearby attraction</td><td class='col-ipa'>/ˌnɪrˈbaɪ əˈtrækʃən/</td><td>附近项目</td></tr><tr><td class='col-num'>#66</td><td class='col-word'>walk <strong class='prep'>across</strong> the park</td><td class='col-ipa'>/wɔk əˈkrɔs ðə pɑrk/</td><td>横穿园区</td></tr><tr><td class='col-num'>#67</td><td class='col-word'>meet <strong class='prep'>at</strong> a landmark</td><td class='col-ipa'>/mit æt ə ˈlændˌmɑrk/</td><td>在地标处集合</td></tr><tr><td class='col-num'>#68</td><td class='col-word'>set a meeting point</td><td class='col-ipa'>/sɛt ə ˈmitɪŋ pɔɪnt/</td><td>设定集合点</td></tr><tr><td class='col-num'>#69</td><td class='col-word'>stick <strong class='prep'>to</strong> the plan</td><td class='col-ipa'>/stɪk tu ðə plæn/</td><td>按计划来</td></tr><tr><td class='col-num'>#70</td><td class='col-word'>change plans</td><td class='col-ipa'>/ʧeɪnʤ plænz/</td><td>改计划</td></tr><tr><td class='col-num'>#71</td><td class='col-word'>maximize ride time</td><td class='col-ipa'>/ˈmæksəˌmaɪz raɪd taɪm/</td><td>最大化游玩时间</td></tr><tr><td class='col-num'>#72</td><td class='col-word'>avoid peak hours</td><td class='col-ipa'>/əˈvɔɪd pik aʊərz/</td><td>避开高峰</td></tr></tbody></table></div></details><details><summary>Day 12 · 第 03 组｜Experience &amp; Evaluation / Repeat900 游乐园例句词（#73–#115 · 43 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#73</td><td class='col-word'>had a great time</td><td class='col-ipa'>/hæd ə greɪt taɪm/</td><td>玩得很开心</td></tr><tr><td class='col-num'>#74</td><td class='col-word'>totally worth it</td><td class='col-ipa'>/ˈtoʊtəli wərθ ɪt/</td><td>非常值得</td></tr><tr><td class='col-num'>#75</td><td class='col-word'>not worth the wait</td><td class='col-ipa'>/nɑt wərθ ðə weɪt/</td><td>不值得等</td></tr><tr><td class='col-num'>#76</td><td class='col-word'>exceeded expectations</td><td class='col-ipa'>/ɪkˈsidɪd ˌɛkspɛkˈteɪʃənz/</td><td>超出预期</td></tr><tr><td class='col-num'>#77</td><td class='col-word'>family-friendly</td><td class='col-ipa'>/ˌfæməli ˈfrendli/</td><td>适合家庭<div class='word-ex'>💬 The park is very family-friendly.</div></td></tr><tr><td class='col-num'>#78</td><td class='col-word'>fun <strong class='prep'>for</strong> all ages</td><td class='col-ipa'>/fən fər ɔl ˈeɪʤɪz/</td><td>老少皆宜</td></tr><tr><td class='col-num'>#79</td><td class='col-word'>crowded but fun</td><td class='col-ipa'>/ˈkraʊdɪd bət fən/</td><td>人多但好玩</td></tr><tr><td class='col-num'>#80</td><td class='col-word'>too crowded</td><td class='col-ipa'>/tu ˈkraʊdɪd/</td><td>太拥挤</td></tr><tr><td class='col-num'>#81</td><td class='col-word'>well-organized</td><td class='col-ipa'>/ˌwel ˈɔːrɡənaɪzd/</td><td>组织得很好</td></tr><tr><td class='col-num'>#82</td><td class='col-word'>poorly managed</td><td class='col-ipa'>/ˈpurli ˈmænɪʤd/</td><td>管理混乱</td></tr><tr><td class='col-num'>#83</td><td class='col-word'>unforgettable experience</td><td class='col-ipa'>/ˌənfərˈgɛtəbəl ɪkˈspɪriəns/</td><td>难忘的体验</td></tr><tr><td class='col-num'>#84</td><td class='col-word'>would come back again</td><td class='col-ipa'>/wʊd kəm bæk əˈgɛn/</td><td>还会再来</td></tr><tr><td class='col-num'>#85</td><td class='col-word'>once-in-a-lifetime</td><td class='col-ipa'>/ˌwʌns ɪn ə ˈlaɪftaɪm/</td><td>一生一次的体验</td></tr><tr><td class='col-num'>#86</td><td class='col-word'>highlight <strong class='prep'>of</strong> the trip</td><td class='col-ipa'>/ˈhaɪˌlaɪt əv ðə trɪp/</td><td>行程亮点</td></tr><tr><td class='col-num'>#87</td><td class='col-word'>roller coaster</td><td class='col-ipa'>/ˈroʊlər ˈkoʊstər/</td><td>过山车<div class='word-ex'>💬 The roller coaster has a ninety-second drop.</div></td></tr><tr><td class='col-num'>#88</td><td class='col-word'>ferris wheel</td><td class='col-ipa'>/ˈfɛrɪs wil/</td><td>摩天轮<div class='word-ex'>💬 The ferris wheel gives a great view of the park.</div></td></tr><tr><td class='col-num'>#89</td><td class='col-word'>carousel</td><td class='col-ipa'>/ˈkɛrəˌsɛl/</td><td>旋转木马<div class='word-ex'>💬 My daughter loves the carousel.</div></td></tr><tr><td class='col-num'>#90</td><td class='col-word'>ride</td><td class='col-ipa'>/raɪd/</td><td>游乐设施<div class='word-ex'>💬 What ride do you want to go on next?</div></td></tr><tr><td class='col-num'>#91</td><td class='col-word'>ticket</td><td class='col-ipa'>/ˈtɪkɪt/</td><td>门票<div class='word-ex'>💬 I bought a ticket that includes all rides.</div></td></tr><tr><td class='col-num'>#92</td><td class='col-word'>wristband</td><td class='col-ipa'>/ˈrɪstbænd/</td><td>腕带<div class='word-ex'>💬 The wristband lets you skip the line.</div></td></tr><tr><td class='col-num'>#93</td><td class='col-word'>queue</td><td class='col-ipa'>/kju/</td><td>队伍<div class='word-ex'>💬 The queue for the water ride is long.</div></td></tr><tr><td class='col-num'>#94</td><td class='col-word'>line</td><td class='col-ipa'>/laɪn/</td><td>队伍<div class='word-ex'>💬 I waited in line for thirty minutes.</div></td></tr><tr><td class='col-num'>#95</td><td class='col-word'>height restriction</td><td class='col-ipa'>/haɪt riˈstrɪkʃən/</td><td>身高限制<div class='word-ex'>💬 There’s a height restriction on this ride.</div></td></tr><tr><td class='col-num'>#96</td><td class='col-word'>thrill ride</td><td class='col-ipa'>/θrɪl raɪd/</td><td>刺激项目<div class='word-ex'>💬 That thrill ride is too intense for me.</div></td></tr><tr><td class='col-num'>#97</td><td class='col-word'>water ride</td><td class='col-ipa'>/ˈwɔtər raɪd/</td><td>水上项目<div class='word-ex'>💬 You’ll get soaked on this water ride.</div></td></tr><tr><td class='col-num'>#98</td><td class='col-word'>bumper cars</td><td class='col-ipa'>/ˈbəmpər kɑz/</td><td>碰碰车<div class='word-ex'>💬 Let’s go on the bumper cars.</div></td></tr><tr><td class='col-num'>#99</td><td class='col-word'>arcade</td><td class='col-ipa'>/ɑrˈkeɪd/</td><td>游戏厅<div class='word-ex'>💬 The arcade has classic games.</div></td></tr><tr><td class='col-num'>#100</td><td class='col-word'>cotton candy</td><td class='col-ipa'>/ˈkɔtən ˈkændi/</td><td>棉花糖<div class='word-ex'>💬 She’s eating pink cotton candy.</div></td></tr><tr><td class='col-num'>#101</td><td class='col-word'>popcorn</td><td class='col-ipa'>/ˈpɑpˌkɔrn/</td><td>爆米花<div class='word-ex'>💬 The popcorn smells buttery.</div></td></tr><tr><td class='col-num'>#102</td><td class='col-word'>souvenir</td><td class='col-ipa'>/ˌsuvəˈnɪr/</td><td>纪念品<div class='word-ex'>💬 I bought a souvenir mug for my friend.</div></td></tr><tr><td class='col-num'>#103</td><td class='col-word'>theme park</td><td class='col-ipa'>/θim pɑrk/</td><td>主题公园<div class='word-ex'>💬 This theme park has an adventure area.</div></td></tr><tr><td class='col-num'>#104</td><td class='col-word'>admission</td><td class='col-ipa'>/ədˈmɪʃən/</td><td>入场费<div class='word-ex'>💬 Admission includes all shows.</div></td></tr><tr><td class='col-num'>#105</td><td class='col-word'>season pass</td><td class='col-ipa'>/ˈsizən pæs/</td><td>季卡<div class='word-ex'>💬 A season pass is worth it if you visit often.</div></td></tr><tr><td class='col-num'>#106</td><td class='col-word'>locker</td><td class='col-ipa'>/ˈlɑkər/</td><td>储物柜<div class='word-ex'>💬 We rented a locker for our bags.</div></td></tr><tr><td class='col-num'>#107</td><td class='col-word'>map</td><td class='col-ipa'>/mæp/</td><td>地图<div class='word-ex'>💬 Take a park map at the entrance.</div></td></tr><tr><td class='col-num'>#108</td><td class='col-word'>performance</td><td class='col-ipa'>/pərˈfɔrməns/</td><td>表演<div class='word-ex'>💬 The street performance starts at noon.</div></td></tr><tr><td class='col-num'>#109</td><td class='col-word'>parade</td><td class='col-ipa'>/pəreɪd/</td><td>巡游<div class='word-ex'>💬 The parade goes through the main street.</div></td></tr><tr><td class='col-num'>#110</td><td class='col-word'>fireworks</td><td class='col-ipa'>/ˈfaɪrˌwərks/</td><td>烟花<div class='word-ex'>💬 The fireworks show is at nine p.m.</div></td></tr><tr><td class='col-num'>#111</td><td class='col-word'>haunted house</td><td class='col-ipa'>/ˈhɔntɪd haʊs/</td><td>鬼屋<div class='word-ex'>💬 The haunted house was really scary.</div></td></tr><tr><td class='col-num'>#112</td><td class='col-word'>log flume</td><td class='col-ipa'>/lɔg flum/</td><td>原木滑道<div class='word-ex'>💬 We got wet on the log flume.</div></td></tr><tr><td class='col-num'>#113</td><td class='col-word'>spinning</td><td class='col-ipa'>/ˈspɪnɪŋ/</td><td>旋转<div class='word-ex'>💬 The spinning ride made me dizzy.</div></td></tr><tr><td class='col-num'>#114</td><td class='col-word'>motion sickness</td><td class='col-ipa'>/ˈmoʊʃən ˈsɪknəs/</td><td>晕动症<div class='word-ex'>💬 She got motion sickness on the ride.</div></td></tr><tr><td class='col-num'>#115</td><td class='col-word'>kiddie ride</td><td class='col-ipa'>/ˈkɪdi raɪd/</td><td>儿童游乐设施<div class='word-ex'>💬 The kiddie rides are over there.</div></td></tr></tbody></table></div></details><details><summary>Day 12 · 第 04 组｜Repeat900 售票处例句词（#116–#143 · 28 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#116</td><td class='col-word'>box office</td><td class='col-ipa'>/bɑks ˈɔfəs/</td><td>售票处<div class='word-ex'>💬 The box office opens at ten.</div></td></tr><tr><td class='col-num'>#117</td><td class='col-word'>window</td><td class='col-ipa'>/ˈwɪndoʊ/</td><td>窗口<div class='word-ex'>💬 Please proceed to window three.</div></td></tr><tr><td class='col-num'>#118</td><td class='col-word'>cash</td><td class='col-ipa'>/kæʃ/</td><td>现金<div class='word-ex'>💬 I’m paying in cash.</div></td></tr><tr><td class='col-num'>#119</td><td class='col-word'>credit card</td><td class='col-ipa'>/ˈkrɛdɪt kɑrd/</td><td>信用卡<div class='word-ex'>💬 You can pay by credit card.</div></td></tr><tr><td class='col-num'>#120</td><td class='col-word'>purchase</td><td class='col-ipa'>/ˈpərʧəs/</td><td>购买<div class='word-ex'>💬 I purchased the tickets online.</div></td></tr><tr><td class='col-num'>#121</td><td class='col-word'>reservation</td><td class='col-ipa'>/ˌrɛzərˈveɪʃən/</td><td>预订<div class='word-ex'>💬 I have a reservation under my name.</div></td></tr><tr><td class='col-num'>#122</td><td class='col-word'>advance</td><td class='col-ipa'>/ədˈvæns/</td><td>提前<div class='word-ex'>💬 You need to buy in advance for that concert.</div></td></tr><tr><td class='col-num'>#123</td><td class='col-word'>same day</td><td class='col-ipa'>/seɪm deɪ/</td><td>当日<div class='word-ex'>💬 Same day tickets might be available at the door.</div></td></tr><tr><td class='col-num'>#124</td><td class='col-word'>sold <strong class='prep'>out</strong></td><td class='col-ipa'>/soʊld aʊt/</td><td>售罄<div class='word-ex'>💬 The matinee is sold out.</div></td></tr><tr><td class='col-num'>#125</td><td class='col-word'>event</td><td class='col-ipa'>/ɪˈvɛnt/</td><td>活动<div class='word-ex'>💬 What time does the event start?</div></td></tr><tr><td class='col-num'>#126</td><td class='col-word'>concert</td><td class='col-ipa'>/ˈkɑnsərt/</td><td>音乐会<div class='word-ex'>💬 The concert has an intermission.</div></td></tr><tr><td class='col-num'>#127</td><td class='col-word'>play</td><td class='col-ipa'>/pleɪ/</td><td>话剧<div class='word-ex'>💬 We saw a fantastic play last night.</div></td></tr><tr><td class='col-num'>#128</td><td class='col-word'>sports</td><td class='col-ipa'>/spɔrts/</td><td>体育<div class='word-ex'>💬 I need tickets for the basketball game.</div></td></tr><tr><td class='col-num'>#129</td><td class='col-word'>seat</td><td class='col-ipa'>/sit/</td><td>座位<div class='word-ex'>💬 Are there any front-row seats left?</div></td></tr><tr><td class='col-num'>#130</td><td class='col-word'>section</td><td class='col-ipa'>/ˈsɛkʃən/</td><td>区域<div class='word-ex'>💬 I’m looking for seats in the orchestra section.</div></td></tr><tr><td class='col-num'>#131</td><td class='col-word'>row</td><td class='col-ipa'>/roʊ/</td><td>排<div class='word-ex'>💬 Our seats are row five.</div></td></tr><tr><td class='col-num'>#132</td><td class='col-word'>price</td><td class='col-ipa'>/praɪs/</td><td>价格<div class='word-ex'>💬 What is the price for a student ticket?</div></td></tr><tr><td class='col-num'>#133</td><td class='col-word'>discount</td><td class='col-ipa'>/ˈdɪskaʊnt/</td><td>折扣<div class='word-ex'>💬 Is there a senior discount?</div></td></tr><tr><td class='col-num'>#134</td><td class='col-word'>student</td><td class='col-ipa'>/ˈstudənt/</td><td>学生<div class='word-ex'>💬 Show your student ID for a discount.</div></td></tr><tr><td class='col-num'>#135</td><td class='col-word'>senior</td><td class='col-ipa'>/ˈsinjər/</td><td>老年人<div class='word-ex'>💬 Senior tickets are ten percent off.</div></td></tr><tr><td class='col-num'>#136</td><td class='col-word'>military</td><td class='col-ipa'>/ˈmɪlɪˌtɛri/</td><td>军人<div class='word-ex'>💬 Military personnel get a special rate.</div></td></tr><tr><td class='col-num'>#137</td><td class='col-word'>scalper</td><td class='col-ipa'>/ˈskælpər/</td><td>黄牛<div class='word-ex'>💬 Watch out for scalpers outside.</div></td></tr><tr><td class='col-num'>#138</td><td class='col-word'>will call</td><td class='col-ipa'>/wɪl kɔl/</td><td>现场取票<div class='word-ex'>💬 I’ll pick up the tickets at will call.</div></td></tr><tr><td class='col-num'>#139</td><td class='col-word'>pick <strong class='prep'>up</strong></td><td class='col-ipa'>/pɪk əp/</td><td>取票<div class='word-ex'>💬 Where can I pick up my tickets?</div></td></tr><tr><td class='col-num'>#140</td><td class='col-word'>confirmation</td><td class='col-ipa'>/ˌkɑnfərˈmeɪʃən/</td><td>确认函<div class='word-ex'>💬 I have the email confirmation.</div></td></tr><tr><td class='col-num'>#141</td><td class='col-word'>print</td><td class='col-ipa'>/prɪnt/</td><td>打印<div class='word-ex'>💬 You don’t need to print; you can show your e-ticket.</div></td></tr><tr><td class='col-num'>#142</td><td class='col-word'>e-ticket</td><td class='col-ipa'>/i ˈtɪkɪt/</td><td>电子票<div class='word-ex'>💬 I have an e-ticket on my phone.</div></td></tr><tr><td class='col-num'>#143</td><td class='col-word'>venue</td><td class='col-ipa'>/ˈvɛnju/</td><td>场地<div class='word-ex'>💬 The venue has excellent acoustics.</div></td></tr></tbody></table></div></details><details><summary>Day 13 · 第 01 组｜超市 (Supermarket)（#1–#29 · 29 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#1</td><td class='col-word'>checkout</td><td class='col-ipa'>/ˈʧɛkˌaʊt/</td><td>结账<div class='word-ex'>💬 Queue at the checkout to pay.</div></td></tr><tr><td class='col-num'>#2</td><td class='col-word'>shopping cart</td><td class='col-ipa'>/ˈʃɑpɪŋ kɑrt/</td><td>购物车<div class='word-ex'>💬 Use a shopping cart for large purchases.</div></td></tr><tr><td class='col-num'>#3</td><td class='col-word'>barcode</td><td class='col-ipa'>/ˈbɑːrkoʊd/</td><td>条形码<div class='word-ex'>💬 Scan the barcode at self-checkout.</div></td></tr><tr><td class='col-num'>#4</td><td class='col-word'>shelf</td><td class='col-ipa'>/ʃɛlf/</td><td>货架<div class='word-ex'>💬 Find the item on the correct shelf.</div></td></tr><tr><td class='col-num'>#5</td><td class='col-word'>produce</td><td class='col-ipa'>/ˈproʊdus/</td><td>生鲜<div class='word-ex'>💬 Choose fresh produce in the refrigerated section.</div></td></tr><tr><td class='col-num'>#6</td><td class='col-word'>dairy</td><td class='col-ipa'>/ˈdɛri/</td><td>乳制品<div class='word-ex'>💬 Dairy products are in the chilled area.</div></td></tr><tr><td class='col-num'>#7</td><td class='col-word'>frozen food</td><td class='col-ipa'>/ˈfroʊzən fud/</td><td>冷冻食品<div class='word-ex'>💬 Keep frozen food in an insulated bag.</div></td></tr><tr><td class='col-num'>#8</td><td class='col-word'>special offer</td><td class='col-ipa'>/ˈspɛʃəl ˈɔfər/</td><td>特价<div class='word-ex'>💬 Check the leaflet for special offers.</div></td></tr><tr><td class='col-num'>#9</td><td class='col-word'>loyalty card</td><td class='col-ipa'>/ˈlɔɪəlti kɑrd/</td><td>会员卡<div class='word-ex'>💬 Use your loyalty card for discounts.</div></td></tr><tr><td class='col-num'>#10</td><td class='col-word'>receipt</td><td class='col-ipa'>/rɪˈsit/</td><td>购物小票<div class='word-ex'>💬 Keep your receipt for returns.</div></td></tr><tr><td class='col-num'>#11</td><td class='col-word'>aisle</td><td class='col-ipa'>/aɪəl/</td><td>过道<div class='word-ex'>💬 The pasta is in aisle seven.</div></td></tr><tr><td class='col-num'>#12</td><td class='col-word'>bulk buy</td><td class='col-ipa'>/bəlk baɪ/</td><td>大量购买<div class='word-ex'>💬 Bulk buy items can save money.</div></td></tr><tr><td class='col-num'>#13</td><td class='col-word'>expiry date</td><td class='col-ipa'>/ˌɛkˈspaɪri deɪt/</td><td>保质期<div class='word-ex'>💬 Check the expiry date before purchase.</div></td></tr><tr><td class='col-num'>#14</td><td class='col-word'>organic</td><td class='col-ipa'>/ɔrˈgænɪk/</td><td>有机<div class='word-ex'>💬 Buy organic vegetables for health.</div></td></tr><tr><td class='col-num'>#15</td><td class='col-word'>cashier</td><td class='col-ipa'>/kæˈʃɪr/</td><td>收银员<div class='word-ex'>💬 The cashier will scan your items.</div></td></tr><tr><td class='col-num'>#16</td><td class='col-word'>bagging area</td><td class='col-ipa'>/ˈbægɪŋ ˈɛriə/</td><td>装袋区<div class='word-ex'>💬 Pack your items at the bagging area.</div></td></tr><tr><td class='col-num'>#17</td><td class='col-word'>store brand</td><td class='col-ipa'>/stɔr brænd/</td><td>自有品牌<div class='word-ex'>💬 Try the store brand for cheaper options.</div></td></tr><tr><td class='col-num'>#18</td><td class='col-word'>customer service</td><td class='col-ipa'>/ˈkəstəmər ˈsərvɪs/</td><td>顾客服务<div class='word-ex'>💬 Ask at customer service for help.</div></td></tr><tr><td class='col-num'>#19</td><td class='col-word'>trolley</td><td class='col-ipa'>/ˈtrɑli/</td><td>推车<div class='word-ex'>💬 Return the trolley after use.</div></td></tr><tr><td class='col-num'>#20</td><td class='col-word'>restock</td><td class='col-ipa'>/riˈstɑk/</td><td>补货<div class='word-ex'>💬 Staff will restock shelves overnight.</div></td></tr><tr><td class='col-num'>#21</td><td class='col-word'>price check</td><td class='col-ipa'>/praɪs ʧɛk/</td><td>价格查询<div class='word-ex'>💬 Request a price check at the counter.</div></td></tr><tr><td class='col-num'>#22</td><td class='col-word'>vegetarian</td><td class='col-ipa'>/ˌvɛʤəˈtɛˌriən/</td><td>素食<div class='word-ex'>💬 Look for vegetarian options in the aisle.</div></td></tr><tr><td class='col-num'>#23</td><td class='col-word'>gluten-free</td><td class='col-ipa'>/ˌɡluːtn ˈfriː/</td><td>无麸质<div class='word-ex'>💬 Find gluten-free products in the health section.</div></td></tr><tr><td class='col-num'>#24</td><td class='col-word'>snacks</td><td class='col-ipa'>/snæks/</td><td>零食<div class='word-ex'>💬 Pick up snacks for the party.</div></td></tr><tr><td class='col-num'>#25</td><td class='col-word'>bakery</td><td class='col-ipa'>/ˈbeɪkəri/</td><td>面包房<div class='word-ex'>💬 Fresh bread is baked in the bakery.</div></td></tr><tr><td class='col-num'>#26</td><td class='col-word'>deli</td><td class='col-ipa'>/ˈdɛli/</td><td>熟食<div class='word-ex'>💬 Order sliced meats at the deli counter.</div></td></tr><tr><td class='col-num'>#27</td><td class='col-word'>specialty item</td><td class='col-ipa'>/ˈspɛʃəlti ˈaɪtəm/</td><td>特色商品<div class='word-ex'>💬 A specialty item may be seasonal.</div></td></tr><tr><td class='col-num'>#28</td><td class='col-word'>shopping list</td><td class='col-ipa'>/ˈʃɑpɪŋ lɪst/</td><td>购物清单<div class='word-ex'>💬 Bring a shopping list to stay organized.</div></td></tr><tr><td class='col-num'>#29</td><td class='col-word'>home delivery</td><td class='col-ipa'>/hoʊm dɪˈlɪvəri/</td><td>上门送货<div class='word-ex'>💬 Order home delivery for convenience.</div></td></tr></tbody></table></div></details>
+      </section>
+    </div>
+
+    <!-- ==================== 写作 ==================== -->
+    <div class="panel" id="panel-writing">
+      <div class="panel-banner" style="--banner-accent:var(--writing)">
+        <span class="panel-banner-title"><span class="dot dot-writing"></span>二、写作作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">每日拼句</span><span class="stat-v accent-writing">9 / 10（仅错 1 题）</span></div>
+        <div class="stat"><span class="stat-k">错题考点</span><span class="stat-v">固定搭配 study for + 整体名词短语</span></div>
+        <div class="stat"><span class="stat-k">复盘方式</span><span class="stat-v">精简错题本 · 聚焦唯一错题深挖</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-writing">一、每日作业：Build a Sentence（错题精析与订正）</h2>
+        <div class="info-banner">
+          今日完成每日 Build a Sentence 练习（9 题正确，按精简错题规范仅保留唯一错题进行结构拆解与订正复盘）。
+        </div>
+
+        <div class="q-card is-err">
+          <div class="q-head">
+            <div class="q-prompt">错题 1. Why didn't you call me yesterday?</div>
+            <span class="pill pill-err">错题 · 已订正</span>
+          </div>
+          <div class="q-ans"><span class="ans-label">模板：</span>___ ___ ___ ___ ___ ___.</div>
+          <div class="q-ans"><span class="ans-label">词块：</span><span style="color:var(--muted);font-size:13px;">the library / test at / my calculus / studying / for / I was</span></div>
+          <div class="q-ans"><span class="ans-label">我的作答：</span><code>I was studying my calculus for test at the library.</code></div>
+          <div class="q-ans"><span class="ans-label">正确订正：</span><strong class="ans-right">I was studying for my calculus test at the library.</strong></div>
+          <div class="q-note">
+            <ul class="mini-list" style="margin:0;">
+              <li><strong>固定搭配 <code>study for + 考试</code></strong>：表示“为某场考试复习 / 备考”必须用 <code>study for</code>（如 <code>study for an exam / a test</code>）。如果直接说 <code>study + 学科</code>（如 <code>study calculus</code>），意思是“学习这门课”，后面就不能再强行接 <code>for test</code>。</li>
+              <li><strong>名词短语被拆散 &amp; 可数名词单数缺限定词</strong>：<code>my calculus</code> 与 <code>test</code> 构成整体名词短语 <code>my calculus test</code>（我的微积分考试），其中 <code>calculus</code> 作前置定语修饰 <code>test</code>。一旦拆写成 <code>for test</code>，可数名词单数 <code>test</code> 裸奔缺少冠词或物主代词（<code>a / the / my</code>），直接违反英语语法。</li>
+              <li><strong>锚点秒杀顺序</strong>：先锁死 <code>test at</code> + <code>the library</code> → <code>... test at the library</code>；给单数 <code>test</code> 配上限定词与定语 <code>my calculus</code> → <code>my calculus test at the library</code>；前面顺接 <code>I was studying for</code>，6 块积木严丝合缝。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-writing">二、解题铁律与高频搭配</h2>
+        <div class="card" style="margin-bottom:12px;">
+          <div style="font-size:13.5px;color:var(--muted);">
+            <strong style="color:var(--writing);">裸单数排查铁律：</strong>拼完后快速扫一遍句中的<strong>可数名词单数</strong>（如 <code>test / exam / deadline / session</code>），绝不能让它裸奔在介词后面（如 <code>for test</code> ❌）；遇到“学科 / 领域词 + 常见名词”（如 <code>calculus test</code>、<code>work deadline</code>、<code>morning session</code>），优先打包成<strong>名词作定语的整体短语</strong>。
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip-list">
+            <div class="chip"><strong>study for a test / exam</strong> · 为考试复习备考</div>
+            <div class="chip"><strong>my calculus test</strong> · 我的微积分考试（名词作定语）</div>
+            <div class="chip"><strong>at the library</strong> · 在图书馆</div>
+            <div class="chip"><strong>be doing sth.</strong> · 过去进行时表当时正在忙某事</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 听力 ==================== -->
+    <div class="panel" id="panel-listening">
+      <div class="panel-banner" style="--banner-accent:var(--listening)">
+        <span class="panel-banner-title"><span class="dot dot-listening"></span>三、听力作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">Academic Talk 精听</span><span class="stat-v accent-listening">Consumerism（4/4 步）</span></div>
+        <div class="stat"><span class="stat-k">学科分类</span><span class="stat-v">社会与经济（Study.com 讲座）</span></div>
+        <div class="stat"><span class="stat-k">原声 / 跟读时长</span><span class="stat-v">01:00 / 01:22</span></div>
+        <div class="stat"><span class="stat-k">卡点精析</span><span class="stat-v">5 句</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-listening">Academic Talk 精听：Consumerism</h2>
+
+        <div class="card">
+          <div class="step-label">原声材料（01:00）</div>
+          <audio id="audio-orig" controls preload="none" src="assets/audio-01-9e1fb47d28.mp3"></audio>
+          <div class="speed-group" data-target="audio-orig">
+            <span>倍速</span>
+            <button type="button" class="speed-btn" data-rate="0.8">0.8x</button>
+            <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
+            <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+            <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+          </div>
+          <details open data-js-collapse="true" style="margin-top:12px;margin-bottom:0;">
+            <summary>讲座原文 · Consumerism（据 Study.com 录音转写）</summary>
+            <div class="details-body" style="font-size:14px;line-height:1.8;color:#1f2937;">
+              <p style="margin:0 0 10px;">Consumerism is a <mark>defining feature</mark> of <mark>modern</mark> economies, characterized by the <mark>relentless pursuit</mark> of goods and services to satisfy both needs and desires.</p>
+              <p style="margin:0 0 10px;">While it fosters economic growth and innovation, it also <mark>perpetuates</mark> a culture that <mark>equates</mark> material wealth <mark>with</mark> personal fulfillment.</p>
+              <p style="margin:0 0 10px;">Advertising, particularly in digital spaces, manipulates psychological triggers to encourage continuous consumption, often <mark>blurring</mark> the line between want and need.</p>
+              <p style="margin:0 0 10px;">The consequences of consumerism are <mark>far-reaching</mark>, <mark>encompassing</mark> environmental <mark>degradation</mark>, widening social inequality, and diminished mental well-being as people chase external <mark>validation</mark> through <mark>possessions</mark>.</p>
+              <p style="margin:0;">A <mark>critical examination</mark> of consumer habits is necessary to cultivate sustainable and meaningful consumption patterns in an increasingly resource-constrained world.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第一遍 · 标主旨</div>
+          <div class="step-text">消费主义让人们购买原本不需要的产品，造成了一系列资源浪费和经济问题。</div>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第二遍 · 写框架</div>
+          <ul class="tree">
+            <li>
+              <span class="tree-tag">开头 · 定义</span> 消费主义是生产消费者需要的产品
+              <ul>
+                <li><span class="tree-tag">递进</span> 随着时代发展，消费主义也发生了变化，它鼓励大家消费，甚至于消费不需要的东西</li>
+              </ul>
+            </li>
+            <li><span class="tree-tag">结尾 · 影响</span> 降低幸福感，物欲横流；资源浪费</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第三遍 · 听不出来的句子（5 句）</div>
+          <div class="step-text">
+            <ul>
+              <li>
+                <code>Consumerism is a defining feature of modern economies, characterized by the relentless pursuit of goods and services to satisfy both needs and desires.</code>
+                <div style="margin-top:3px;font-size:13px;color:var(--subtle);">译：消费主义是现代经济的一个根本特征，其特点是不懈地追求商品和服务，以满足需求和欲望。</div>
+                <div style="margin-top:4px;color:var(--muted);">卡点：<code>defining feature</code>（根本特征）；<code>modern</code> 美音 <code>/ˈmɑːdərn/</code>（此前习惯英式发音，对美音卷舌与元音不够习惯）；<code>relentless pursuit</code>（不懈追求；<code>relentless</code> 不停的/持续不断的）。</div>
+              </li>
+              <li>
+                <code>While it fosters economic growth and innovation, it also perpetuates a culture that equates material wealth with personal fulfillment.</code>
+                <div style="margin-top:3px;font-size:13px;color:var(--subtle);">译：它在促进经济增长和创新的同时，也延续了一种将物质财富等同于个人满足感的文化。</div>
+                <div style="margin-top:4px;color:var(--muted);">卡点：<code>perpetuate</code>（延续 / 使持续）；<code>equate A with B</code>（把 A 等同于 B）。</div>
+              </li>
+              <li>
+                <code>Advertising, particularly in digital spaces, manipulates psychological triggers to encourage continuous consumption, often blurring the line between want and need.</code>
+                <div style="margin-top:3px;font-size:13px;color:var(--subtle);">译：广告，尤其是在数字空间中，会操纵心理触发点来鼓励持续消费，常常模糊想要与需要之间的界限。</div>
+                <div style="margin-top:4px;color:var(--muted);">卡点：<code>blurring</code>（<code>blur</code> (使)变得模糊不清；<code>blur the line between ...</code> 模糊……之间的界限）。</div>
+              </li>
+              <li>
+                <code>The consequences of consumerism are far-reaching, encompassing environmental degradation, widening social inequality, and diminished mental well-being as people chase external validation through possessions.</code>
+                <div style="margin-top:3px;font-size:13px;color:var(--subtle);">译：消费主义的后果影响深远，包括环境恶化、社会不平等加剧，以及人们在通过占有物品追逐外部认可的过程中心理健康状况下降。</div>
+                <div style="margin-top:4px;color:var(--muted);">卡点：<code>far-reaching</code>（影响深远的）；<code>encompassing</code>（涵盖/包括）；<code>degradation</code>（恶化/退化）；<code>validation</code>（认可/肯定）；<code>possessions</code>（占有物/财产）。</div>
+              </li>
+              <li>
+                <code>A critical examination of consumer habits is necessary to cultivate sustainable and meaningful consumption patterns in an increasingly resource-constrained world.</code>
+                <div style="margin-top:3px;font-size:13px;color:var(--subtle);">译：在资源日益受限的世界中，有必要对消费习惯进行批判性审视，以培养可持续且有意义的消费模式。</div>
+                <div style="margin-top:4px;color:var(--muted);">卡点：<code>critical examination</code>（批判性审视）。</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第四遍 · 全文跟读（01:22）</div>
+          <audio id="audio-rec" controls preload="none" src="assets/audio-02-a9aa5aba67.mp3"></audio>
+          <div class="speed-group" data-target="audio-rec">
+            <span>倍速</span>
+            <button type="button" class="speed-btn" data-rate="0.8">0.8x</button>
+            <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
+            <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+            <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 阅读 ==================== -->
+    <div class="panel" id="panel-reading">
+      <div class="panel-banner" style="--banner-accent:var(--reading)">
+        <span class="panel-banner-title"><span class="dot dot-reading"></span>四、阅读作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">每日单词填空</span><span class="stat-v accent-reading">New TPO 6 · 6 / 10（03'00"）</span></div>
+        <div class="stat"><span class="stat-k">Study.com 单词填空</span><span class="stat-v">正确率 78%（39 / 50）</span></div>
+        <div class="stat"><span class="stat-k">Study.com 学术阅读</span><span class="stat-v">5 / 6（仅错 Q7）</span></div>
+        <div class="stat"><span class="stat-k">今日错题合计</span><span class="stat-v">TPO 4 空 + 填空 11 空 + 学术 1 题</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">一、每日作业：New TPO 6 · 降雨与生态平衡（单词填空 6 / 10 · 用时 03'00"）</h2>
+        <div class="card" style="margin-bottom:14px;">
+          <div class="cloze-passage" style="margin-top:0;">Rain is a crucial part of Earth&#x27;s ecosystem, supporting both plant growth and animal survival. As <span class='blank-err' title='我的作答：未填（仅 precip） → 正确答案：precipitation'><del>未填（仅 precip）</del><span class='blank-arrow'>→</span><strong>precipitation</strong></span> falls <span class='blank-ok'>from</span> the <span class='blank-ok'>sky</span>, it <span class='blank-err' title='我的作答：未填（仅 reple） → 正确答案：replenishes'><del>未填（仅 reple）</del><span class='blank-arrow'>→</span><strong>replenishes</strong></span> water <span class='blank-ok'>sources</span>, nourishes <span class='blank-err' title='我的作答：vegetables → 正确答案：vegetation'><del>vegetables</del><span class='blank-arrow'>→</span><strong>vegetation</strong></span>, and <span class='blank-ok'>sustains</span> wildlife. Some <span class='blank-ok'>regions</span> receive <span class='blank-err' title='我的作答：abundent → 正确答案：abundant'><del>abundent</del><span class='blank-arrow'>→</span><strong>abundant</strong></span> rainfall, <span class='blank-ok'>while</span> others experience prolonged dry periods, affecting local environments. Excessive rain can lead to floods, creating hazards for communities and natural habitats. Despite occasional dangers, rainfall is essential for maintaining ecological balance, ensuring that plants and animals thrive in diverse climates around the world.</div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>空位</th>
+                <th>我的作答</th>
+                <th>正确答案</th>
+                <th>复盘要点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;"><code>precip【_______】</code></td>
+                <td>未填</td>
+                <td><strong class="ans-right">precipitation</strong></td>
+                <td>后文 <code>falls from the sky</code> 提示需要表示“降水”的名词，已给 <code>precip</code>，后补 <code>itation</code>。</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><code>reple【______】</code></td>
+                <td>未填</td>
+                <td><strong class="ans-right">replenishes</strong></td>
+                <td>雨水“补充”水源（<code>replenish water sources</code>）；与 <code>nourishes</code>、<code>sustains</code> 并列，主语均为三单 <code>it</code>，故加 <code>-es</code>。</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><code>veget【_____】</code></td>
+                <td>vegetables</td>
+                <td><strong class="ans-right">vegetation</strong></td>
+                <td>与 <code>water sources</code>、<code>wildlife</code> 并列的是整个生态系统中的“植被”（<code>vegetation</code>）；<code>vegetables</code> 仅指蔬菜。</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><code>abun【____】</code></td>
+                <td>abundent</td>
+                <td><strong class="ans-right">abundant</strong></td>
+                <td><code>while</code> 后对比另一些地区长期干旱，前面对应“雨量充沛”（<code>abundant rainfall</code>）；注意形容词后缀是 <code>-ant</code> 而非 <code>-ent</code>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;color:var(--reading);margin-bottom:8px;">高频表达积累</div>
+          <div class="chip-list">
+            <div class="chip"><strong>precipitation</strong> · 降水 / 降雨量</div>
+            <div class="chip"><strong>replenish water sources</strong> · 补充水源</div>
+            <div class="chip"><strong>nourish vegetation</strong> · 滋养植被</div>
+            <div class="chip"><strong>sustain wildlife</strong> · 维系野生动物生存</div>
+            <div class="chip"><strong>abundant rainfall</strong> · 充沛的降雨</div>
+            <div class="chip"><strong>prolonged dry periods</strong> · 长期干旱期</div>
+            <div class="chip"><strong>maintain ecological balance</strong> · 维持生态平衡</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">二、今日刷题：Study.com · Complete the Words（78% · 5 篇共错 11 空）</h2>
+
+        <div class="mistake-banner">
+          <strong>本套错题速览（5 篇合计 39/50，共错 11 空，均已在原位红标高亮）：</strong><br />
+          ① <strong>Q12 教育机会与性别平等（9/10）</strong>：<code>equilited</code>→<strong>equitable</strong>；<br />
+          ② <strong>Q13 性别平等与经济增长（8/10）</strong>：<code>inclusively</code>→<strong>inclusivity</strong>、<code>highly</code>→<strong>higher</strong>；<br />
+          ③ <strong>Q14 广告与消费决策（7/10）</strong>：<code>Advertising</code>→<strong>Advertisers</strong>、<code>technology</code>→<strong>techniques</strong>、<code>analysing</code>→<strong>analyzing</strong>；<br />
+          ④ <strong>Q15 性别工资差距（7/10）</strong>：<code>dispation</code>→<strong>disparity</strong>、<code>occupationse</code>→<strong>occupational</strong>、<code>workspace</code>→<strong>workplace</strong>；<br />
+          ⑤ <strong>Q16 消费与个人身份（8/10）</strong>：<code>consumerism</code>→<strong>consumption</strong>、<code>responsib</code>→<strong>revealing</strong>。
+        </div>
+
+        <div class="sub-heading">
+          <span>Complete the Words 错题篇目原位批改（5 篇 · 39 / 50）</span>
+          <span class="pill pill-warn">错 11 空 · 绿标为填对 / 红划为错填</span>
+        </div>
+        <div class='q-card is-err'><div class='q-head'><div class='q-prompt'>Q12 · 教育机会与性别平等（Education &amp; Gender Parity）</div><span class='pill pill-err'>9 / 10</span></div><div class='cloze-passage'>Education can help create more equal opportunities for everyone. Access to quality education can shape opportunities throughout a person&#x27;s life. Education plays a crucial role in promoting gender parity. By <span class='blank-ok'>ensuring</span> that both <span class='blank-ok'>genders</span> have <span class='blank-err' title='我的作答：equilited → 正确答案：equitable'><del>equilited</del><span class='blank-arrow'>→</span><strong>equitable</strong></span> access to <span class='blank-ok'>quality</span> education, <span class='blank-ok'>societies</span> can <span class='blank-ok'>empower</span> future <span class='blank-ok'>generations</span> to <span class='blank-ok'>challenge</span> gender-based <span class='blank-ok'>stereotypes</span> and <span class='blank-ok'>discrimination</span>. Expanding educational opportunities can help build a more inclusive and equitable society.</div><div class='q-note'><ul class='mini-list' style='margin:0;'><li><code>equilited</code> → <strong class='ans-right'>equitable</strong>：<code>equitable access to quality education</code> 指公平获得优质教育的机会；末句的 <code>equitable society</code> 直接给出了原词拼写。</li></ul></div></div><div class='q-card is-err'><div class='q-head'><div class='q-prompt'>Q13 · 性别平等与经济增长（Gender Equality &amp; Economic Growth）</div><span class='pill pill-err'>8 / 10</span></div><div class='cloze-passage'>Economic growth is influenced by many social and workplace factors. Many researchers have examined the factors that contribute to long-term economic success. Gender <span class='blank-ok'>equality</span> is not just a moral imperative; it is also <span class='blank-ok'>economically</span> beneficial. <span class='blank-ok'>Studies</span> have shown that <span class='blank-ok'>companies</span> and <span class='blank-ok'>countries</span> that <span class='blank-ok'>prioritize</span> gender <span class='blank-err' title='我的作答：inclusively → 正确答案：inclusivity'><del>inclusively</del><span class='blank-arrow'>→</span><strong>inclusivity</strong></span> tend to have <span class='blank-err' title='我的作答：highly → 正确答案：higher'><del>highly</del><span class='blank-arrow'>→</span><strong>higher</strong></span> levels of <span class='blank-ok'>innovation</span>, productivity, and <span class='blank-ok'>sustainable</span> growth. Creating equal opportunities can support stronger economies and more resilient communities.</div><div class='q-note'><ul class='mini-list' style='margin:0;'><li><code>inclusively</code> → <strong class='ans-right'>inclusivity</strong>：<code>prioritize</code> 后需要名词作宾语，<code>gender inclusivity</code> 指“性别包容性”；<code>inclusively</code> 是副词。</li><li><code>highly</code> → <strong class='ans-right'>higher</strong>：修饰名词 <code>levels</code> 需用形容词比较级，<code>higher levels of innovation</code> 表示“更高的创新水平”；<code>highly</code> 用于修饰形容词（如 <code>highly innovative</code>）。</li></ul></div></div><div class='q-card is-err'><div class='q-head'><div class='q-prompt'>Q14 · 广告与消费决策（Advertising &amp; Purchase Decisions）</div><span class='pill pill-err'>7 / 10</span></div><div class='cloze-passage'>Remember that media is not limited to shows and movies. <span class='blank-err' title='我的作答：Advertising → 正确答案：Advertisers'><del>Advertising</del><span class='blank-arrow'>→</span><strong>Advertisers</strong></span> often use sophisticated <span class='blank-err' title='我的作答：technology → 正确答案：techniques'><del>technology</del><span class='blank-arrow'>→</span><strong>techniques</strong></span> to <span class='blank-ok'>capture</span> attention and <span class='blank-ok'>persuade</span> consumers. By <span class='blank-err' title='我的作答：analysing → 正确答案：analyzing'><del>analysing</del><span class='blank-arrow'>→</span><strong>analyzing</strong></span> advertisements, <span class='blank-ok'>individuals</span> can <span class='blank-ok'>identify</span> the <span class='blank-ok'>strategies</span> used and make <span class='blank-ok'>informed</span> purchase <span class='blank-ok'>decisions</span>. Active engagement with ads helps consumers avoid products that do not deliver on what they promise.</div><div class='q-note'><ul class='mini-list' style='margin:0;'><li><code>Advertising</code> → <strong class='ans-right'>Advertisers</strong>：谓语用复数原形 <code>use</code>，主语需填复数“广告商”；若用不可数名词 <code>advertising</code>，谓语应为三单 <code>uses</code>。</li><li><code>technology</code> → <strong class='ans-right'>techniques</strong>：后文的 <code>the strategies used</code> 回指广告商吸引注意、说服顾客的手法，<code>techniques</code> 与 <code>strategies</code> 语义呼应。</li><li><code>analysing</code> → <strong class='ans-right'>analyzing</strong>：<code>analysing</code> 属于英式拼写，托福/平台按美式拼写 <code>analyzing</code> 判分（<code>s</code> 改为 <code>z</code>）。</li></ul></div></div><div class='q-card is-err'><div class='q-head'><div class='q-prompt'>Q15 · 性别工资差距（Gender Wage Gap）</div><span class='pill pill-err'>7 / 10</span></div><div class='cloze-passage'>Fair pay is an important part of building equitable workplaces. One of the most persistent barriers to gender equality is the wage gap. Women <span class='blank-ok'>continue</span> to earn less than men for the same <span class='blank-ok'>amount</span> of work, <span class='blank-ok'>despite</span> equal <span class='blank-ok'>qualifications</span>. This <span class='blank-err' title='我的作答：dispation → 正确答案：disparity'><del>dispation</del><span class='blank-arrow'>→</span><strong>disparity</strong></span> is often <span class='blank-ok'>attributed</span> to <span class='blank-err' title='我的作答：occupationse → 正确答案：occupational'><del>occupationse</del><span class='blank-arrow'>→</span><strong>occupational</strong></span> segregation, caregiving <span class='blank-ok'>responsibilities</span>, and <span class='blank-ok'>unconscious</span> bias in the <span class='blank-err' title='我的作答：workspace → 正确答案：workplace'><del>workspace</del><span class='blank-arrow'>→</span><strong>workplace</strong></span>. Reducing these barriers can help create more equitable opportunities for workers.</div><div class='q-note'><ul class='mini-list' style='margin:0;'><li><code>dispation</code> → <strong class='ans-right'>disparity</strong>：<code>This</code> 回指前句的 <code>wage gap</code>，指同等资历与工作量下的薪酬差距；已给 <code>dispa</code>，后补 <code>rity</code>。</li><li><code>occupationse</code> → <strong class='ans-right'>occupational</strong>：名词 <code>segregation</code> 前需要形容词，<code>occupation</code> 加后缀 <code>-al</code>；<code>occupational segregation</code> 指“职业隔离”。</li><li><code>workspace</code> → <strong class='ans-right'>workplace</strong>：首句 <code>workplaces</code> 提示答案；<code>bias in the workplace</code> 指职场偏见，<code>workspace</code> 更强调办公区域或物理工位空间。</li></ul></div></div><div class='q-card is-err'><div class='q-head'><div class='q-prompt'>Q16 · 消费与个人身份（Consumption &amp; Personal Identity）</div><span class='pill pill-err'>8 / 10</span></div><div class='cloze-passage'>What we buy often says less about what we need and more about who we want others to think we are. The <span class='blank-ok'>relationship</span> between <span class='blank-err' title='我的作答：consumerism → 正确答案：consumption'><del>consumerism</del><span class='blank-arrow'>→</span><strong>consumption</strong></span> and <span class='blank-ok'>personal</span> identity is inherently <span class='blank-ok'>complex</span> and often <span class='blank-err' title='我的作答：responsib → 正确答案：revealing'><del>responsib</del><span class='blank-arrow'>→</span><strong>revealing</strong></span>. Many <span class='blank-ok'>individuals</span> use consumer goods to <span class='blank-ok'>project</span> a particular <span class='blank-ok'>social</span> image, thereby <span class='blank-ok'>reinforcing</span> their perceived <span class='blank-ok'>status</span>. Recognizing this pattern may be the first step toward separating genuine self-worth from the things we happen to own.</div><div class='q-note'><ul class='mini-list' style='margin:0;'><li><code>consumerism</code> → <strong class='ans-right'>consumption</strong>：首句的 <code>what we buy</code> 指购买行为，对应 <code>consumption</code>（消费）；<code>consumerism</code> 侧重“消费主义观念”。</li><li><code>responsib</code> → <strong class='ans-right'>revealing</strong>：与 <code>complex</code> 并列作表语，需要形容词；首句指出购买行为会透露我们希望别人如何看待自己，故用 <code>revealing</code>（耐人寻味的 / 能说明问题的）。</li></ul></div></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">三、今日刷题：Study.com · 学术类文章《科技发展与伦理》（5 / 6 · 仅错 Q7）</h2>
+        <div class="info-banner">
+          本篇 Read an Academic Passage 共 6 题，做对 5 题，仅错 <strong>Q7</strong>；以下附上完整原文与错题复盘。
+        </div>
+        <div class="passage-box">
+          <p>Ethics, defined as the study of moral principles governing human behavior, is a cornerstone of responsible scientific and technological advancement. Breakthroughs in fields such as artificial intelligence, genetic engineering, and robotics hold transformative potential but simultaneously present profound ethical dilemmas. For instance, while autonomous robots can revolutionize industries and healthcare, their integration into the workforce risks widespread unemployment and exacerbates social inequities.</p>
+          <p>The digital age further <mark>underscores the importance of</mark> ethical considerations. Tools like the internet and artificial intelligence facilitate unprecedented access to information and global connectivity, <mark>yet</mark> they are also exploited for nefarious purposes, including cybercrime, misinformation campaigns, and privacy violations. These issues demand that scientists and innovators approach their work with <mark>an acute awareness</mark> of both its benefits and potential harms.</p>
+          <p>The debate over ethics in science and technology raises critical questions: Should moral concerns constrain scientific inquiry, or should the pursuit of knowledge and innovation remain unrestricted, even if societal risks emerge? How can ethical frameworks be established to guide the development and application of emerging technologies? These discussions are essential for ensuring that technological progress aligns with the values and well-being of humanity.</p>
+        </div>
+
+        <div class="q-card is-err">
+          <div class="q-head">
+            <div class="q-prompt">Q7. How does the passage characterize the role of the digital age in ethical discussions?</div>
+            <span class="pill pill-err">错题 · 我选 A / 正解 B</span>
+          </div>
+          <div class="opt-list">
+            <div class="opt-item opt-wrong"><span class="opt-letter">A.</span><span class="opt-text">It simplifies ethical considerations.</span><span class="opt-tag tag-err">我的选择</span></div>
+            <div class="opt-item opt-right"><span class="opt-letter">B.</span><span class="opt-text">It underscores the need for ethical awareness due to new challenges.</span><span class="opt-tag tag-ok">正确答案</span></div>
+            <div class="opt-item"><span class="opt-letter">C.</span><span class="opt-text">It eliminates the need for ethical frameworks.</span></div>
+            <div class="opt-item"><span class="opt-letter">D.</span><span class="opt-text">It highlights the misuse of traditional tools.</span></div>
+          </div>
+          <div class="q-note">
+            <ul class="mini-list" style="margin:0;">
+              <li><strong>定位句对应</strong>：第二段首句 <code>underscores the importance of</code> 意为“凸显……的重要性”；紧接着用 <code>yet</code> 转折，指出互联网与 AI 在方便获取信息的同时带来了网络犯罪、虚假信息传播和侵犯隐私等新挑战；段末 <code>an acute awareness</code> 精准对应 B 项的 <code>ethical awareness</code>。</li>
+              <li><strong>错因拆解（偷换概念）</strong>：A 项混淆了两件事——数字工具让人更容易获取信息（<code>unprecedented access to information</code>），但原文从未说伦理判断本身因此变得更简单（<code>simplifies ethical considerations</code>）。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img loading="lazy" id="lightbox-img" src="" alt="预览" />
+</div>
+
+<script>
+  const validTabs = ['overview', 'speaking', 'writing', 'listening', 'reading'];
+  function switchTab(tab, updateHash = true) {
+    if (!validTabs.includes(tab)) tab = 'overview';
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    document.querySelectorAll('.panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'panel-' + tab);
+    });
+    if (updateHash && location.hash !== '#' + tab) {
+      try {
+        history.replaceState(null, '', '#' + tab);
+      } catch (e) {}
+    }
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      switchTab(btn.dataset.tab);
+    });
+  });
+
+  document.querySelectorAll('[data-tab-jump]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      switchTab(el.dataset.tabJump);
+    });
+  });
+
+  document.querySelectorAll('details[data-js-collapse="true"]').forEach(d => {
+    d.removeAttribute('open');
+  });
+
+  function syncFromHash() {
+    const raw = location.hash.replace('#', '').replace(/^panel-/, '');
+    if (validTabs.includes(raw)) switchTab(raw, false);
+  }
+  window.addEventListener('hashchange', syncFromHash);
+  if (location.hash) syncFromHash();
+
+  document.querySelectorAll('.zoomable').forEach(img => {
+    img.addEventListener('click', () => {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  document.querySelectorAll('.speed-group').forEach(group => {
+    const audio = document.getElementById(group.dataset.target);
+    group.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        audio.playbackRate = parseFloat(btn.dataset.rate);
+        group.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  });
+</script>
+</body>
+</html>
