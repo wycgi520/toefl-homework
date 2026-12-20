@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>托福每日作业 · 吴国易 · 2026-12-20（周日复盘）</title>
+<script>document.documentElement.classList.add('js-enabled');</script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --text: #111827;
+    --muted: #4b5563;
+    --subtle: #6b7280;
+    --border: #e5e7eb;
+    --speaking: #0f766e;
+    --writing: #3730a3;
+    --listening: #1d4ed8;
+    --reading: #047857;
+    --ok-bg: #ecfdf5;
+    --ok-text: #065f46;
+    --err-bg: #fef2f2;
+    --err-text: #991b1b;
+    --warn-bg: #fffbeb;
+    --warn-text: #92400e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 20px 14px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+  }
+  .topbar {
+    padding: 20px 28px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .topbar-meta {
+    font-size: 13.5px;
+    color: var(--muted);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .nojs-banner {
+    padding: 9px 28px;
+    background: #f0fdf4;
+    border-bottom: 1px solid #bbf7d0;
+    font-size: 12.5px;
+    color: #166534;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .js-enabled .nojs-banner { display: none; }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    gap: 4px;
+    padding: 0 24px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    padding: 13px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--subtle);
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .js-enabled .tab-btn.active { color: var(--text); }
+  .js-enabled .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 2.5px;
+    border-radius: 2px 2px 0 0;
+    background: var(--tab-color, var(--text));
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-speaking { background: var(--speaking); }
+  .dot-writing { background: var(--writing); }
+  .dot-listening { background: var(--listening); }
+  .dot-reading { background: var(--reading); }
+
+  /* Progressive enhancement: No-JS shows all vertically; JS switches tabs */
+  .panel {
+    display: block;
+    padding: 26px 28px 34px;
+    scroll-margin-top: 52px;
+  }
+  .panel + .panel { border-top: 8px solid var(--bg); }
+  .js-enabled .panel { display: none; border-top: none; }
+  .js-enabled .panel.active { display: block; }
+
+  .panel-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--banner-accent, var(--text));
+  }
+  .panel-banner-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .panel-top-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--subtle);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .panel-top-link:hover { color: var(--text); }
+  .js-enabled .panel-banner { display: none; }
+
+  /* Overview */
+  .review-hero {
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid #111827;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .review-hero strong { color: var(--text); }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .ov-card {
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ov-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    border-color: var(--card-accent);
+  }
+  .ov-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ov-subject {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .ov-metric {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--card-accent);
+    line-height: 1.25;
+  }
+  .ov-list {
+    margin: 0;
+    padding-left: 17px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .ov-list li { margin: 3px 0; }
+  .ov-go {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--card-accent);
+  }
+
+  /* Stat strip */
+  .stat-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f9fafb;
+    margin-bottom: 22px;
+  }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-k { font-size: 11.5px; color: var(--subtle); }
+  .stat-v { font-size: 15px; font-weight: 700; color: var(--text); }
+  .accent-speaking { color: var(--speaking); }
+  .accent-writing { color: var(--writing); }
+  .accent-listening { color: var(--listening); }
+  .accent-reading { color: var(--reading); }
+
+  /* Banners */
+  .mistake-banner {
+    padding: 12px 16px;
+    border-radius: 11px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #7f1d1d;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+  .mistake-banner strong { color: #991b1b; }
+
+  .info-banner {
+    padding: 11px 15px;
+    border-radius: 11px;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #312e81;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+  .ok-banner {
+    padding: 11px 15px;
+    border-radius: 11px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+
+  .section { margin-bottom: 28px; }
+  .section:last-child { margin-bottom: 0; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+  .section-title::before {
+    content: "";
+    width: 4px;
+    height: 16px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .bar-speaking::before { background: var(--speaking); }
+  .bar-writing::before { background: var(--writing); }
+  .bar-listening::before { background: var(--listening); }
+  .bar-reading::before { background: var(--reading); }
+
+  .sub-heading {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sub-heading:first-of-type { margin-top: 8px; }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: #ffffff;
+    margin-bottom: 12px;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .img-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f9fafb;
+    padding: 12px;
+    text-align: center;
+  }
+  .img-box img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+    margin: 0 auto;
+  }
+  .js-enabled .img-box img { cursor: zoom-in; }
+  .img-box.phone img { max-width: 340px; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+  .pill-err { background: var(--err-bg); color: var(--err-text); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+
+  /* Passage & Cloze styles */
+  .passage-box {
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--reading);
+    border-radius: 11px;
+    background: #fafafa;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #1f2937;
+  }
+  .passage-box p { margin: 0 0 10px; }
+  .passage-box p:last-child { margin-bottom: 0; }
+  .cloze-passage {
+    font-size: 14.5px;
+    line-height: 1.95;
+    color: #1f2937;
+    margin-top: 6px;
+  }
+  .blank-ok {
+    display: inline-block;
+    padding: 0 6px;
+    margin: 0 1px;
+    border-radius: 5px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .blank-err {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 0 7px;
+    margin: 0 2px;
+    border-radius: 6px;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    line-height: 1.55;
+  }
+  .blank-err del {
+    color: #b91c1c;
+    text-decoration-thickness: 1.5px;
+  }
+  .blank-arrow {
+    color: #6b7280;
+    font-size: 12px;
+  }
+  .blank-err strong {
+    color: #065f46;
+    font-weight: 700;
+  }
+
+  /* MCQ option list */
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 8px 0 4px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #374151;
+    background: #f9fafb;
+    border: 1px solid transparent;
+  }
+  .opt-letter { font-weight: 700; color: var(--muted); flex-shrink: 0; }
+  .opt-text { flex: 1; }
+  .opt-item.opt-right {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+    font-weight: 600;
+  }
+  .opt-item.opt-right .opt-letter { color: #065f46; }
+  .opt-item.opt-wrong {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+    font-weight: 600;
+  }
+  .opt-item.opt-wrong .opt-letter { color: #991b1b; }
+  .opt-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .tag-ok { background: #d1fae5; color: #065f46; }
+  .tag-err { background: #fee2e2; color: #991b1b; }
+
+  /* Tables */
+  .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: #f9fafb;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  tr:last-child td { border-bottom: none; }
+  .col-num { width: 48px; color: var(--subtle); white-space: nowrap; }
+  .col-word { font-weight: 600; }
+  .col-ipa { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  .prep { color: var(--speaking); text-decoration: underline; text-underline-offset: 2px; }
+  .word-ex { font-size: 12px; color: var(--subtle); margin-top: 2px; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #f3f4f6;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.92em;
+    color: #1f2937;
+  }
+  mark {
+    background: #fef08a;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  /* Details */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  details:last-child { margin-bottom: 0; }
+  details summary {
+    padding: 11px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    background: #f9fafb;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after {
+    content: "展开";
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--subtle);
+    flex-shrink: 0;
+  }
+  details[open] summary::after { content: "收起"; }
+  details .details-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+  details .details-body.flush { padding: 0; overflow-x: auto; }
+
+  /* Q cards */
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    background: #ffffff;
+  }
+  .q-card:last-child { margin-bottom: 0; }
+  .q-card.is-ok { border-left: 3.5px solid #059669; }
+  .q-card.is-err { border-left: 3.5px solid #dc2626; }
+  .q-card.is-warn { border-left: 3.5px solid #d97706; }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .q-prompt {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .q-ans { font-size: 14px; margin: 4px 0; }
+  .ans-label { font-size: 12.5px; color: var(--subtle); margin-right: 4px; }
+  .ans-right { color: #065f46; }
+  .q-note {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* Listening */
+  .step-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--listening);
+    margin-bottom: 8px;
+  }
+  .step-text { font-size: 14.5px; color: var(--text); }
+  .step-text ul { margin: 0; padding-left: 18px; }
+  .step-text li { margin: 8px 0; }
+  audio {
+    width: 100%;
+    height: 40px;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .speed-group {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .js-enabled .speed-group { display: inline-flex; }
+  .speed-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .speed-btn.active, .speed-btn:hover {
+    border-color: var(--listening);
+    color: var(--listening);
+    font-weight: 600;
+  }
+  .tree { list-style: none; padding-left: 0; margin: 0; }
+  .tree ul {
+    list-style: none;
+    padding-left: 20px;
+    margin: 5px 0 4px;
+    border-left: 2px solid #dbeafe;
+  }
+  .tree li { margin: 5px 0; font-size: 14px; }
+  .tree-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 5px;
+    background: #eff6ff;
+    color: var(--listening);
+    margin-right: 6px;
+  }
+  .doc-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .doc-title { font-size: 15px; font-weight: 700; }
+  .doc-sub { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+  .doc-link {
+    color: var(--listening);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .doc-link:hover { text-decoration: underline; }
+
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    font-size: 13px;
+  }
+  .mini-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .mini-list li { margin: 5px 0; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 10px; }
+
+  @media (max-width: 680px) {
+    body { padding: 8px 6px 28px; }
+    .topbar { padding: 16px 16px 12px; }
+    .nojs-banner { padding: 8px 16px; }
+    .tabs { padding: 0 10px; }
+    .tab-btn { padding: 11px 12px; font-size: 13.5px; }
+    .panel { padding: 18px 16px 24px; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .opt-item { flex-wrap: wrap; }
+  }
+  .back-index-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #eff6ff;
+  }
+  .back-index-link:hover { background: #dbeafe; }
+</style>
+</head>
+<body>
+<div class="shell" id="top">
+  <header class="topbar">
+    <h1>托福每日作业 · 周日复盘日</h1>
+    <div class="topbar-meta">
+      <a class="back-index-link" href="../">← 全部日期</a>
+      <span>吴国易 (Sam)</span>
+      <span>2026-12-20 周日（W05 总结）</span>
+    </div>
+  </header>
+
+  <div class="nojs-banner">
+    <span>微信直读模式：已自动展开全部四科内容，点击上方标签或直接上下滑动即可浏览（如需分页视图或倍速播放，可点右上角用浏览器打开）。</span>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <a class="tab-btn active" href="#panel-overview" data-tab="overview" style="--tab-color:#111827">概览</a>
+    <a class="tab-btn" href="#panel-speaking" data-tab="speaking" style="--tab-color:var(--speaking)"><span class="dot dot-speaking"></span>口语</a>
+    <a class="tab-btn" href="#panel-writing" data-tab="writing" style="--tab-color:var(--writing)"><span class="dot dot-writing"></span>写作</a>
+    <a class="tab-btn" href="#panel-listening" data-tab="listening" style="--tab-color:var(--listening)"><span class="dot dot-listening"></span>听力</a>
+    <a class="tab-btn" href="#panel-reading" data-tab="reading" style="--tab-color:var(--reading)"><span class="dot dot-reading"></span>阅读</a>
+  </nav>
+
+  <main>
+    <!-- ==================== 概览 ==================== -->
+    <div class="panel active" id="panel-overview">
+      <div class="review-hero">
+        <strong>今日定位（D038 · 周日复盘与查漏补缺日）：</strong>按备考节奏，周日不刷新套题、Anki 全部牌组 0 新卡清到期，主攻 <strong>W05（12-14 ~ 12-20）四科错题归档复测 + 补录 12-18 讲座跟读 + 每周纪录片 + 口语场景朗读通关</strong>。本周新增 <strong>72 条</strong>真题错词/搭配/听觉词已同步更新至 Anki 实战牌组（总计 <strong>241 卡</strong>）。
+      </div>
+
+      <div class="overview-grid">
+        <a class="ov-card" href="#panel-speaking" data-tab-jump="speaking" style="--card-accent:var(--speaking)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-speaking"></span>口语</span>
+            <span class="pill pill-ok">已达标 · 含复述验收</span>
+          </div>
+          <div class="ov-metric">168 / 150 词 · 复述 10 句</div>
+          <ul class="ov-list">
+            <li>Day 13 · 购物与生活消费 全通关（173/173，今日 G02–G06 144 词 + 复听 24 词）</li>
+            <li>听句复述复盘：验收第一档 🔥 10 句长句（重点攻克实验室 Q6–7 保壳与介词）</li>
+            <li>含打卡截图、144 词完整明细与 10 句长句意群切分复盘</li>
+          </ul>
+          <div class="ov-go">查看口语作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-writing" data-tab-jump="writing" style="--card-accent:var(--writing)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-writing"></span>写作</span>
+            <span class="pill pill-ok">W05 复盘 · 5 错题重排</span>
+          </div>
+          <div class="ov-metric">W05 复盘 · 91.4%</div>
+          <ul class="ov-list">
+            <li>W05 汇总：8 套 70 题总计 64/70（日常真题 56/60 = 93.3%，3 次 10/10 满贯）</li>
+            <li>周日限时重排：W05 5 道错题逐题复盘（含 BS-15 定从嵌套、BS-16 <code>study for</code>）</li>
+            <li>词库闭环：同步 15 组交互拼句模板入 Anki（02 搭配与写作总计 63 卡）</li>
+          </ul>
+          <div class="ov-go">查看写作作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-listening" data-tab-jump="listening" style="--card-accent:var(--listening)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-listening"></span>听力</span>
+            <span class="pill pill-ok">补录闭环 + 纪录片</span>
+          </div>
+          <div class="ov-metric">AT 补录 + 排雷 + 纪录片</div>
+          <ul class="ov-list">
+            <li>补录 12-18 Investment 全文跟读（00:57），W05 6 篇学术精听 100% 达成 4/4 闭环</li>
+            <li>盲听排雷：复验 W05 2 道错题 + 4 道老坑原声（LS-01/02/08、LA-01）+ 4 篇讲座</li>
+            <li>每周纪录片：《蓝色星球 第二季》第 1 集《一个海洋》（已完成）</li>
+          </ul>
+          <div class="ov-go">查看听力作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-reading" data-tab-jump="reading" style="--card-accent:var(--reading)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-reading"></span>阅读</span>
+            <span class="pill pill-ok">W05 复盘 · 读写快检</span>
+          </div>
+          <div class="ov-metric">W05 复盘 · 24 空 + 2 题</div>
+          <ul class="ov-list">
+            <li>W05 汇总：填空 360 空（76.9%，TPO 均时 03'09"）、生活 93.3%、学术 95.8%</li>
+            <li>周日快检：4 组 24 空 C-Test 高危病灶盲拼 + 2 道阅读错题（Q11 / Q7）重检</li>
+            <li>词库闭环：Anki 拼写卡新增 30 张（总 103 卡），W05 4 组老词实战复仇成功</li>
+          </ul>
+          <div class="ov-go">查看阅读作业 →</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- ==================== 口语 ==================== -->
+    <div class="panel" id="panel-speaking">
+      <div class="panel-banner" style="--banner-accent:var(--speaking)">
+        <span class="panel-banner-title"><span class="dot dot-speaking"></span>一、口语作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">今日场景</span><span class="stat-v">Day 13 · 购物与生活消费（全通关）</span></div>
+        <div class="stat"><span class="stat-k">今日进度</span><span class="stat-v accent-speaking">168 / 150 词（已达标）</span></div>
+        <div class="stat"><span class="stat-k">场景明细</span><span class="stat-v">Day 13: 173/173（今日 G02–G06 144 词 + 复听 24 词）</span></div>
+        <div class="stat"><span class="stat-k">周日复述验收</span><span class="stat-v">第一档 🔥 长句 10 句脱稿复测</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">一、今日朗读打卡截图</h2>
+        <div class="img-box phone">
+          <img loading="lazy" class="zoomable" src="assets/img-01-ebc1f708bb.jpg" alt="口语朗读 Day 13 购物与生活消费 全通关 168/150 词打卡截图" />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">二、重点介词搭配与高频消费表达（Day 13 G02–G06）</h2>
+        <div class="card">
+          <div class="chip-list">
+            <div class="chip"><strong>try on</strong> · 试穿</div>
+            <div class="chip"><strong>out of stock</strong> · 缺货</div>
+            <div class="chip"><strong>on sale</strong> · 打折促销</div>
+            <div class="chip"><strong>in-store pickup</strong> · 店内自取</div>
+            <div class="chip"><strong>trade-in</strong> · 以旧换新</div>
+            <div class="chip"><strong>pre-order</strong> · 预订</div>
+            <div class="chip"><strong>return policy</strong> · 退货政策</div>
+            <div class="chip"><strong>specifications</strong> · 产品规格</div>
+            <div class="chip"><strong>installation fee</strong> · 安装费</div>
+            <div class="chip"><strong>noise cancelling</strong> · 降噪</div>
+            <div class="chip"><strong>veterinary</strong> · 兽医的</div>
+            <div class="chip"><strong>aquarium filter</strong> · 水族箱过滤器</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">三、今日朗读词表（Day 13 第 02–06 组 · #30–#173 · 共 144 词）</h2>
+        <details><summary>Day 13 · 第 02 组｜面包店 (Bakery)（#30–#58 · 29 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#30</td><td class='col-word'>bread</td><td class='col-ipa'>/brɛd/</td><td>面包<div class='word-ex'>💬 I bought a loaf of fresh bread.</div></td></tr><tr><td class='col-num'>#31</td><td class='col-word'>loaf</td><td class='col-ipa'>/loʊf/</td><td>一条(面包)<div class='word-ex'>💬 This whole wheat loaf smells amazing.</div></td></tr><tr><td class='col-num'>#32</td><td class='col-word'>pastry</td><td class='col-ipa'>/ˈpeɪstri/</td><td>酥皮点心<div class='word-ex'>💬 Can I have a pastry with my coffee?</div></td></tr><tr><td class='col-num'>#33</td><td class='col-word'>croissant</td><td class='col-ipa'>/kˌwɑˈsɑnt/</td><td>可颂<div class='word-ex'>💬 I’ll take a butter croissant, please.</div></td></tr><tr><td class='col-num'>#34</td><td class='col-word'>baguette</td><td class='col-ipa'>/ˌbæˈgɛt/</td><td>法棍<div class='word-ex'>💬 We need a baguette for dinner.</div></td></tr><tr><td class='col-num'>#35</td><td class='col-word'>muffin</td><td class='col-ipa'>/ˈməfən/</td><td>玛芬<div class='word-ex'>💬 A blueberry muffin, please.</div></td></tr><tr><td class='col-num'>#36</td><td class='col-word'>cookie</td><td class='col-ipa'>/ˈkʊki/</td><td>饼干<div class='word-ex'>💬 I grabbed a chocolate chip cookie.</div></td></tr><tr><td class='col-num'>#37</td><td class='col-word'>cake</td><td class='col-ipa'>/keɪk/</td><td>蛋糕<div class='word-ex'>💬 We ordered a custom cake for the party.</div></td></tr><tr><td class='col-num'>#38</td><td class='col-word'>pie</td><td class='col-ipa'>/paɪ/</td><td>派<div class='word-ex'>💬 The apple pie is still warm.</div></td></tr><tr><td class='col-num'>#39</td><td class='col-word'>donut</td><td class='col-ipa'>/ˈdoʊˌnət/</td><td>甜甜圈<div class='word-ex'>💬 I treat myself to a donut on Fridays.</div></td></tr><tr><td class='col-num'>#40</td><td class='col-word'>whole wheat</td><td class='col-ipa'>/hoʊl wit/</td><td>全麦面包<div class='word-ex'>💬 Do you have whole wheat bread?</div></td></tr><tr><td class='col-num'>#41</td><td class='col-word'>rye</td><td class='col-ipa'>/raɪ/</td><td>黑麦<div class='word-ex'>💬 Rye bread makes great sandwiches.</div></td></tr><tr><td class='col-num'>#42</td><td class='col-word'>sourdough</td><td class='col-ipa'>/ˈsaʊərdoʊ/</td><td>酸面包<div class='word-ex'>💬 Sourdough has a tangy flavor.</div></td></tr><tr><td class='col-num'>#43</td><td class='col-word'>fresh</td><td class='col-ipa'>/frɛʃ/</td><td>新鲜的<div class='word-ex'>💬 Everything is baked fresh daily.</div></td></tr><tr><td class='col-num'>#44</td><td class='col-word'>baked</td><td class='col-ipa'>/beɪkt/</td><td>烤制的<div class='word-ex'>💬 The baked goods are all out of the oven.</div></td></tr><tr><td class='col-num'>#45</td><td class='col-word'>crust</td><td class='col-ipa'>/krəst/</td><td>面包皮<div class='word-ex'>💬 I love a crispy crust on bread.</div></td></tr><tr><td class='col-num'>#46</td><td class='col-word'>crumb</td><td class='col-ipa'>/krəm/</td><td>面包屑<div class='word-ex'>💬 The muffin has a tender crumb.</div></td></tr><tr><td class='col-num'>#47</td><td class='col-word'>frosting</td><td class='col-ipa'>/ˈfrɔstɪŋ/</td><td>糖霜<div class='word-ex'>💬 The cake has chocolate frosting.</div></td></tr><tr><td class='col-num'>#48</td><td class='col-word'>filling</td><td class='col-ipa'>/ˈfɪlɪŋ/</td><td>馅<div class='word-ex'>💬 The danish has a cream cheese filling.</div></td></tr><tr><td class='col-num'>#49</td><td class='col-word'>icing</td><td class='col-ipa'>/ˈaɪsɪŋ/</td><td>糖衣<div class='word-ex'>💬 There’s too much icing on this donut.</div></td></tr><tr><td class='col-num'>#50</td><td class='col-word'>order</td><td class='col-ipa'>/ˈɔrdər/</td><td>订购<div class='word-ex'>💬 I’d like to order a dozen cupcakes.</div></td></tr><tr><td class='col-num'>#51</td><td class='col-word'>pre-order</td><td class='col-ipa'>/pri ˈɔrdər/</td><td>预订<div class='word-ex'>💬 You need to pre-order the birthday cake.</div></td></tr><tr><td class='col-num'>#52</td><td class='col-word'>custom cake</td><td class='col-ipa'>/ˈkəstəm keɪk/</td><td>定制蛋糕<div class='word-ex'>💬 We can design a custom cake for you.</div></td></tr><tr><td class='col-num'>#53</td><td class='col-word'>birthday cake</td><td class='col-ipa'>/ˈbərθˌdeɪ keɪk/</td><td>生日蛋糕<div class='word-ex'>💬 They sang happy birthday around the cake.</div></td></tr><tr><td class='col-num'>#54</td><td class='col-word'>display case</td><td class='col-ipa'>/dɪˈspleɪ keɪs/</td><td>展示柜<div class='word-ex'>💬 Everything in the display case looks delicious.</div></td></tr><tr><td class='col-num'>#55</td><td class='col-word'>bakery counter</td><td class='col-ipa'>/ˈbeɪkəri ˈkaʊntər/</td><td>面包柜台<div class='word-ex'>💬 Step up to the bakery counter to order.</div></td></tr><tr><td class='col-num'>#56</td><td class='col-word'>baker</td><td class='col-ipa'>/ˈbeɪkər/</td><td>面包师<div class='word-ex'>💬 The baker is decorating a cake.</div></td></tr><tr><td class='col-num'>#57</td><td class='col-word'>roll</td><td class='col-ipa'>/roʊl/</td><td>面包卷<div class='word-ex'>💬 A crusty roll goes well with soup.</div></td></tr><tr><td class='col-num'>#58</td><td class='col-word'>scone</td><td class='col-ipa'>/skoʊn/</td><td>司康<div class='word-ex'>💬 A warm scone with jam, please.</div></td></tr></tbody></table></div></details><details><summary>Day 13 · 第 03 组｜服装店 (Clothing Store)（#59–#87 · 29 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#59</td><td class='col-word'>shirt</td><td class='col-ipa'>/ʃərt/</td><td>衬衫<div class='word-ex'>💬 This shirt fits perfectly.</div></td></tr><tr><td class='col-num'>#60</td><td class='col-word'>pants</td><td class='col-ipa'>/pænts/</td><td>裤子<div class='word-ex'>💬 I need a pair of black pants.</div></td></tr><tr><td class='col-num'>#61</td><td class='col-word'>dress</td><td class='col-ipa'>/drɛs/</td><td>连衣裙<div class='word-ex'>💬 She tried on a summer dress.</div></td></tr><tr><td class='col-num'>#62</td><td class='col-word'>skirt</td><td class='col-ipa'>/skərt/</td><td>半身裙<div class='word-ex'>💬 This skirt is on sale.</div></td></tr><tr><td class='col-num'>#63</td><td class='col-word'>jacket</td><td class='col-ipa'>/ˈʤækɪt/</td><td>夹克<div class='word-ex'>💬 Grab a light jacket; it’s chilly outside.</div></td></tr><tr><td class='col-num'>#64</td><td class='col-word'>sweater</td><td class='col-ipa'>/ˈswɛtər/</td><td>毛衣<div class='word-ex'>💬 The sweater is made of cashmere.</div></td></tr><tr><td class='col-num'>#65</td><td class='col-word'>shoes</td><td class='col-ipa'>/ʃuz/</td><td>鞋子<div class='word-ex'>💬 These shoes are too tight.</div></td></tr><tr><td class='col-num'>#66</td><td class='col-word'>sneakers</td><td class='col-ipa'>/sˈnikərz/</td><td>运动鞋<div class='word-ex'>💬 I wear sneakers to the gym.</div></td></tr><tr><td class='col-num'>#67</td><td class='col-word'>boots</td><td class='col-ipa'>/buts/</td><td>靴子<div class='word-ex'>💬 The boots are great for rainy days.</div></td></tr><tr><td class='col-num'>#68</td><td class='col-word'>sandals</td><td class='col-ipa'>/ˈsændəlz/</td><td>凉鞋<div class='word-ex'>💬 Do you have these sandals in a size seven?</div></td></tr><tr><td class='col-num'>#69</td><td class='col-word'>accessories</td><td class='col-ipa'>/ækˈsɛsəriz/</td><td>配饰<div class='word-ex'>💬 The accessories are near the checkout.</div></td></tr><tr><td class='col-num'>#70</td><td class='col-word'>belt</td><td class='col-ipa'>/bɛlt/</td><td>皮带<div class='word-ex'>💬 This belt matches my shoes.</div></td></tr><tr><td class='col-num'>#71</td><td class='col-word'>hat</td><td class='col-ipa'>/hæt/</td><td>帽子<div class='word-ex'>💬 A wide-brimmed hat protects you from the sun.</div></td></tr><tr><td class='col-num'>#72</td><td class='col-word'>scarf</td><td class='col-ipa'>/skɑrf/</td><td>围巾<div class='word-ex'>💬 I bought a silk scarf as a gift.</div></td></tr><tr><td class='col-num'>#73</td><td class='col-word'>gloves</td><td class='col-ipa'>/gləvz/</td><td>手套<div class='word-ex'>💬 Wool gloves keep my hands warm.</div></td></tr><tr><td class='col-num'>#74</td><td class='col-word'>size</td><td class='col-ipa'>/saɪz/</td><td>尺码<div class='word-ex'>💬 What size do you need?</div></td></tr><tr><td class='col-num'>#75</td><td class='col-word'>fitting room</td><td class='col-ipa'>/ˈfɪtɪŋ rum/</td><td>试衣间<div class='word-ex'>💬 The fitting room is at the back.</div></td></tr><tr><td class='col-num'>#76</td><td class='col-word'>try <strong class='prep'>on</strong></td><td class='col-ipa'>/traɪ ɔn/</td><td>试穿<div class='word-ex'>💬 Can I try on this coat?</div></td></tr><tr><td class='col-num'>#77</td><td class='col-word'>sale</td><td class='col-ipa'>/seɪl/</td><td>打折<div class='word-ex'>💬 Everything is fifty percent off in this sale.</div></td></tr><tr><td class='col-num'>#78</td><td class='col-word'>clearance</td><td class='col-ipa'>/ˈklɪrəns/</td><td>清仓<div class='word-ex'>💬 Check the clearance rack for bargains.</div></td></tr><tr><td class='col-num'>#79</td><td class='col-word'>discount</td><td class='col-ipa'>/ˈdɪskaʊnt/</td><td>折扣<div class='word-ex'>💬 I got a student discount.</div></td></tr><tr><td class='col-num'>#80</td><td class='col-word'>return</td><td class='col-ipa'>/rɪˈtərn/</td><td>退货<div class='word-ex'>💬 I need to return this shirt, it’s too big.</div></td></tr><tr><td class='col-num'>#81</td><td class='col-word'>exchange</td><td class='col-ipa'>/ɪksˈʧeɪnʤ/</td><td>换货<div class='word-ex'>💬 Can I exchange it for a smaller size?</div></td></tr><tr><td class='col-num'>#82</td><td class='col-word'>brand</td><td class='col-ipa'>/brænd/</td><td>品牌<div class='word-ex'>💬 Which brand is this?</div></td></tr><tr><td class='col-num'>#83</td><td class='col-word'>style</td><td class='col-ipa'>/staɪl/</td><td>款式<div class='word-ex'>💬 This style is very popular this season.</div></td></tr><tr><td class='col-num'>#84</td><td class='col-word'>fabric</td><td class='col-ipa'>/ˈfæbrɪk/</td><td>面料<div class='word-ex'>💬 The fabric is soft and breathable.</div></td></tr><tr><td class='col-num'>#85</td><td class='col-word'>cotton</td><td class='col-ipa'>/ˈkɔtən/</td><td>棉<div class='word-ex'>💬 This is a hundred percent cotton.</div></td></tr><tr><td class='col-num'>#86</td><td class='col-word'>polyester</td><td class='col-ipa'>/ˌpɑˌliˈɛstər/</td><td>涤纶<div class='word-ex'>💬 Polyester dries quickly.</div></td></tr><tr><td class='col-num'>#87</td><td class='col-word'>mannequin</td><td class='col-ipa'>/ˈmænəkɪn/</td><td>模特模型<div class='word-ex'>💬 That dress on the mannequin is stunning.</div></td></tr></tbody></table></div></details><details><summary>Day 13 · 第 04 组｜电子产品店 (Electronics Store)（#88–#113 · 26 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#88</td><td class='col-word'>store clerk</td><td class='col-ipa'>/stɔr klərk/</td><td>店员<div class='word-ex'>💬 Ask a store clerk for technical specs.</div></td></tr><tr><td class='col-num'>#89</td><td class='col-word'>warranty</td><td class='col-ipa'>/ˈwɔrənti/</td><td>保修期<div class='word-ex'>💬 Register your device to activate the warranty.</div></td></tr><tr><td class='col-num'>#90</td><td class='col-word'>demo unit</td><td class='col-ipa'>/ˈdɛmoʊ ˈjunɪt/</td><td>展示机<div class='word-ex'>💬 Try the demo unit before buying.</div></td></tr><tr><td class='col-num'>#91</td><td class='col-word'>accessory</td><td class='col-ipa'>/ækˈsɛsəri/</td><td>配件<div class='word-ex'>💬 Buy accessories such as cases and chargers.</div></td></tr><tr><td class='col-num'>#92</td><td class='col-word'>price tag</td><td class='col-ipa'>/praɪs tæg/</td><td>价格标签<div class='word-ex'>💬 Check the price tag for discounts.</div></td></tr><tr><td class='col-num'>#93</td><td class='col-word'>specifications</td><td class='col-ipa'>/ˌspɛsəfəˈkeɪʃənz/</td><td>规格<div class='word-ex'>💬 Review the specifications before purchase.</div></td></tr><tr><td class='col-num'>#94</td><td class='col-word'>stock</td><td class='col-ipa'>/stɑk/</td><td>库存<div class='word-ex'>💬 Check stock availability online.</div></td></tr><tr><td class='col-num'>#95</td><td class='col-word'>return policy</td><td class='col-ipa'>/rɪˈtərn ˈpɑləsi/</td><td>退货政策<div class='word-ex'>💬 Read the return policy carefully.</div></td></tr><tr><td class='col-num'>#96</td><td class='col-word'>technical support</td><td class='col-ipa'>/ˈtɛknɪkəl səˈpɔrt/</td><td>技术支持<div class='word-ex'>💬 Technical support can troubleshoot issues.</div></td></tr><tr><td class='col-num'>#97</td><td class='col-word'>installation</td><td class='col-ipa'>/ˌɪnstəˈleɪʃən/</td><td>安装<div class='word-ex'>💬 Request installation for larger items.</div></td></tr><tr><td class='col-num'>#98</td><td class='col-word'>software update</td><td class='col-ipa'>/ˈsɔfˌwɛr ˈəpˌdeɪt/</td><td>软件更新<div class='word-ex'>💬 Install the latest software update.</div></td></tr><tr><td class='col-num'>#99</td><td class='col-word'>plug adapter</td><td class='col-ipa'>/pləg əˈdæptər/</td><td>插头适配器<div class='word-ex'>💬 Buy a plug adapter for travel.</div></td></tr><tr><td class='col-num'>#100</td><td class='col-word'>memory card</td><td class='col-ipa'>/ˈmɛməri kɑrd/</td><td>存储卡<div class='word-ex'>💬 Purchase a memory card for extra storage.</div></td></tr><tr><td class='col-num'>#101</td><td class='col-word'>charger</td><td class='col-ipa'>/ˈʧɑrʤər/</td><td>充电器<div class='word-ex'>💬 Bring the charger for compatibility checks.</div></td></tr><tr><td class='col-num'>#102</td><td class='col-word'>display model</td><td class='col-ipa'>/dɪˈspleɪ ˈmɑdəl/</td><td>展示样机<div class='word-ex'>💬 The display model is for customer demos.</div></td></tr><tr><td class='col-num'>#103</td><td class='col-word'><strong class='prep'>out</strong> <strong class='prep'>of</strong> stock</td><td class='col-ipa'>/aʊt əv stɑk/</td><td>缺货<div class='word-ex'>💬 This model is currently out of stock.</div></td></tr><tr><td class='col-num'>#104</td><td class='col-word'>delivery</td><td class='col-ipa'>/dɪˈlɪvəri/</td><td>送货<div class='word-ex'>💬 Schedule delivery for large purchases.</div></td></tr><tr><td class='col-num'>#105</td><td class='col-word'>installation fee</td><td class='col-ipa'>/ˌɪnstəˈleɪʃən fi/</td><td>安装费<div class='word-ex'>💬 An installation fee may apply.</div></td></tr><tr><td class='col-num'>#106</td><td class='col-word'>demo</td><td class='col-ipa'>/ˈdɛmoʊ/</td><td>演示<div class='word-ex'>💬 Watch a demo to understand features.</div></td></tr><tr><td class='col-num'>#107</td><td class='col-word'>store hours</td><td class='col-ipa'>/stɔr aʊərz/</td><td>营业时间<div class='word-ex'>💬 Check store hours before visiting.</div></td></tr><tr><td class='col-num'>#108</td><td class='col-word'>online order</td><td class='col-ipa'>/ˈɔnˌlaɪn ˈɔrdər/</td><td>在线订单<div class='word-ex'>💬 Place an online order for pickup.</div></td></tr><tr><td class='col-num'>#109</td><td class='col-word'>in-store pickup</td><td class='col-ipa'>/ɪn stɔr ˈpɪkˌəp/</td><td>店内自取<div class='word-ex'>💬 Choose in-store pickup during checkout.</div></td></tr><tr><td class='col-num'>#110</td><td class='col-word'>product manual</td><td class='col-ipa'>/ˈprɑdəkt ˈmænjuəl/</td><td>产品手册<div class='word-ex'>💬 Read the product manual before use.</div></td></tr><tr><td class='col-num'>#111</td><td class='col-word'>customer review</td><td class='col-ipa'>/ˈkəstəmər rɪˈvju/</td><td>用户评价<div class='word-ex'>💬 Read customer reviews before buying.</div></td></tr><tr><td class='col-num'>#112</td><td class='col-word'>discount code</td><td class='col-ipa'>/ˈdɪskaʊnt koʊd/</td><td>折扣码<div class='word-ex'>💬 Apply a discount code at checkout.</div></td></tr><tr><td class='col-num'>#113</td><td class='col-word'>opening hours</td><td class='col-ipa'>/ˈoʊpənɪŋ aʊərz/</td><td>开店时间<div class='word-ex'>💬 Opening hours may change on holidays.</div></td></tr></tbody></table></div></details><details><summary>Day 13 · 第 05 组｜音乐商店 (Music Store)（#114–#143 · 30 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#114</td><td class='col-word'>guitar</td><td class='col-ipa'>/gɪˈtɑr/</td><td>吉他<div class='word-ex'>💬 He’s trying out an acoustic guitar.</div></td></tr><tr><td class='col-num'>#115</td><td class='col-word'>piano</td><td class='col-ipa'>/piˈænə/</td><td>钢琴<div class='word-ex'>💬 We sell upright and digital pianos.</div></td></tr><tr><td class='col-num'>#116</td><td class='col-word'>keyboard</td><td class='col-ipa'>/ˈkiˌbɔrd/</td><td>键盘<div class='word-ex'>💬 That keyboard has weighted keys.</div></td></tr><tr><td class='col-num'>#117</td><td class='col-word'>drum</td><td class='col-ipa'>/drəm/</td><td>鼓<div class='word-ex'>💬 I need new drumsticks for my drum set.</div></td></tr><tr><td class='col-num'>#118</td><td class='col-word'>bass</td><td class='col-ipa'>/beɪs/</td><td>贝斯<div class='word-ex'>💬 The bass player is looking at new amps.</div></td></tr><tr><td class='col-num'>#119</td><td class='col-word'>amplifier</td><td class='col-ipa'>/ˈæmpləˌfaɪər/</td><td>音箱<div class='word-ex'>💬 This amplifier produces a clean sound.</div></td></tr><tr><td class='col-num'>#120</td><td class='col-word'>microphone</td><td class='col-ipa'>/ˈmaɪkrəˌfoʊn/</td><td>麦克风<div class='word-ex'>💬 She’s testing a vocal microphone.</div></td></tr><tr><td class='col-num'>#121</td><td class='col-word'>headphones</td><td class='col-ipa'>/ˈhɛdˌfoʊnz/</td><td>耳机<div class='word-ex'>💬 These headphones have great noise cancelling.</div></td></tr><tr><td class='col-num'>#122</td><td class='col-word'>sheet music</td><td class='col-ipa'>/ʃit ˈmjuzɪk/</td><td>乐谱<div class='word-ex'>💬 Do you have sheet music for this song?</div></td></tr><tr><td class='col-num'>#123</td><td class='col-word'>tuner</td><td class='col-ipa'>/ˈtunər/</td><td>调音器<div class='word-ex'>💬 I use a clip-on tuner for my guitar.</div></td></tr><tr><td class='col-num'>#124</td><td class='col-word'>strings</td><td class='col-ipa'>/strɪŋz/</td><td>弦<div class='word-ex'>💬 I need to replace the strings on my violin.</div></td></tr><tr><td class='col-num'>#125</td><td class='col-word'>pick</td><td class='col-ipa'>/pɪk/</td><td>拨片<div class='word-ex'>💬 I lost my guitar pick, so I bought more.</div></td></tr><tr><td class='col-num'>#126</td><td class='col-word'>music stand</td><td class='col-ipa'>/ˈmjuzɪk stænd/</td><td>谱架<div class='word-ex'>💬 Set up the music stand by the chair.</div></td></tr><tr><td class='col-num'>#127</td><td class='col-word'>record player</td><td class='col-ipa'>/ˈrɛkərd pleɪər/</td><td>唱片机<div class='word-ex'>💬 They sell vintage record players.</div></td></tr><tr><td class='col-num'>#128</td><td class='col-word'>vinyl</td><td class='col-ipa'>/ˈvaɪnəl/</td><td>黑胶唱片<div class='word-ex'>💬 I collect vinyl records from the 70s.</div></td></tr><tr><td class='col-num'>#129</td><td class='col-word'>CD</td><td class='col-ipa'>/ˌsiˈdi/</td><td>CD光盘<div class='word-ex'>💬 Do you still sell CDs?</div></td></tr><tr><td class='col-num'>#130</td><td class='col-word'>cassette</td><td class='col-ipa'>/kəˈsɛt/</td><td>磁带<div class='word-ex'>💬 The cassette section is getting smaller.</div></td></tr><tr><td class='col-num'>#131</td><td class='col-word'>musician</td><td class='col-ipa'>/mjuˈzɪʃən/</td><td>音乐家<div class='word-ex'>💬 That musician teaches lessons here.</div></td></tr><tr><td class='col-num'>#132</td><td class='col-word'>beginner</td><td class='col-ipa'>/bɪˈgɪnər/</td><td>初学者<div class='word-ex'>💬 This model is perfect for a beginner.</div></td></tr><tr><td class='col-num'>#133</td><td class='col-word'>professional</td><td class='col-ipa'>/prəˈfɛʃənəl/</td><td>专业的<div class='word-ex'>💬 A professional set of drums is on display.</div></td></tr><tr><td class='col-num'>#134</td><td class='col-word'>lesson</td><td class='col-ipa'>/ˈlɛsən/</td><td>课程<div class='word-ex'>💬 I signed up for guitar lessons.</div></td></tr><tr><td class='col-num'>#135</td><td class='col-word'>repair</td><td class='col-ipa'>/rɪˈpɛr/</td><td>修理<div class='word-ex'>💬 We offer instrument repair services.</div></td></tr><tr><td class='col-num'>#136</td><td class='col-word'>trade-in</td><td class='col-ipa'>/treɪd ɪn/</td><td>以旧换新<div class='word-ex'>💬 You can trade in your old instrument.</div></td></tr><tr><td class='col-num'>#137</td><td class='col-word'>second-hand</td><td class='col-ipa'>/ˈsɛkənd hænd/</td><td>二手的<div class='word-ex'>💬 I got a second-hand saxophone here.</div></td></tr><tr><td class='col-num'>#138</td><td class='col-word'>instrument case</td><td class='col-ipa'>/ˈɪnstrəmənt keɪs/</td><td>乐器盒<div class='word-ex'>💬 I need a new instrument case for my trumpet.</div></td></tr><tr><td class='col-num'>#139</td><td class='col-word'>strap</td><td class='col-ipa'>/stræp/</td><td>背带<div class='word-ex'>💬 The guitar strap is made of leather.</div></td></tr><tr><td class='col-num'>#140</td><td class='col-word'>metronome</td><td class='col-ipa'>/ˈmetrənoʊm/</td><td>节拍器<div class='word-ex'>💬 A metronome helps keep time.</div></td></tr><tr><td class='col-num'>#141</td><td class='col-word'>genre</td><td class='col-ipa'>/ˈʒɑnrə/</td><td>风格<div class='word-ex'>💬 The store has music of every genre.</div></td></tr><tr><td class='col-num'>#142</td><td class='col-word'>rock</td><td class='col-ipa'>/rɑk/</td><td>摇滚<div class='word-ex'>💬 I’m looking for a classic rock songbook.</div></td></tr><tr><td class='col-num'>#143</td><td class='col-word'>jazz</td><td class='col-ipa'>/ʤæz/</td><td>爵士<div class='word-ex'>💬 They have a great jazz vinyl selection.</div></td></tr></tbody></table></div></details><details><summary>Day 13 · 第 06 组｜宠物店 (Pet Store)（#144–#173 · 30 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#144</td><td class='col-word'>dog</td><td class='col-ipa'>/dɔg/</td><td>狗<div class='word-ex'>💬 We’re looking for a small dog breed.</div></td></tr><tr><td class='col-num'>#145</td><td class='col-word'>cat</td><td class='col-ipa'>/kæt/</td><td>猫<div class='word-ex'>💬 The cat is playing with a toy.</div></td></tr><tr><td class='col-num'>#146</td><td class='col-word'>bird</td><td class='col-ipa'>/bərd/</td><td>鸟<div class='word-ex'>💬 That bird has beautiful feathers.</div></td></tr><tr><td class='col-num'>#147</td><td class='col-word'>fish</td><td class='col-ipa'>/fɪʃ/</td><td>鱼<div class='word-ex'>💬 We need more fish food.</div></td></tr><tr><td class='col-num'>#148</td><td class='col-word'>hamster</td><td class='col-ipa'>/ˈhæmstər/</td><td>仓鼠<div class='word-ex'>💬 The hamster is running on its wheel.</div></td></tr><tr><td class='col-num'>#149</td><td class='col-word'>guinea pig</td><td class='col-ipa'>/ˈgɪni pɪg/</td><td>豚鼠<div class='word-ex'>💬 Guinea pigs need plenty of hay.</div></td></tr><tr><td class='col-num'>#150</td><td class='col-word'>rabbit</td><td class='col-ipa'>/ˈræbɪt/</td><td>兔子<div class='word-ex'>💬 That rabbit is so fluffy.</div></td></tr><tr><td class='col-num'>#151</td><td class='col-word'>reptile</td><td class='col-ipa'>/ˈrɛptaɪl/</td><td>爬行动物<div class='word-ex'>💬 The reptile section has snakes and lizards.</div></td></tr><tr><td class='col-num'>#152</td><td class='col-word'>pet food</td><td class='col-ipa'>/pɛt fud/</td><td>宠物食品<div class='word-ex'>💬 Where do you keep the organic pet food?</div></td></tr><tr><td class='col-num'>#153</td><td class='col-word'>treats</td><td class='col-ipa'>/trits/</td><td>宠物零食<div class='word-ex'>💬 He got a treat for sitting.</div></td></tr><tr><td class='col-num'>#154</td><td class='col-word'>toy</td><td class='col-ipa'>/tɔɪ/</td><td>玩具<div class='word-ex'>💬 This squeaky toy is for dogs.</div></td></tr><tr><td class='col-num'>#155</td><td class='col-word'>leash</td><td class='col-ipa'>/liʃ/</td><td>狗绳<div class='word-ex'>💬 We need a new leash for our puppy.</div></td></tr><tr><td class='col-num'>#156</td><td class='col-word'>collar</td><td class='col-ipa'>/ˈkɑlər/</td><td>项圈<div class='word-ex'>💬 The collar has a name tag on it.</div></td></tr><tr><td class='col-num'>#157</td><td class='col-word'>harness</td><td class='col-ipa'>/ˈhɑrnɪs/</td><td>背带<div class='word-ex'>💬 A harness is better for small dogs.</div></td></tr><tr><td class='col-num'>#158</td><td class='col-word'>cage</td><td class='col-ipa'>/keɪʤ/</td><td>笼子<div class='word-ex'>💬 The bird cage needs a cover at night.</div></td></tr><tr><td class='col-num'>#159</td><td class='col-word'>aquarium</td><td class='col-ipa'>/əˈkwɛriəm/</td><td>水族箱<div class='word-ex'>💬 The aquarium filter hums quietly.</div></td></tr><tr><td class='col-num'>#160</td><td class='col-word'>tank</td><td class='col-ipa'>/tæŋk/</td><td>鱼缸<div class='word-ex'>💬 A ten-gallon tank is suitable for beginners.</div></td></tr><tr><td class='col-num'>#161</td><td class='col-word'>litter box</td><td class='col-ipa'>/ˈlɪtər bɑks/</td><td>猫砂盒<div class='word-ex'>💬 Scoop the litter box daily.</div></td></tr><tr><td class='col-num'>#162</td><td class='col-word'>bedding</td><td class='col-ipa'>/ˈbɛdɪŋ/</td><td>垫料<div class='word-ex'>💬 Change the hamster bedding every week.</div></td></tr><tr><td class='col-num'>#163</td><td class='col-word'>grooming</td><td class='col-ipa'>/ˈgrumɪŋ/</td><td>美容<div class='word-ex'>💬 We offer grooming services here.</div></td></tr><tr><td class='col-num'>#164</td><td class='col-word'>veterinary</td><td class='col-ipa'>/ˈvɛtrəˌnɛri/</td><td>兽医的<div class='word-ex'>💬 The veterinary clinic is next door.</div></td></tr><tr><td class='col-num'>#165</td><td class='col-word'>vaccination</td><td class='col-ipa'>/væksəˈneɪʃən/</td><td>疫苗<div class='word-ex'>💬 The kitten needs its first vaccination.</div></td></tr><tr><td class='col-num'>#166</td><td class='col-word'>adoption</td><td class='col-ipa'>/əˈdɑpʃən/</td><td>领养<div class='word-ex'>💬 I’m interested in dog adoption.</div></td></tr><tr><td class='col-num'>#167</td><td class='col-word'>breed</td><td class='col-ipa'>/brid/</td><td>品种<div class='word-ex'>💬 What breed is that dog?</div></td></tr><tr><td class='col-num'>#168</td><td class='col-word'>pedigree</td><td class='col-ipa'>/ˈpɛdəgri/</td><td>纯种血统<div class='word-ex'>💬 This dog comes with a pedigree certificate.</div></td></tr><tr><td class='col-num'>#169</td><td class='col-word'>puppy</td><td class='col-ipa'>/ˈpəpi/</td><td>小狗<div class='word-ex'>💬 The puppy is only eight weeks old.</div></td></tr><tr><td class='col-num'>#170</td><td class='col-word'>kitten</td><td class='col-ipa'>/ˈkɪtən/</td><td>小猫<div class='word-ex'>💬 A kitten needs a lot of attention.</div></td></tr><tr><td class='col-num'>#171</td><td class='col-word'>supplies</td><td class='col-ipa'>/səˈplaɪz/</td><td>用品<div class='word-ex'>💬 All supplies are in aisle five.</div></td></tr><tr><td class='col-num'>#172</td><td class='col-word'>pet carrier</td><td class='col-ipa'>/pɛt ˈkɛriər/</td><td>宠物航空箱<div class='word-ex'>💬 Use a pet carrier for travel.</div></td></tr><tr><td class='col-num'>#173</td><td class='col-word'>aquarium filter</td><td class='col-ipa'>/əˈkwɛriəm ˈfɪltər/</td><td>水族箱过滤器<div class='word-ex'>💬 The aquarium filter keeps the water clean.</div></td></tr></tbody></table></div></details>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">四、周日复盘：听句复述第一档 🔥 10 句长句脱稿验收</h2>
+        <div class="ok-banner">
+          <strong>W05 口语总结与周日复测：</strong>本周连续 7 天场景朗读 100% 达标（一口气打通 Day 08 宿舍 → Day 13 购物消费共 6 个完整场景），今日结合 <code>04-口语复述卡点</code> 完成第一档 🔥 10 句 11–15 词长句脱稿验收，重点死磕实验室 Q6–7 介词、双 <code>our</code> 与原句壳不改口。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:74px;">编号</th>
+                <th>原句（<code>/</code> 意群切分）</th>
+                <th>保壳与避坑锚点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-num">12-07 Q7</td>
+                <td><code>When you are looking for help, / please ask for assistance / from someone located here.</code></td>
+                <td><code>located here</code> <strong>不加 <code>in</code></strong>，切 3 块画面记忆。</td>
+              </tr>
+              <tr>
+                <td class="col-num">12-08 Q6</td>
+                <td><code>Over here, / the weight training room / has brand new exercise machines.</code></td>
+                <td><code>weight training</code> 吞 <code>t</code>、<code>brand new</code> 吞 <code>d</code>，保留复数 <code>machines</code>。</td>
+              </tr>
+              <tr>
+                <td class="col-num">12-08 Q7</td>
+                <td><code>Remember to bring your campus ID card / if you plan to use the gym.</code></td>
+                <td>防虚词弱读丢词：保住 <code>Remember to / your / if you plan to</code>。</td>
+              </tr>
+              <tr>
+                <td class="col-num">12-09 Q7</td>
+                <td><code>We really hope / that you have enjoyed / the various art forms on display today.</code></td>
+                <td>拆解后半段连续连读：<code>various art forms on display today</code>。</td>
+              </tr>
+              <tr>
+                <td class="col-num">12-10 Q4</td>
+                <td><code>Digital scanners / can be used for uploading your documents.</code></td>
+                <td><strong>禁改壳</strong> <code>is used to upload</code>！锁死 <code>can be used for + V-ing</code>。</td>
+              </tr>
+              <tr>
+                <td class="col-num">12-10 Q5</td>
+                <td><code>When listening to audio, / please use the provided headphones.</code></td>
+                <td><strong>禁补 <code>you</code></strong>！锁死告示省略结构 <code>When + V-ing</code>。</td>
+              </tr>
+              <tr>
+                <td class="col-num">12-10 Q7</td>
+                <td><code>Before leaving the lab, / please log out / after you have finished using the computer.</code></td>
+                <td>电脑房语境锁死 <strong><code>log out</code></strong>（非 <code>lock out</code>），保留 <code>Before leaving</code>。</td>
+              </tr>
+              <tr>
+                <td class="col-num">12-11 Q4</td>
+                <td><code>Second, / to protect your clothing, / please wear the lab coat that we provide.</code></td>
+                <td>留住序数词 <code>Second</code> 与定语从句 <code>that we provide</code>。</td>
+              </tr>
+              <tr>
+                <td class="col-num"><strong>12-11 Q6</strong></td>
+                <td><code>If it is needed, / the fire extinguisher / is near the door.</code></td>
+                <td><strong>重点攻克</strong>：<code>If it is</code> 未缩写；分音节读稳 <code>ex-TING-gui-sher</code>。</td>
+              </tr>
+              <tr>
+                <td class="col-num"><strong>12-11 Q7</strong></td>
+                <td><code>As required by our department, / our first aid kit is well stocked / and ready to use.</code></td>
+                <td><strong>重点攻克</strong>：15 词长句守住两个 <code>our</code> + 双状态 <code>well stocked and ready to use</code>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 写作 ==================== -->
+    <div class="panel" id="panel-writing">
+      <div class="panel-banner" style="--banner-accent:var(--writing)">
+        <span class="panel-banner-title"><span class="dot dot-writing"></span>二、写作作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">今日安排</span><span class="stat-v">W05 周日复盘日（不刷新套题）</span></div>
+        <div class="stat"><span class="stat-k">W05 拼句总战绩</span><span class="stat-v accent-writing">64 / 70（91.4%）</span></div>
+        <div class="stat"><span class="stat-k">日常真题表现</span><span class="stat-v">56 / 60（93.3% · 3 次 10/10 满贯）</span></div>
+        <div class="stat"><span class="stat-k">今日复盘任务</span><span class="stat-v">5 道错题重排 + Anki 新增 15 组</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-writing">一、W05 写作拼句战绩汇总</h2>
+        <div class="ok-banner">
+          本周完成 <strong>8 套共 70 题</strong> Build a Sentence（6 套日常真题 + 2 套 Study.com B2/C1），日常真题正确率从上周 W04 的 <code>90.0%</code> 提升至 <strong><code>93.3%</code>（+3.3%）</strong>，在 12-14、12-15、12-18 三度斩获 <code>10/10</code> 满贯，Study.com B2 仅用 <code>04'14"</code> 全对，已具备下周（W06 周二/周四）开启<strong>邮件写作预热</strong>的基础。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>题源</th>
+                <th>本周题量</th>
+                <th>正确率</th>
+                <th>逐日明细</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>日常真题拼句</strong></td>
+                <td>6 套 · 60 题</td>
+                <td><strong class="ans-right">56 / 60（93.3%）</strong></td>
+                <td>12-14 <code>10/10</code> · 12-15 <code>10/10</code> · 12-16 <code>8/10</code> · 12-17 <code>9/10</code> · 12-18 <code>10/10</code> · 12-19 <code>9/10</code></td>
+              </tr>
+              <tr>
+                <td><strong>Study.com B2 / C1</strong></td>
+                <td>2 套 · 10 题</td>
+                <td><strong>8 / 10（80.0%）</strong></td>
+                <td>12-14 B2 <code>5/5</code>（04'14"）· 12-15 C1 <code>3/5</code>（08'23"）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-writing">二、周日限时重排复盘：W05 5 道错题精析（20 秒 / 题）</h2>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">1. 12-15 Study.com C1 · Q3（表语从句长句骨架）</div>
+            <span class="pill pill-ok">已重排过关</span>
+          </div>
+          <div class="q-ans"><span class="ans-label">问句：</span>How does globalization affect cultural identity in small communities?</div>
+          <div class="q-ans"><span class="ans-label">模板：</span><code>The concern is ___ ___ ___ ___ ___.</code></div>
+          <div class="q-ans"><span class="ans-label">词块：</span><span style="color:var(--muted);font-size:13px;">work to preserve them / gradually erodes / unless communities actively / local traditions / that exposure to dominant cultures</span></div>
+          <div class="q-ans"><span class="ans-label">正解：</span><strong class="ans-right">The concern is that exposure to dominant cultures gradually erodes local traditions unless communities actively work to preserve them.</strong></div>
+          <div class="q-note">主干拆解：先抓表语从句主谓宾 <code>exposure (主) → erodes (谓) → local traditions (宾)</code>，再用 <code>them</code> 回指 <code>local traditions</code> 锁死尾部的条件状语从句 <code>unless ...</code>。</div>
+        </div>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">2. 12-15 Study.com C1 · Q4（首字母大小写锁定从句位置）</div>
+            <span class="pill pill-ok">已重排过关</span>
+          </div>
+          <div class="q-ans"><span class="ans-label">背景：</span>There's a hold on your title transfer pending resolution of an outstanding traffic fine.</div>
+          <div class="q-ans"><span class="ans-label">词块：</span><span style="color:var(--muted);font-size:13px;">cannot be processed / is settled / through our system / the transfer / Until the fine</span></div>
+          <div class="q-ans"><span class="ans-label">正解：</span><strong class="ans-right">Until the fine is settled, the transfer cannot be processed through our system.</strong></div>
+          <div class="q-note">锚点秒杀：词块 <code>Until</code> 首字母大写而 <code>the transfer</code> 首字母小写，直接锁定时间状语从句必须前置。</div>
+        </div>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">3. 12-16 日常真题 · Q4（短介词 <code>in</code> 防漏用 · BS-07）</div>
+            <span class="pill pill-ok">已重排过关</span>
+          </div>
+          <div class="q-ans"><span class="ans-label">问句：</span>What did that student just ask you?</div>
+          <div class="q-ans"><span class="ans-label">模板：</span><code>___ ___ what ___ ___ ___ ___.</code></div>
+          <div class="q-ans"><span class="ans-label">词块：</span><span style="color:var(--muted);font-size:13px;">he / were covered / wanted to know / in / our discussion / topics</span></div>
+          <div class="q-ans"><span class="ans-label">正解：</span><strong class="ans-right">He wanted to know what topics were covered in our discussion.</strong></div>
+          <div class="q-note">锚点秒杀：先抓最短的介词词块 <code>in</code> 锁死 <code>in our discussion</code> 放句尾，剩余 <code>He wanted to know what topics were covered</code> 自然闭环，杜绝漏词。</div>
+        </div>
+
+        <div class="q-card is-warn">
+          <div class="q-head">
+            <div class="q-prompt">4. 🔥 12-17 日常真题 · Q7（定语从句嵌套 + 主谓一致 · BS-15）</div>
+            <span class="pill pill-warn">重点标红 · 隔周复测</span>
+          </div>
+          <div class="q-ans"><span class="ans-label">问句：</span>Why do you prefer that off-campus park for jogging?</div>
+          <div class="q-ans"><span class="ans-label">模板：</span><code>___ ___ ___ ___ ___ ___ favorite.</code></div>
+          <div class="q-ans"><span class="ans-label">原错：</span><code>The park has the best trails that is my favorite.</code></div>
+          <div class="q-ans"><span class="ans-label">正解：</span><strong class="ans-right">The park that has the best trails is my favorite.</strong></div>
+          <div class="q-note">锚点秒杀：先盯句尾固定词 <code>favorite.</code> 锁死尾巴 <code>is my favorite.</code>；单数系动词 <code>is</code> 绝不能配复数 <code>trails</code>，主句主语必为 <code>The park</code>，定语从句 <code>that has the best trails</code> 嵌套在中间。</div>
+        </div>
+
+        <div class="q-card is-warn">
+          <div class="q-head">
+            <div class="q-prompt">5. 🔥 12-19 日常真题 · Q1（<code>study for</code> 固定搭配 + 整体名词短语 · BS-16）</div>
+            <span class="pill pill-warn">重点标红 · 隔周复测</span>
+          </div>
+          <div class="q-ans"><span class="ans-label">问句：</span>Why didn't you call me yesterday?</div>
+          <div class="q-ans"><span class="ans-label">原错：</span><code>I was studying my calculus for test at the library.</code></div>
+          <div class="q-ans"><span class="ans-label">正解：</span><strong class="ans-right">I was studying for my calculus test at the library.</strong></div>
+          <div class="q-note">锚点秒杀：备考固定用 <code>study for + 考试</code>；<code>my calculus test</code> 是整体名词短语不能拆散，否则单数可数名词 <code>test</code> 裸奔缺限定词（<code>for test</code> ❌）。</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-writing">三、本周写作拼句铁律 &amp; Anki 增量同步（02 搭配与写作 · 48 → 63 卡）</h2>
+        <div class="card">
+          <div style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">
+            今日已将本周 <strong>15 组</strong>高频搭配与 2 道真题错句（<code>BS-15 / BS-16</code>）制作成交互拼句模板导入 Anki <code>02 搭配与写作</code>（现共 <strong>63 张</strong>）：
+          </div>
+          <div class="chip-list">
+            <div class="chip"><strong>study for my calculus test</strong> · 备考微积分</div>
+            <div class="chip"><strong>The park that ... is my favorite</strong> · 定从嵌套</div>
+            <div class="chip"><strong>date back to</strong> · 追溯到</div>
+            <div class="chip"><strong>consider sb. to have done</strong> · 认为某人曾做过</div>
+            <div class="chip"><strong>protect ... from</strong> · 保护免受</div>
+            <div class="chip"><strong>engage with</strong> · 与……互动</div>
+            <div class="chip"><strong>adherence to</strong> · 坚持遵守</div>
+            <div class="chip"><strong>pose a threat to</strong> · 对……构成威胁</div>
+            <div class="chip"><strong>be susceptible to</strong> · 易受……影响</div>
+            <div class="chip"><strong>align with</strong> · 与……一致</div>
+            <div class="chip"><strong>be entangled with</strong> · 与……交织</div>
+            <div class="chip"><strong>equate A with B</strong> · 把 A 等同于 B</div>
+            <div class="chip"><strong>blur the line between</strong> · 模糊……界限</div>
+            <div class="chip"><strong>underscore the importance of</strong> · 凸显重要性</div>
+            <div class="chip"><strong>far-reaching implications</strong> · 深远影响</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 听力 ==================== -->
+    <div class="panel" id="panel-listening">
+      <div class="panel-banner" style="--banner-accent:var(--listening)">
+        <span class="panel-banner-title"><span class="dot dot-listening"></span>三、听力作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">Academic Talk 补录</span><span class="stat-v accent-listening">12-18 Investment（4/4 闭环）</span></div>
+        <div class="stat"><span class="stat-k">原声 / 跟读时长</span><span class="stat-v">00:55 / 00:57</span></div>
+        <div class="stat"><span class="stat-k">周日原声排雷</span><span class="stat-v">W05 2 错题 + 4 老坑 + 4 篇讲座</span></div>
+        <div class="stat"><span class="stat-k">每周纪录片</span><span class="stat-v">蓝色星球 第二季 E01</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-listening">一、Academic Talk 精听补录闭环：12-18 Investment（金融投资）</h2>
+        <div class="ok-banner">
+          <strong>补齐 W05 唯一缺口：</strong>12-18 金融投资讲座此前已完成前 3 步（主旨/框架/卡点精析），今日补录完成第四遍全文跟读录音（<code>00:57</code>）。至此，W05 连续 <strong>6 篇 Academic Talk 精听</strong>（营养 / 社会资本 / 海洋酸化 / 科技伦理 / 金融投资 / 消费主义）已 <strong>100% 达成四步闭环</strong>！
+        </div>
+
+        <div class="card">
+          <div class="step-label">原声材料（00:55）</div>
+          <audio id="audio-inv-orig" controls preload="none" src="assets/audio-01-f9b189473e.mp3"></audio>
+          <div class="speed-group" data-target="audio-inv-orig">
+            <span>倍速</span>
+            <button type="button" class="speed-btn" data-rate="0.8">0.8x</button>
+            <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
+            <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+            <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+          </div>
+          <details open data-js-collapse="true" style="margin-top:12px;margin-bottom:0;">
+            <summary>讲座原文 · Investment（据 Study.com 录音转写）</summary>
+            <div class="details-body" style="font-size:14px;line-height:1.8;color:#1f2937;">
+              <p style="margin:0 0 10px;">Investment, at its core, is the strategic allocation of financial resources into <mark>vehicles</mark> such as <mark>equities</mark>, <mark>fixed-income securities</mark>, <mark>real estate</mark>, or <mark>alternative</mark> assets with the intention of generating returns, <mark>either</mark> through income <mark>or</mark> <mark>capital appreciation</mark>.</p>
+              <p style="margin:0 0 10px;">The motivations behind investing range from wealth accumulation and retirement planning to <mark>funding future projects</mark> or creating a financial safety net.</p>
+              <p style="margin:0 0 10px;">However, all investments carry inherent risks, with <mark>returns often</mark> correlating to the level of <mark>risk assumed</mark>.</p>
+              <p style="margin:0 0 10px;">For instance, equities may offer high growth potential but are susceptible to <mark>market volatility</mark>.</p>
+              <p style="margin:0;"><mark>Mastery</mark> of investment principles, including <mark>diversification</mark>, <mark>risk assessment</mark>, and long-term planning, is essential for optimizing outcomes.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第四遍 · 全文跟读补录（00:57 · 今日补齐）</div>
+          <audio id="audio-inv-rec" controls preload="none" src="assets/audio-02-f408714761.mp3"></audio>
+          <div class="speed-group" data-target="audio-inv-rec">
+            <span>倍速</span>
+            <button type="button" class="speed-btn" data-rate="0.8">0.8x</button>
+            <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
+            <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+            <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+          </div>
+        </div>
+
+        <details open data-js-collapse="true">
+          <summary>查看 12-18 Investment 前三步精听笔记（主旨 / 框架 / 5 句卡点）</summary>
+          <div class="details-body">
+            <div style="margin-bottom:12px;">
+              <div class="step-label">第一遍 · 标主旨</div>
+              <div class="step-text">良好的投资要平衡风险和收益，注意支出。</div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <div class="step-label">第二遍 · 写框架</div>
+              <ul class="tree">
+                <li>
+                  <span class="tree-tag">begin</span> investment's core is utilizing the financial resources.
+                  <ul>
+                    <li><span class="tree-tag">advantage</span> investment can accumulate wealth and invest for long-term security.</li>
+                    <li><span class="tree-tag">drawback</span> all investments have inherent risk, so you have to balance your outcome.</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div class="step-label">第三遍 · 听不出来的句子（5 句）</div>
+              <div class="step-text">
+                <ul>
+                  <li>
+                    <code>Investment, at its core, is the strategic allocation of financial resources into vehicles such as equities, fixed-income securities, real estate, or alternative assets with the intention of generating returns, either through income or capital appreciation.</code>
+                    <div style="margin-top:4px;color:var(--muted);">卡点：<code>vehicles</code>（投资工具）；<code>equities</code>（股票）；<code>fixed-income securities</code>（固定收益证券）；<code>real estate</code>（房地产）；<code>alternative</code>（另类的）；<code>capital appreciation</code>（资本增值）；<code>either ... or ...</code>。</div>
+                  </li>
+                  <li>
+                    <code>The motivations behind investing range from wealth accumulation and retirement planning to funding future projects or creating a financial safety net.</code>
+                    <div style="margin-top:4px;color:var(--muted);">卡点：<code>funding future projects</code>（为未来项目提供资金）。</div>
+                  </li>
+                  <li>
+                    <code>However, all investments carry inherent risks, with returns often correlating to the level of risk assumed.</code>
+                    <div style="margin-top:4px;color:var(--muted);">卡点：<code>returns often</code> 连读；<code>risk assumed</code>（承担的风险，过去分词作后置定语）。</div>
+                  </li>
+                  <li>
+                    <code>For instance, equities may offer high growth potential but are susceptible to market volatility.</code>
+                    <div style="margin-top:4px;color:var(--muted);">卡点：<code>market volatility</code>（市场波动）。</div>
+                  </li>
+                  <li>
+                    <code>Mastery of investment principles, including diversification, risk assessment, and long-term planning, is essential for optimizing outcomes.</code>
+                    <div style="margin-top:4px;color:var(--muted);">卡点：<code>Mastery</code>（精通）；<code>diversification</code>（多元化/分散化）；<code>risk assessment</code>（风险评估）。</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-listening">二、每周纪录片（W05）</h2>
+        <div class="card doc-card">
+          <div>
+            <div class="doc-title">蓝色星球 第二季（Blue Planet II）</div>
+            <div class="doc-sub">第 1 集 · 一个海洋（One Ocean） · <a class="doc-link" href="https://www.bilibili.com/bangumi/play/ss43870?spm_id_from=333.1391.0.0" target="_blank" rel="noopener noreferrer">Bilibili 观看记录 ↗</a></div>
+          </div>
+          <span class="pill pill-ok">已完成</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-listening">三、周日原声排雷复验（W05 2 错题 + 错题库 4 老坑）</h2>
+
+        <div class="sub-heading">
+          <span>A. W05 Study.com 听力 2 道错题盲听复验（12-14 套题 18/20 · 90%）</span>
+          <span class="pill pill-ok">已盲听复验</span>
+        </div>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">1. [LS-04] 12-14 单句 Q18（<code>stop for snacks</code> 短语盲区）</div>
+            <span class="pill pill-ok">原选 C → 正解 B</span>
+          </div>
+          <audio id="audio-ls04" controls preload="none" src="assets/audio-03-3c7d7c10c0.mp3"></audio>
+          <div class="opt-list">
+            <div class="opt-item"><span class="opt-letter">A.</span><span class="opt-text">No, I don't like airplanes.</span></div>
+            <div class="opt-item opt-right"><span class="opt-letter">B.</span><span class="opt-text">Sure, there's a cafe nearby.</span><span class="opt-tag tag-ok">正确答案</span></div>
+            <div class="opt-item opt-wrong"><span class="opt-letter">C.</span><span class="opt-text">Yes, my luggage is already checked in.</span><span class="opt-tag tag-err">原错选</span></div>
+            <div class="opt-item"><span class="opt-letter">D.</span><span class="opt-text">What time is our flight?</span></div>
+          </div>
+          <div class="q-note">原文：<code>Can we stop for snacks before boarding the plane?</code> 抓核心动作 <strong><code>stop for snacks</code></strong>（停下来买点零食）→ 附近有咖啡馆；<code>before boarding</code> 只是时间限定，排除蹭机场行李场景的 C。</div>
+        </div>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">2. [LT-01] 12-14 学术讲座 Q8 · Nutrition &amp; Fitness（列举漏听）</div>
+            <span class="pill pill-ok">原选 D → 正解 A</span>
+          </div>
+          <audio id="audio-lt01" controls preload="none" src="assets/audio-04-20de5cd031.mp3"></audio>
+          <div class="q-ans" style="margin-top:6px;"><strong>Q8.</strong> Which of the following is an example of a healthy food <strong>mentioned</strong> in the lecture?</div>
+          <div class="opt-list">
+            <div class="opt-item opt-right"><span class="opt-letter">A.</span><span class="opt-text">Whole grains</span><span class="opt-tag tag-ok">正确答案</span></div>
+            <div class="opt-item"><span class="opt-letter">B.</span><span class="opt-text">Bread</span></div>
+            <div class="opt-item"><span class="opt-letter">C.</span><span class="opt-text">Fried chicken</span></div>
+            <div class="opt-item opt-wrong"><span class="opt-letter">D.</span><span class="opt-text">Pasta</span><span class="opt-tag tag-err">原错选</span></div>
+          </div>
+          <div class="q-note">听到 <code>such as</code> 盯住整串列举：<code>fruits, vegetables, lean proteins, and whole grains</code>；<code>Pasta</code> 原文未提及，严禁靠生活常识脑补。</div>
+        </div>
+
+        <div class="sub-heading">
+          <span>B. 错题库 D038 必查 4 道 🔥 高危老坑盲听复验</span>
+          <span class="pill pill-warn">英/澳口音 · 时间指向 · 多地点绑定</span>
+        </div>
+
+        <div class="q-card is-warn">
+          <div class="q-head">
+            <div class="q-prompt">🔥 [LS-01] hardware store（英/澳去 /r/ + 同场景词诱饵）</div>
+            <span class="pill pill-ok">原选 B → 正解 C</span>
+          </div>
+          <audio id="audio-ls01" controls preload="none" src="assets/audio-05-24a0e0c928.mp3"></audio>
+          <div class="q-note">原文：<code>Why did the hardware store close early?</code> → <strong>C. There was a power outage.</strong> 英/澳音 <code>hardware store</code> 听糊后立刻止损，抓句首 <code>Why</code> + 句尾 <code>close early</code>，排除不答原因的同场景词 <code>tools</code>。</div>
+        </div>
+
+        <div class="q-card is-warn">
+          <div class="q-head">
+            <div class="q-prompt">🔥 [LS-02] get approval（英/澳音 + 原词复现坑）</div>
+            <span class="pill pill-ok">原选 B → 正解 C</span>
+          </div>
+          <audio id="audio-ls02" controls preload="none" src="assets/audio-06-f6c75677b6.mp3"></audio>
+          <div class="q-note">原文：<code>How do I get approval to take a business course?</code> → <strong>C. Your manager should be able to handle that.</strong> 听到 <code>How do I...</code> 找办理路径/负责人，排除蹭句尾 <code>course</code> 的 B。</div>
+        </div>
+
+        <div class="q-card is-warn">
+          <div class="q-head">
+            <div class="q-prompt">🔥 [LS-08] next holiday / in two months（时间指向纠偏）</div>
+            <span class="pill pill-ok">原选 last Dec → 正解 In two months</span>
+          </div>
+          <audio id="audio-ls08" controls preload="none" src="assets/audio-07-c4ce9fb314.mp3"></audio>
+          <div class="q-note">原文：<code>When is the next holiday?</code> → <strong>In two months.</strong> <code>next</code> 指将来，且 <code>in two months</code> = 两个月<strong>之后</strong>（非之内，之内为 <code>within</code>）。</div>
+        </div>
+
+        <div class="q-card is-warn">
+          <div class="q-head">
+            <div class="q-prompt">🔥 [LA-01] 12-09 澳/英音减塑通告（偷换概念 + 多地点绑定）</div>
+            <span class="pill pill-ok">Q1: C · Q2: B</span>
+          </div>
+          <audio id="audio-la01" controls preload="none" src="assets/audio-08-2f9060e2e3.mp3"></audio>
+          <div class="q-note">核心句：<code>reduce plastic use</code>（非 <code>recycle more often</code>）；多地点绑定：<code>campus bookstore</code> ↔ 买金属水瓶；<code>For more details</code> ↔ <code>our office in Green Hall</code>。</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-listening">四、W05 4 篇核心讲座盲听验收总表（Anki 听觉牌组 +27 卡 → 75 卡）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:118px;">日期 / 主题</th>
+                <th>核心糊点与语音/词义锚点</th>
+                <th>脱稿复述要点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>12-16 海洋酸化</strong><br><span style="color:var(--subtle);font-size:12px;">01:28 · 地科</span></td>
+                <td><code>CO₂</code>（读字母）｜<code>more acidic</code>（吞 a 连读）｜<code>calcium carbonate</code>｜<code>oysters</code>｜<code>susceptible / predation / aquaculture</code>｜<strong><code>IN-dustries</code>（重音在首音节）</strong>｜<code>species</code></td>
+                <td>酸性水致幼蛎难成壳，易受 <code>disease, predation, and death</code> 威胁；珊瑚礁受损破坏食物链并波及渔业社区。</td>
+              </tr>
+              <tr>
+                <td><strong>12-17 科技伦理</strong><br><span style="color:var(--subtle);font-size:12px;">00:57 · 伦理</span></td>
+                <td><code>intricate</code>｜<code>moral implications</code>｜<code>algorithmic bias</code>｜<code>contentious debates</code>｜<code>consent</code>｜<strong><code>equity</code>（公平）</strong>｜<code>often entangled with</code>｜<code>advancements align with</code></td>
+                <td>AI 引发隐私/算法偏见/失业，医学引发知情同意/公平争议；伦理与文化、政治、经济交织，难立统一标准。</td>
+              </tr>
+              <tr>
+                <td><strong>12-18 金融投资</strong><br><span style="color:var(--subtle);font-size:12px;">00:55 · 今日补录</span></td>
+                <td><strong><code>vehicles</code>（投资工具）</strong>｜<strong><code>equities</code>（股票）</strong>｜<code>fixed-income securities</code>｜<strong><code>capital appreciation</code>（资本增值）</strong>｜<strong><code>risk assumed</code></strong>｜<code>market volatility</code></td>
+                <td>四工具（股票/固收/房产/另类）、两回报（收益/资本增值）；三原则：<code>diversification / risk assessment / long-term planning</code>。</td>
+              </tr>
+              <tr>
+                <td><strong>12-19 消费主义</strong><br><span style="color:var(--subtle);font-size:12px;">01:00 · 社科</span></td>
+                <td><code>defining feature</code>｜美音 <code>modern</code>｜<code>relentless pursuit</code>｜<code>perpetuate</code>｜<strong><code>equates A with B</code></strong>｜<code>blurring the line</code>｜<code>degradation</code>｜<code>external validation</code></td>
+                <td>数字广告操纵心理模糊 want 与 need；三大后果：环境恶化、社会不平等加剧、追逐外部认可致心理健康下降。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 阅读 ==================== -->
+    <div class="panel" id="panel-reading">
+      <div class="panel-banner" style="--banner-accent:var(--reading)">
+        <span class="panel-banner-title"><span class="dot dot-reading"></span>四、阅读作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">今日安排</span><span class="stat-v">W05 周日复盘日（读写快检）</span></div>
+        <div class="stat"><span class="stat-k">W05 单词填空</span><span class="stat-v accent-reading">277 / 360（76.9% · TPO 03'09"）</span></div>
+        <div class="stat"><span class="stat-k">W05 生活 / 学术</span><span class="stat-v">14/15（93.3%）/ 23/24（95.8%）</span></div>
+        <div class="stat"><span class="stat-k">今日复盘内容</span><span class="stat-v">4 组 24 空盲拼 + 2 道错题 + Anki +30 卡</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">一、W05 阅读周度战绩与跨科复仇亮点</h2>
+        <div class="ok-banner">
+          本周阅读单周题量暴涨 <strong>7.2 倍</strong>（单词填空 36 篇 360 空 + 生活阅读 3 套 15 题 + 学术阅读 4 套 24 题），在连跨 B2 → C1 → C2 难度下：New TPO 均时从上周 <code>03'45"</code> 压缩至 <strong><code>03'09"</code>（提速 36 秒）</strong>；生活阅读稳在 <strong><code>93.3%</code></strong>；学术阅读从 W04 的 <code>80%</code> 飙升至 <strong><code>95.8%</code></strong>（12-14 ~ 12-16 三连满贯 <code>6/6</code>），已全面站稳 High 线！
+        </div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;color:var(--reading);margin-bottom:8px;">本周老词实战复仇 &amp; 跨科复现彩蛋</div>
+          <div class="chip-list">
+            <div class="chip"><strong>address 四连杀复仇</strong> · 本周 4 次全一次命中（降级 🟡）</div>
+            <div class="chip"><strong>resilience 3 天极速复仇</strong> · 12-15 错填 → 12-18 盲拼一次命中</div>
+            <div class="chip"><strong>self-awareness 通关</strong> · W00 老词 12-18 稳稳填出</div>
+            <div class="chip"><strong>disparity 跨周复现</strong> · W04 学术阅读词 → 12-19 填空直接命中考点</div>
+            <div class="chip"><strong>susceptible / volatility</strong> · 读听 3 天连环联动</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">二、周日快检：C-Test 高危病灶 4 组 24 空盲拼复盘</h2>
+
+        <div class="q-card is-warn">
+          <div class="q-head">
+            <div class="q-prompt">🔥 组 1：双向互串双胞胎（3 空 · 已置顶 Anki 🔥）</div>
+            <span class="pill pill-warn">最高优先级</span>
+          </div>
+          <div class="cloze-passage">
+            • Budgeting is a <span class="blank-err"><del>fundational</del><span class="blank-arrow">→</span><strong>fundamental</strong></span> financial skill.（对比 12-09：laid <span class="blank-ok">foundational</span> advancements）<br />
+            • <span class="blank-err"><del>Advertising</del><span class="blank-arrow">→</span><strong>Advertisers</strong></span> often use sophisticated <span class="blank-err"><del>technology</del><span class="blank-arrow">→</span><strong>techniques</strong></span> to capture attention.（对比 12-15：Market trends and <span class="blank-ok">advertising</span> play a significant role）
+          </div>
+          <div class="q-note">死记词头锚点：<strong><code>founda-</code> 必接 <code>tional</code></strong>，<strong><code>funda-</code> 必接 <code>mental</code></strong>；谓语复数原形 <code>use</code> 锁死人称复数主语 <strong><code>Advertisers</code></strong>；<code>techniques</code> 呼应后文 <code>strategies</code>。</div>
+        </div>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">组 2：词性 / 单复数 / 形容词 vs 副词防错（6 空）</div>
+            <span class="pill pill-ok">已盲拼核对</span>
+          </div>
+          <div class="cloze-passage">
+            • Critical media literacy is not just a skill for academic use but a <span class="blank-ok">necessity</span> for navigating modern life.<br />
+            • Education is key to raising awareness about the long-term benefits of sustainable <span class="blank-ok">practices</span> and fostering a culture of environmental <span class="blank-ok">stewardship</span>.<br />
+            • Meanwhile, municipal <span class="blank-ok">authorities</span> are also prioritizing resilient design standards...<br />
+            • Companies and countries that prioritize gender <span class="blank-ok">inclusivity</span> tend to have <span class="blank-ok">higher</span> levels of innovation.
+          </div>
+          <div class="q-note">复盘要点：<code>a + 名词</code>（<code>necessity</code> 非 <code>necessary</code>）；<code>sustainable practices</code>（名词非 <code>practical</code>）；<code>authority → authorities</code> 配复数 <code>are</code>；<code>prioritize + 名词</code>（<code>inclusivity</code> 非 <code>inclusively</code>）；修饰名词 <code>levels</code> 用形容词比较级 <code>higher</code>（非副词 <code>highly</code>）。</div>
+        </div>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">组 3：跳过修饰语找主干 &amp; 动词介词搭配（6 空）</div>
+            <span class="pill pill-ok">已盲拼核对</span>
+          </div>
+          <div class="cloze-passage">
+            • The idea of collecting and displaying objects <span class="blank-ok">dates</span> back to ancient times. Many <span class="blank-ok">consider</span> Princess Ennigaldi of Babylon <span class="blank-ok">to</span> have founded the earliest museum.<br />
+            • Individuals can <span class="blank-ok">protect</span> themselves from <span class="blank-ok">manipulation</span> and <span class="blank-ok">engage</span> more effectively with the world around them.
+          </div>
+          <div class="q-note">复盘要点：跳过介词短语锁定单数主干 <code>The idea dates back to</code>（一般现在时非 <code>dated</code>）；<code>Many</code> 为复数用 <code>consider sb. to have done</code>；跨过副词修饰锁死 <code>protect ... from</code>、<code>engage ... with</code>。</div>
+        </div>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">组 4：自然生态 &amp; 学术高阶词尾（9 空）</div>
+            <span class="pill pill-ok">已盲拼核对</span>
+          </div>
+          <div class="cloze-passage">
+            • As <span class="blank-ok">precipitation</span> falls from the sky, it <span class="blank-ok">replenishes</span> water sources, nourishes <span class="blank-ok">vegetation</span>, and sustains wildlife. Some regions receive <span class="blank-ok">abundant</span> rainfall.<br />
+            • Yet sustained <span class="blank-ok">adherence</span> to a budget demands a degree of <span class="blank-ok">self-discipline</span>...<br />
+            • Urban development has far-reaching <span class="blank-ok">implications</span> ... The <span class="blank-ok">expansion</span> of cities ... while increased construction <span class="blank-ok">intensifies</span> carbon emissions.
+          </div>
+          <div class="q-note">复盘要点：高频词尾死守 <strong><code>abundant</code>（<code>-ant</code> 非 <code>-ent</code>）</strong>、<strong><code>adherence</code>（<code>-ence</code> 非 <code>-ance</code>）</strong>；语义辨析 <code>vegetation</code>（植被非蔬菜）、<code>expansion</code>（城市扩张非延伸）；不可数主语 <code>construction</code> 配三单 <code>intensifies</code>。</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">三、周日快检：W05 阅读 2 道错题定位重检</h2>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">1. [LR-02] 12-14 生活阅读 · Parking Lot Closure Q11（态度词义反杀）</div>
+            <span class="pill pill-ok">原选 D → 正解 B</span>
+          </div>
+          <div class="q-ans" style="color:var(--muted);font-size:13.5px;">背景：西侧停车场因维护关闭一周，公司提供东侧/Maple Street 备用车位，并为坐公交员工全额报销车费。</div>
+          <div class="q-ans"><strong>Q11.</strong> What can be inferred about the company's attitude toward its employees?</div>
+          <div class="opt-list">
+            <div class="opt-item"><span class="opt-letter">A.</span><span class="opt-text">The company wants employees to avoid using cars.</span></div>
+            <div class="opt-item opt-right"><span class="opt-letter">B.</span><span class="opt-text">The company is accommodating by providing reimbursements.</span><span class="opt-tag tag-ok">正确答案</span></div>
+            <div class="opt-item"><span class="opt-letter">C.</span><span class="opt-text">The company prioritizes parking over other issues.</span></div>
+            <div class="opt-item opt-wrong"><span class="opt-letter">D.</span><span class="opt-text">The company is indifferent to employee concerns.</span><span class="opt-tag tag-err">原错选</span></div>
+          </div>
+          <div class="q-note">纠偏：<strong><code>indifferent</code></strong> = 冷漠、漠不关心（绝不是“一视同仁” <code>treat everyone equally</code>）；<strong><code>accommodating</code></strong> = 通融体贴、乐于提供便利。</div>
+        </div>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">2. [AR-05] 12-19 学术阅读 · 科技发展与伦理 Q7（转折主旨防偷换）</div>
+            <span class="pill pill-ok">原选 A → 正解 B</span>
+          </div>
+          <div class="passage-box" style="margin-top:8px;margin-bottom:8px;">
+            <p>The digital age further <mark>underscores the importance of</mark> ethical considerations. Tools like the internet and AI facilitate unprecedented access to information and global connectivity, <mark>yet</mark> they are also exploited for nefarious purposes, including cybercrime, misinformation campaigns, and privacy violations. These issues demand that scientists and innovators approach their work with <mark>an acute awareness</mark> of both its benefits and potential harms.</p>
+          </div>
+          <div class="q-ans"><strong>Q7.</strong> How does the passage characterize the role of the digital age in ethical discussions?</div>
+          <div class="opt-list">
+            <div class="opt-item opt-wrong"><span class="opt-letter">A.</span><span class="opt-text">It simplifies ethical considerations.</span><span class="opt-tag tag-err">原错选</span></div>
+            <div class="opt-item opt-right"><span class="opt-letter">B.</span><span class="opt-text">It underscores the need for ethical awareness due to new challenges.</span><span class="opt-tag tag-ok">正确答案</span></div>
+            <div class="opt-item"><span class="opt-letter">C.</span><span class="opt-text">It eliminates the need for ethical frameworks.</span></div>
+            <div class="opt-item"><span class="opt-letter">D.</span><span class="opt-text">It highlights the misuse of traditional tools.</span></div>
+          </div>
+          <div class="q-note">纠偏：<code>underscores the importance of</code> = 凸显重要性；<code>yet</code> 后引出网络犯罪、假信息、隐私侵犯等新挑战，段末 <code>an acute awareness</code> 精准对应 B；切勿把“数字工具方便获取信息”偷换成“伦理考量变简单”。</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">四、本周 Anki 真题实战词库增量同步报告（169 → 241 卡）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>子牌组</th>
+                <th>原卡数</th>
+                <th>本周新增</th>
+                <th>最新总卡数</th>
+                <th>同步说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>01 拼写与 C-Test</strong></td>
+                <td>73</td>
+                <td><strong class="ans-right">+30</strong></td>
+                <td><strong>103</strong></td>
+                <td>全 30 词绑定原题挖空语境，置顶 🔥 双向互串词；<code>resilience</code> 复仇降级 🟡</td>
+              </tr>
+              <tr>
+                <td><strong>02 搭配与写作</strong></td>
+                <td>48</td>
+                <td><strong class="ans-right">+15</strong></td>
+                <td><strong>63</strong></td>
+                <td>全配交互词块拼句（含 <code>BS-15 / BS-16</code> 2 道真题原题与 13 条高频搭配）</td>
+              </tr>
+              <tr>
+                <td><strong>03 听觉与熟词僻义</strong></td>
+                <td>48</td>
+                <td><strong class="ans-right">+27</strong></td>
+                <td><strong>75</strong></td>
+                <td>全覆盖 4 篇学术讲座卡点与金融/地科熟词僻义；<code>address</code> 四连杀降级 🟡</td>
+              </tr>
+              <tr>
+                <td><strong>合计（跳过 2 张已毕业）</strong></td>
+                <td><strong>169</strong></td>
+                <td><strong class="ans-right">+72</strong></td>
+                <td><strong>241</strong></td>
+                <td>已无损导入 Anki（今日周日 0 新卡清零到期卡，明起每日合计 10–15 新卡）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img loading="lazy" id="lightbox-img" src="" alt="预览" />
+</div>
+
+<script>
+  const validTabs = ['overview', 'speaking', 'writing', 'listening', 'reading'];
+  function switchTab(tab, updateHash = true) {
+    if (!validTabs.includes(tab)) tab = 'overview';
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    document.querySelectorAll('.panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'panel-' + tab);
+    });
+    if (updateHash && location.hash !== '#' + tab) {
+      try {
+        history.replaceState(null, '', '#' + tab);
+      } catch (e) {}
+    }
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      switchTab(btn.dataset.tab);
+    });
+  });
+
+  document.querySelectorAll('[data-tab-jump]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      switchTab(el.dataset.tabJump);
+    });
+  });
+
+  document.querySelectorAll('details[data-js-collapse="true"]').forEach(d => {
+    d.removeAttribute('open');
+  });
+
+  function syncFromHash() {
+    const raw = location.hash.replace('#', '').replace(/^panel-/, '');
+    if (validTabs.includes(raw)) switchTab(raw, false);
+  }
+  window.addEventListener('hashchange', syncFromHash);
+  if (location.hash) syncFromHash();
+
+  document.querySelectorAll('.zoomable').forEach(img => {
+    img.addEventListener('click', () => {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  document.querySelectorAll('.speed-group').forEach(group => {
+    const audio = document.getElementById(group.dataset.target);
+    group.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        audio.playbackRate = parseFloat(btn.dataset.rate);
+        group.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  });
+</script>
+</body>
+</html>
