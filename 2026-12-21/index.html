@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>托福每日作业 · 吴国易 · 2026-12-21</title>
+<script>document.documentElement.classList.add('js-enabled');</script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --text: #111827;
+    --muted: #4b5563;
+    --subtle: #6b7280;
+    --border: #e5e7eb;
+    --speaking: #0f766e;
+    --writing: #3730a3;
+    --listening: #1d4ed8;
+    --reading: #047857;
+    --ok-bg: #ecfdf5;
+    --ok-text: #065f46;
+    --err-bg: #fef2f2;
+    --err-text: #991b1b;
+    --warn-bg: #fffbeb;
+    --warn-text: #92400e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 20px 14px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+  }
+  .topbar {
+    padding: 20px 28px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .topbar-meta {
+    font-size: 13.5px;
+    color: var(--muted);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .nojs-banner {
+    padding: 9px 28px;
+    background: #f0fdf4;
+    border-bottom: 1px solid #bbf7d0;
+    font-size: 12.5px;
+    color: #166534;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .js-enabled .nojs-banner { display: none; }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    gap: 4px;
+    padding: 0 24px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    padding: 13px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--subtle);
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .js-enabled .tab-btn.active { color: var(--text); }
+  .js-enabled .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 2.5px;
+    border-radius: 2px 2px 0 0;
+    background: var(--tab-color, var(--text));
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-speaking { background: var(--speaking); }
+  .dot-writing { background: var(--writing); }
+  .dot-listening { background: var(--listening); }
+  .dot-reading { background: var(--reading); }
+
+  /* Progressive enhancement: No-JS shows all vertically; JS switches tabs */
+  .panel {
+    display: block;
+    padding: 26px 28px 34px;
+    scroll-margin-top: 52px;
+  }
+  .panel + .panel { border-top: 8px solid var(--bg); }
+  .js-enabled .panel { display: none; border-top: none; }
+  .js-enabled .panel.active { display: block; }
+
+  .panel-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--banner-accent, var(--text));
+  }
+  .panel-banner-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .panel-top-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--subtle);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .panel-top-link:hover { color: var(--text); }
+  .js-enabled .panel-banner { display: none; }
+
+  /* Overview */
+  .review-hero {
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid #111827;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .review-hero strong { color: var(--text); }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .ov-card {
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ov-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    border-color: var(--card-accent);
+  }
+  .ov-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ov-subject {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .ov-metric {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--card-accent);
+    line-height: 1.25;
+  }
+  .ov-list {
+    margin: 0;
+    padding-left: 17px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .ov-list li { margin: 3px 0; }
+  .ov-go {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--card-accent);
+  }
+
+  /* Stat strip */
+  .stat-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f9fafb;
+    margin-bottom: 22px;
+  }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-k { font-size: 11.5px; color: var(--subtle); }
+  .stat-v { font-size: 15px; font-weight: 700; color: var(--text); }
+  .accent-speaking { color: var(--speaking); }
+  .accent-writing { color: var(--writing); }
+  .accent-listening { color: var(--listening); }
+  .accent-reading { color: var(--reading); }
+
+  /* Banners */
+  .mistake-banner {
+    padding: 12px 16px;
+    border-radius: 11px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #7f1d1d;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+  .mistake-banner strong { color: #991b1b; }
+
+  .info-banner {
+    padding: 11px 15px;
+    border-radius: 11px;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #312e81;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+  .ok-banner {
+    padding: 11px 15px;
+    border-radius: 11px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+
+  .section { margin-bottom: 28px; }
+  .section:last-child { margin-bottom: 0; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+  .section-title::before {
+    content: "";
+    width: 4px;
+    height: 16px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .bar-speaking::before { background: var(--speaking); }
+  .bar-writing::before { background: var(--writing); }
+  .bar-listening::before { background: var(--listening); }
+  .bar-reading::before { background: var(--reading); }
+
+  .sub-heading {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sub-heading:first-of-type { margin-top: 8px; }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: #ffffff;
+    margin-bottom: 12px;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .img-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f9fafb;
+    padding: 12px;
+    text-align: center;
+  }
+  .img-box img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+    margin: 0 auto;
+  }
+  .js-enabled .img-box img { cursor: zoom-in; }
+  .img-box.phone img { max-width: 340px; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+  .pill-err { background: var(--err-bg); color: var(--err-text); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+
+  /* Passage & Cloze styles */
+  .passage-box {
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--reading);
+    border-radius: 11px;
+    background: #fafafa;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #1f2937;
+  }
+  .passage-box p { margin: 0 0 10px; }
+  .passage-box p:last-child { margin-bottom: 0; }
+  .cloze-passage {
+    font-size: 14.5px;
+    line-height: 1.95;
+    color: #1f2937;
+    margin-top: 6px;
+  }
+  .blank-ok {
+    display: inline-block;
+    padding: 0 6px;
+    margin: 0 1px;
+    border-radius: 5px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .blank-err {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 0 7px;
+    margin: 0 2px;
+    border-radius: 6px;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    line-height: 1.55;
+  }
+  .blank-err del {
+    color: #b91c1c;
+    text-decoration-thickness: 1.5px;
+  }
+  .blank-arrow {
+    color: #6b7280;
+    font-size: 12px;
+  }
+  .blank-err strong {
+    color: #065f46;
+    font-weight: 700;
+  }
+
+  /* MCQ option list */
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 8px 0 4px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #374151;
+    background: #f9fafb;
+    border: 1px solid transparent;
+  }
+  .opt-letter { font-weight: 700; color: var(--muted); flex-shrink: 0; }
+  .opt-text { flex: 1; }
+  .opt-item.opt-right {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+    font-weight: 600;
+  }
+  .opt-item.opt-right .opt-letter { color: #065f46; }
+  .opt-item.opt-wrong {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+    font-weight: 600;
+  }
+  .opt-item.opt-wrong .opt-letter { color: #991b1b; }
+  .opt-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .tag-ok { background: #d1fae5; color: #065f46; }
+  .tag-err { background: #fee2e2; color: #991b1b; }
+
+  /* Tables */
+  .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: #f9fafb;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  tr:last-child td { border-bottom: none; }
+  .col-num { width: 48px; color: var(--subtle); white-space: nowrap; }
+  .col-word { font-weight: 600; }
+  .col-ipa { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  .prep { color: var(--speaking); text-decoration: underline; text-underline-offset: 2px; }
+  .word-ex { font-size: 12px; color: var(--subtle); margin-top: 2px; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #f3f4f6;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.92em;
+    color: #1f2937;
+  }
+  mark {
+    background: #fef08a;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  /* Details */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  details:last-child { margin-bottom: 0; }
+  details summary {
+    padding: 11px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    background: #f9fafb;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after {
+    content: "展开";
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--subtle);
+    flex-shrink: 0;
+  }
+  details[open] summary::after { content: "收起"; }
+  details .details-body {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+  details .details-body.flush { padding: 0; overflow-x: auto; }
+
+  /* Q cards */
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    background: #ffffff;
+  }
+  .q-card:last-child { margin-bottom: 0; }
+  .q-card.is-ok { border-left: 3.5px solid #059669; }
+  .q-card.is-err { border-left: 3.5px solid #dc2626; }
+  .q-card.is-warn { border-left: 3.5px solid #d97706; }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .q-prompt {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .q-ans { font-size: 14px; margin: 4px 0; }
+  .ans-label { font-size: 12.5px; color: var(--subtle); margin-right: 4px; }
+  .ans-right { color: #065f46; }
+  .q-note {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* Listening */
+  .step-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--listening);
+    margin-bottom: 8px;
+  }
+  .step-text { font-size: 14.5px; color: var(--text); }
+  .step-text ul { margin: 0; padding-left: 18px; }
+  .step-text li { margin: 8px 0; }
+  audio {
+    width: 100%;
+    height: 40px;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .speed-group {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .js-enabled .speed-group { display: inline-flex; }
+  .speed-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .speed-btn.active, .speed-btn:hover {
+    border-color: var(--listening);
+    color: var(--listening);
+    font-weight: 600;
+  }
+  .tree { list-style: none; padding-left: 0; margin: 0; }
+  .tree ul {
+    list-style: none;
+    padding-left: 20px;
+    margin: 5px 0 4px;
+    border-left: 2px solid #dbeafe;
+  }
+  .tree li { margin: 5px 0; font-size: 14px; }
+  .tree-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 5px;
+    background: #eff6ff;
+    color: var(--listening);
+    margin-right: 6px;
+  }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    font-size: 13px;
+  }
+  .mini-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .mini-list li { margin: 5px 0; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 10px; }
+
+  @media (max-width: 680px) {
+    body { padding: 8px 6px 28px; }
+    .topbar { padding: 16px 16px 12px; }
+    .nojs-banner { padding: 8px 16px; }
+    .tabs { padding: 0 10px; }
+    .tab-btn { padding: 11px 12px; font-size: 13.5px; }
+    .panel { padding: 18px 16px 24px; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .opt-item { flex-wrap: wrap; }
+  }
+  .back-index-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #eff6ff;
+  }
+  .back-index-link:hover { background: #dbeafe; }
+</style>
+</head>
+<body>
+<div class="shell" id="top">
+  <header class="topbar">
+    <h1>托福每日作业</h1>
+    <div class="topbar-meta">
+      <a class="back-index-link" href="../">← 全部日期</a>
+      <span>吴国易 (Sam)</span>
+      <span>2026-12-21 周一</span>
+    </div>
+  </header>
+
+  <div class="nojs-banner">
+    <span>微信直读模式：已自动展开全部四科内容，点击上方标签或直接上下滑动即可浏览（如需分页视图或倍速播放，可点右上角用浏览器打开）。</span>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <a class="tab-btn active" href="#panel-overview" data-tab="overview" style="--tab-color:#111827">概览</a>
+    <a class="tab-btn" href="#panel-speaking" data-tab="speaking" style="--tab-color:var(--speaking)"><span class="dot dot-speaking"></span>口语</a>
+    <a class="tab-btn" href="#panel-writing" data-tab="writing" style="--tab-color:var(--writing)"><span class="dot dot-writing"></span>写作</a>
+    <a class="tab-btn" href="#panel-listening" data-tab="listening" style="--tab-color:var(--listening)"><span class="dot dot-listening"></span>听力</a>
+    <a class="tab-btn" href="#panel-reading" data-tab="reading" style="--tab-color:var(--reading)"><span class="dot dot-reading"></span>阅读</a>
+  </nav>
+
+  <main>
+    <!-- ==================== 概览 ==================== -->
+    <div class="panel active" id="panel-overview">
+      <div class="review-hero">
+        <strong>今日定位（W06 周一 · 错题清库 + 旧讲座回炉日）：</strong>读写专项清理 <code>01-阅读错题</code> 与 <code>02-写作拼句错题</code> 全部历史活跃病灶并完成三态流转定级；听力启动 12-21~22 两篇旧讲座四步复测（今日完成 12-13 Consumerism 零卡点通关）；口语一口气打通 Day 14 医疗与公共服务全场景 166 词。
+      </div>
+
+      <div class="overview-grid">
+        <a class="ov-card" href="#panel-speaking" data-tab-jump="speaking" style="--card-accent:var(--speaking)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-speaking"></span>口语</span>
+            <span class="pill pill-ok">已达标 · 全通关</span>
+          </div>
+          <div class="ov-metric">166 / 150 词</div>
+          <ul class="ov-list">
+            <li>Day 14 · 补充合集② 医疗与公共服务 全通关（166/166）</li>
+            <li>覆盖医院、药房、银行、ATM、邮局、洗衣店共 5 组</li>
+            <li>含打卡截图、重点介词搭配与 166 词完整明细</li>
+          </ul>
+          <div class="ov-go">查看口语作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-writing" data-tab-jump="writing" style="--card-accent:var(--writing)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-writing"></span>写作</span>
+            <span class="pill pill-ok">错题库复测 · 12 组更新</span>
+          </div>
+          <div class="ov-metric">错题复盘 · 7 组升 🟡</div>
+          <ul class="ov-list">
+            <li>专项重排 <code>02-写作拼句错题</code>，7 组通过升 🟡（01-04 复查）</li>
+            <li>4 组核心病灶（BS-01~04）降级 🔴 留档继续巩固</li>
+            <li>1 组顽固老坑（BS-11）锁 🔥 排期 12-26 周六再测</li>
+          </ul>
+          <div class="ov-go">查看写作作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-listening" data-tab-jump="listening" style="--card-accent:var(--listening)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-listening"></span>听力</span>
+            <span class="pill pill-ok">4/4 步 · 零卡点复测</span>
+          </div>
+          <div class="ov-metric">AT 复听 · Consumerism</div>
+          <ul class="ov-list">
+            <li>回炉复测 12-13 消费主义基础讲座（00:32），主旨+框架+跟读闭环</li>
+            <li>对比首听卡壳 3 遍的 <code>extra shoes</code>，本次实现零卡点通关</li>
+            <li>附原声材料、原文与最新全文跟读录音（00:36）</li>
+          </ul>
+          <div class="ov-go">查看听力作业 →</div>
+        </a>
+
+        <a class="ov-card" href="#panel-reading" data-tab-jump="reading" style="--card-accent:var(--reading)">
+          <div class="ov-head">
+            <span class="ov-subject"><span class="dot dot-reading"></span>阅读</span>
+            <span class="pill pill-ok">错题清库 · 2 毕业 / 10 升 🟡</span>
+          </div>
+          <div class="ov-metric">错题复盘 · 17 组定级</div>
+          <ul class="ov-list">
+            <li>专项清查 <code>01-阅读错题</code>：2 组正式 ✅ 毕业，10 组升 🟡（01-04 复查）</li>
+            <li>学术插入题（AR-01/02）与生活陷阱（LR-01~05）全线复测过关</li>
+            <li>5 组 C-Test 重灾区（CT-01/04/05/06/07）锁 🔥 待 12-26 攻坚</li>
+          </ul>
+          <div class="ov-go">查看阅读作业 →</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- ==================== 口语 ==================== -->
+    <div class="panel" id="panel-speaking">
+      <div class="panel-banner" style="--banner-accent:var(--speaking)">
+        <span class="panel-banner-title"><span class="dot dot-speaking"></span>一、口语作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">今日场景</span><span class="stat-v">Day 14 · 补充合集②：医疗与公共服务（全通关）</span></div>
+        <div class="stat"><span class="stat-k">今日进度</span><span class="stat-v accent-speaking">166 / 150 词（已达标）</span></div>
+        <div class="stat"><span class="stat-k">场景覆盖</span><span class="stat-v">医院 · 药房 · 银行 · ATM · 邮局 · 洗衣店</span></div>
+        <div class="stat"><span class="stat-k">今日范围</span><span class="stat-v">Day 14 #1–#166（全 5 组 · 166/166）</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">一、朗读打卡截图</h2>
+        <div class="img-box phone">
+          <img loading="lazy" class="zoomable" src="assets/img-01-9e26fe069f.jpg" alt="口语朗读 Day 14 医疗与公共服务 全通关 今日 166/150 词打卡截图" />
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">二、重点介词搭配与公共服务高频表达（Day 14）</h2>
+        <div class="card">
+          <div class="chip-list">
+            <div class="chip"><strong>drop <span class="prep">off</span></strong> · 交处方 / 放下</div>
+            <div class="chip"><strong>pick <span class="prep">up</span></strong> · 取药 / 领取</div>
+            <div class="chip"><strong><span class="prep">out of</span> service</strong> · 暂停服务</div>
+            <div class="chip"><strong>over-the-counter</strong> · 非处方药</div>
+            <div class="chip"><strong>follow-up</strong> · 随访 / 复诊</div>
+            <div class="chip"><strong>direct deposit</strong> · 直接存款</div>
+            <div class="chip"><strong>safe deposit box</strong> · 保险箱</div>
+            <div class="chip"><strong>registered mail</strong> · 挂号信</div>
+            <div class="chip"><strong>express mail</strong> · 特快专递</div>
+            <div class="chip"><strong>customs form</strong> · 海关申报表</div>
+            <div class="chip"><strong>coin-operated</strong> · 投币式</div>
+            <div class="chip"><strong>permanent press</strong> · 免烫</div>
+            <div class="chip"><strong>air dry</strong> · 晾干</div>
+            <div class="chip"><strong>lost and found</strong> · 失物招领</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-speaking">三、朗读词表（Day 14 全 5 组 · #1–#166 · 共 166 词）</h2>
+        <details><summary>Day 14 · 第 01 组｜医院 (Hospital)（#1–#29 · 29 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#1</td><td class='col-word'>appointment</td><td class='col-ipa'>/əˈpɔɪntmənt/</td><td>预约<div class='word-ex'>💬 Book an appointment with your doctor.</div></td></tr><tr><td class='col-num'>#2</td><td class='col-word'>emergency</td><td class='col-ipa'>/ɪˈmɜrdʒənsi/</td><td>急诊<div class='word-ex'>💬 Call emergency services in a crisis.</div></td></tr><tr><td class='col-num'>#3</td><td class='col-word'>outpatient</td><td class='col-ipa'>/ˈaʊtˌpeɪʃənt/</td><td>门诊<div class='word-ex'>💬 Visit the outpatient clinic for checkups.</div></td></tr><tr><td class='col-num'>#4</td><td class='col-word'>inpatient</td><td class='col-ipa'>/ˈɪnˌpeɪʃənt/</td><td>住院<div class='word-ex'>💬 The patient was admitted as an inpatient.</div></td></tr><tr><td class='col-num'>#5</td><td class='col-word'>ward</td><td class='col-ipa'>/wɔrd/</td><td>病房<div class='word-ex'>💬 Nurses check the ward regularly.</div></td></tr><tr><td class='col-num'>#6</td><td class='col-word'>prescription</td><td class='col-ipa'>/prəˈskrɪpʃən/</td><td>处方<div class='word-ex'>💬 Take the prescription as directed.</div></td></tr><tr><td class='col-num'>#7</td><td class='col-word'>pharmacy</td><td class='col-ipa'>/ˈfɑrməsi/</td><td>药房<div class='word-ex'>💬 Pick up medicine at the pharmacy.</div></td></tr><tr><td class='col-num'>#8</td><td class='col-word'>diagnosis</td><td class='col-ipa'>/ˌdaɪəgˈnoʊsəs/</td><td>诊断<div class='word-ex'>💬 The doctor provided a diagnosis.</div></td></tr><tr><td class='col-num'>#9</td><td class='col-word'>treatment</td><td class='col-ipa'>/ˈtritmənt/</td><td>治疗<div class='word-ex'>💬 Start the recommended treatment.</div></td></tr><tr><td class='col-num'>#10</td><td class='col-word'>medical history</td><td class='col-ipa'>/ˈmɛdɪkəl ˈhɪstəri/</td><td>病史<div class='word-ex'>💬 The doctor reviewed the medical history.</div></td></tr><tr><td class='col-num'>#11</td><td class='col-word'>nurse</td><td class='col-ipa'>/nərs/</td><td>护士<div class='word-ex'>💬 The nurse measured vital signs.</div></td></tr><tr><td class='col-num'>#12</td><td class='col-word'>surgeon</td><td class='col-ipa'>/ˈsərʤɪn/</td><td>外科医生<div class='word-ex'>💬 The surgeon performed the operation.</div></td></tr><tr><td class='col-num'>#13</td><td class='col-word'>recovery</td><td class='col-ipa'>/rɪˈkəvəri/</td><td>康复<div class='word-ex'>💬 Rehabilitation aids recovery.</div></td></tr><tr><td class='col-num'>#14</td><td class='col-word'>insurance</td><td class='col-ipa'>/ɪnˈʃʊrəns/</td><td>保险<div class='word-ex'>💬 Verify insurance coverage for surgery.</div></td></tr><tr><td class='col-num'>#15</td><td class='col-word'>clinic hours</td><td class='col-ipa'>/ˈklɪnɪk aʊərz/</td><td>门诊时间<div class='word-ex'>💬 Check clinic hours before visiting.</div></td></tr><tr><td class='col-num'>#16</td><td class='col-word'>triage</td><td class='col-ipa'>/triˈɑʒ/</td><td>分诊<div class='word-ex'>💬 Triage prioritizes urgent cases.</div></td></tr><tr><td class='col-num'>#17</td><td class='col-word'>vitals</td><td class='col-ipa'>/ˈvaɪtlz/</td><td>生命体征<div class='word-ex'>💬 The nurse recorded vitals.</div></td></tr><tr><td class='col-num'>#18</td><td class='col-word'>consultation</td><td class='col-ipa'>/ˌkɑnsəlˈteɪʃən/</td><td>会诊<div class='word-ex'>💬 Schedule a consultation with a specialist.</div></td></tr><tr><td class='col-num'>#19</td><td class='col-word'>follow-up</td><td class='col-ipa'>/ˈfɑloʊ əp/</td><td>随访<div class='word-ex'>💬 Book a follow-up appointment after discharge.</div></td></tr><tr><td class='col-num'>#20</td><td class='col-word'>referral</td><td class='col-ipa'>/rɪˈfərəl/</td><td>转诊<div class='word-ex'>💬 A referral may be required for specialists.</div></td></tr><tr><td class='col-num'>#21</td><td class='col-word'>medical record</td><td class='col-ipa'>/ˈmɛdɪkəl ˈrɛkərd/</td><td>病历<div class='word-ex'>💬 Update your medical record at reception.</div></td></tr><tr><td class='col-num'>#22</td><td class='col-word'>immunization</td><td class='col-ipa'>/ˌɪmjunəˈzeɪʃən/</td><td>免疫接种<div class='word-ex'>💬 Bring vaccination records for school.</div></td></tr><tr><td class='col-num'>#23</td><td class='col-word'>test results</td><td class='col-ipa'>/tɛst rɪˈzəlts/</td><td>检查结果<div class='word-ex'>💬 Expect test results within a week.</div></td></tr><tr><td class='col-num'>#24</td><td class='col-word'>operating room</td><td class='col-ipa'>/ˈɑpəˌreɪtɪŋ rum/</td><td>手术室<div class='word-ex'>💬 The operating room requires strict protocols.</div></td></tr><tr><td class='col-num'>#25</td><td class='col-word'>anesthesia</td><td class='col-ipa'>/ˌænəsˈθiʒə/</td><td>麻醉<div class='word-ex'>💬 Discuss anesthesia risks with the anesthetist.</div></td></tr><tr><td class='col-num'>#26</td><td class='col-word'>outpatient clinic</td><td class='col-ipa'>/ˈaʊtˌpeɪʃənt ˈklɪnɪk/</td><td>门诊诊所<div class='word-ex'>💬 The outpatient clinic treats minor injuries.</div></td></tr><tr><td class='col-num'>#27</td><td class='col-word'>ambulance</td><td class='col-ipa'>/ˈæmbjələns/</td><td>救护车<div class='word-ex'>💬 An ambulance transported the patient.</div></td></tr><tr><td class='col-num'>#28</td><td class='col-word'>waiting area</td><td class='col-ipa'>/ˈweɪtɪŋ ˈɛriə/</td><td>候诊区<div class='word-ex'>💬 Sit in the waiting area until called.</div></td></tr><tr><td class='col-num'>#29</td><td class='col-word'>medical staff</td><td class='col-ipa'>/ˈmɛdɪkəl stæf/</td><td>医护人员<div class='word-ex'>💬 Medical staff provide round-the-clock care.</div></td></tr></tbody></table></div></details><details><summary>Day 14 · 第 02 组｜药房 (Pharmacy)（#30–#56 · 27 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#30</td><td class='col-word'>medication</td><td class='col-ipa'>/ˌmɛdəˈkeɪʃən/</td><td>药物<div class='word-ex'>💬 Take this medication with food.</div></td></tr><tr><td class='col-num'>#31</td><td class='col-word'>over-the-counter</td><td class='col-ipa'>/ˈoʊvər ðə ˈkaʊntər/</td><td>非处方药<div class='word-ex'>💬 Is this over-the-counter or prescription?</div></td></tr><tr><td class='col-num'>#32</td><td class='col-word'>pharmacist</td><td class='col-ipa'>/ˈfɑrməsɪst/</td><td>药剂师<div class='word-ex'>💬 The pharmacist can answer your questions.</div></td></tr><tr><td class='col-num'>#33</td><td class='col-word'>dosage</td><td class='col-ipa'>/ˈdoʊsɪʤ/</td><td>剂量<div class='word-ex'>💬 What’s the correct dosage?</div></td></tr><tr><td class='col-num'>#34</td><td class='col-word'>side effect</td><td class='col-ipa'>/saɪd ɪˈfɛkt/</td><td>副作用<div class='word-ex'>💬 Are there any side effects?</div></td></tr><tr><td class='col-num'>#35</td><td class='col-word'>refill</td><td class='col-ipa'>/ˈrifɪl/</td><td>续配<div class='word-ex'>💬 I called in a refill for my medicine.</div></td></tr><tr><td class='col-num'>#36</td><td class='col-word'>pill</td><td class='col-ipa'>/pɪl/</td><td>药丸<div class='word-ex'>💬 Take one pill in the morning.</div></td></tr><tr><td class='col-num'>#37</td><td class='col-word'>capsule</td><td class='col-ipa'>/ˈkæpsəl/</td><td>胶囊<div class='word-ex'>💬 This is in capsule form.</div></td></tr><tr><td class='col-num'>#38</td><td class='col-word'>tablet</td><td class='col-ipa'>/ˈtæblət/</td><td>片剂<div class='word-ex'>💬 Swallow the tablet with water.</div></td></tr><tr><td class='col-num'>#39</td><td class='col-word'>syrup</td><td class='col-ipa'>/ˈsɪrəp/</td><td>糖浆<div class='word-ex'>💬 The cough syrup is for children.</div></td></tr><tr><td class='col-num'>#40</td><td class='col-word'>ointment</td><td class='col-ipa'>/ˈɔɪntmənt/</td><td>药膏<div class='word-ex'>💬 Apply the ointment to the rash.</div></td></tr><tr><td class='col-num'>#41</td><td class='col-word'>pain reliever</td><td class='col-ipa'>/peɪn rɪˈlivər/</td><td>止痛药<div class='word-ex'>💬 I need a pain reliever for my headache.</div></td></tr><tr><td class='col-num'>#42</td><td class='col-word'>cold medicine</td><td class='col-ipa'>/koʊld ˈmɛdəsən/</td><td>感冒药<div class='word-ex'>💬 This cold medicine makes me drowsy.</div></td></tr><tr><td class='col-num'>#43</td><td class='col-word'>cough syrup</td><td class='col-ipa'>/kɔf ˈsɪrəp/</td><td>止咳糖浆<div class='word-ex'>💬 Shake the cough syrup before use.</div></td></tr><tr><td class='col-num'>#44</td><td class='col-word'>bandage</td><td class='col-ipa'>/ˈbændɪʤ/</td><td>绷带<div class='word-ex'>💬 Do you have a bandage for this cut?</div></td></tr><tr><td class='col-num'>#45</td><td class='col-word'>thermometer</td><td class='col-ipa'>/θərˈmɑmətər/</td><td>体温计<div class='word-ex'>💬 Use this thermometer to check your temperature.</div></td></tr><tr><td class='col-num'>#46</td><td class='col-word'>first aid</td><td class='col-ipa'>/fərst eɪd/</td><td>急救<div class='word-ex'>💬 I need a first aid kit.</div></td></tr><tr><td class='col-num'>#47</td><td class='col-word'>copay</td><td class='col-ipa'>/ˈkoʊpeɪ/</td><td>共付额<div class='word-ex'>💬 Your copay is five dollars.</div></td></tr><tr><td class='col-num'>#48</td><td class='col-word'>prescription number</td><td class='col-ipa'>/prəˈskrɪpʃən ˈnəmbər/</td><td>处方编号<div class='word-ex'>💬 I have the prescription number here.</div></td></tr><tr><td class='col-num'>#49</td><td class='col-word'>allergy</td><td class='col-ipa'>/ˈælərʤi/</td><td>过敏<div class='word-ex'>💬 I have an allergy to penicillin.</div></td></tr><tr><td class='col-num'>#50</td><td class='col-word'>vitamins</td><td class='col-ipa'>/ˈvaɪtəmənz/</td><td>维生素<div class='word-ex'>💬 Where are the vitamins?</div></td></tr><tr><td class='col-num'>#51</td><td class='col-word'>supplement</td><td class='col-ipa'>/ˈsʌpləmənt/</td><td>补充剂<div class='word-ex'>💬 This herbal supplement is popular.</div></td></tr><tr><td class='col-num'>#52</td><td class='col-word'>privacy</td><td class='col-ipa'>/ˈpraɪvəsi/</td><td>隐私<div class='word-ex'>💬 Your privacy is protected.</div></td></tr><tr><td class='col-num'>#53</td><td class='col-word'>drop <strong class='prep'>off</strong></td><td class='col-ipa'>/drɑp ɔf/</td><td>交处方<div class='word-ex'>💬 I need to drop off this prescription.</div></td></tr><tr><td class='col-num'>#54</td><td class='col-word'>pick <strong class='prep'>up</strong></td><td class='col-ipa'>/pɪk əp/</td><td>取药<div class='word-ex'>💬 I’ll pick up the medicine in an hour.</div></td></tr><tr><td class='col-num'>#55</td><td class='col-word'>drive-through</td><td class='col-ipa'>/draɪv θru/</td><td>得来速<div class='word-ex'>💬 The pharmacy has a drive-through window.</div></td></tr><tr><td class='col-num'>#56</td><td class='col-word'>pharmacy counter</td><td class='col-ipa'>/ˈfɑrməsi ˈkaʊntər/</td><td>药房柜台<div class='word-ex'>💬 Ask at the pharmacy counter for help.</div></td></tr></tbody></table></div></details><details><summary>Day 14 · 第 03 组｜银行 (Bank)（#57–#86 · 30 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#57</td><td class='col-word'>teller</td><td class='col-ipa'>/ˈtɛlər/</td><td>出纳员<div class='word-ex'>💬 The teller helped me deposit a check.</div></td></tr><tr><td class='col-num'>#58</td><td class='col-word'>account</td><td class='col-ipa'>/əˈkaʊnt/</td><td>账户<div class='word-ex'>💬 I’d like to open a new savings account.</div></td></tr><tr><td class='col-num'>#59</td><td class='col-word'>deposit</td><td class='col-ipa'>/dɪˈpɑzət/</td><td>存款<div class='word-ex'>💬 I made a deposit at the counter.</div></td></tr><tr><td class='col-num'>#60</td><td class='col-word'>withdrawal</td><td class='col-ipa'>/wɪθˈdrɔəl/</td><td>取款<div class='word-ex'>💬 I need to make a withdrawal from my checking account.</div></td></tr><tr><td class='col-num'>#61</td><td class='col-word'>balance</td><td class='col-ipa'>/ˈbæləns/</td><td>余额<div class='word-ex'>💬 Can you check my balance for me?</div></td></tr><tr><td class='col-num'>#62</td><td class='col-word'>transfer</td><td class='col-ipa'>/ˈtrænsfər/</td><td>转账<div class='word-ex'>💬 I’d like to transfer some money to my savings.</div></td></tr><tr><td class='col-num'>#63</td><td class='col-word'>loan</td><td class='col-ipa'>/loʊn/</td><td>贷款<div class='word-ex'>💬 They approved my car loan last week.</div></td></tr><tr><td class='col-num'>#64</td><td class='col-word'>interest</td><td class='col-ipa'>/ˈɪntrəst/</td><td>利息<div class='word-ex'>💬 This account earns a low interest rate.</div></td></tr><tr><td class='col-num'>#65</td><td class='col-word'>check</td><td class='col-ipa'>/ʧɛk/</td><td>支票<div class='word-ex'>💬 I wrote a check to pay the rent.</div></td></tr><tr><td class='col-num'>#66</td><td class='col-word'>savings</td><td class='col-ipa'>/ˈseɪvɪŋz/</td><td>储蓄<div class='word-ex'>💬 My savings account has a higher yield.</div></td></tr><tr><td class='col-num'>#67</td><td class='col-word'>credit card</td><td class='col-ipa'>/ˈkrɛdɪt kɑrd/</td><td>信用卡<div class='word-ex'>💬 You can apply for a credit card here.</div></td></tr><tr><td class='col-num'>#68</td><td class='col-word'>statement</td><td class='col-ipa'>/ˈsteɪtmənt/</td><td>对账单<div class='word-ex'>💬 I review my monthly statement carefully.</div></td></tr><tr><td class='col-num'>#69</td><td class='col-word'>PIN</td><td class='col-ipa'>/pɪn/</td><td>个人识别码<div class='word-ex'>💬 Never share your PIN with anyone.</div></td></tr><tr><td class='col-num'>#70</td><td class='col-word'>overdraft</td><td class='col-ipa'>/ˈoʊvərˌdræft/</td><td>透支<div class='word-ex'>💬 The bank charged me an overdraft fee.</div></td></tr><tr><td class='col-num'>#71</td><td class='col-word'>mortgage</td><td class='col-ipa'>/ˈmɔrgɪʤ/</td><td>抵押贷款<div class='word-ex'>💬 We’re applying for a mortgage on the house.</div></td></tr><tr><td class='col-num'>#72</td><td class='col-word'>currency</td><td class='col-ipa'>/ˈkərənsi/</td><td>货币<div class='word-ex'>💬 What currency do you need to exchange?</div></td></tr><tr><td class='col-num'>#73</td><td class='col-word'>exchange rate</td><td class='col-ipa'>/ɪksˈʧeɪnʤ reɪt/</td><td>汇率<div class='word-ex'>💬 The exchange rate is better today.</div></td></tr><tr><td class='col-num'>#74</td><td class='col-word'>vault</td><td class='col-ipa'>/vɔlt/</td><td>金库<div class='word-ex'>💬 The bank keeps cash in a secure vault.</div></td></tr><tr><td class='col-num'>#75</td><td class='col-word'>queue</td><td class='col-ipa'>/kju/</td><td>排队<div class='word-ex'>💬 There was a long queue at the teller window.</div></td></tr><tr><td class='col-num'>#76</td><td class='col-word'>counter</td><td class='col-ipa'>/ˈkaʊntər/</td><td>柜台<div class='word-ex'>💬 Please sign the form at the counter.</div></td></tr><tr><td class='col-num'>#77</td><td class='col-word'>cash</td><td class='col-ipa'>/kæʃ/</td><td>现金<div class='word-ex'>💬 I’d like to withdraw some cash, please.</div></td></tr><tr><td class='col-num'>#78</td><td class='col-word'>checkbook</td><td class='col-ipa'>/ˈʧɛkˌbʊk/</td><td>支票簿<div class='word-ex'>💬 I need to order a new checkbook.</div></td></tr><tr><td class='col-num'>#79</td><td class='col-word'>direct deposit</td><td class='col-ipa'>/dɪˈrɛkt dɪˈpɑzət/</td><td>直接存款<div class='word-ex'>💬 I set up direct deposit for my paycheck.</div></td></tr><tr><td class='col-num'>#80</td><td class='col-word'>branch</td><td class='col-ipa'>/brænʧ/</td><td>分行<div class='word-ex'>💬 Is there a branch near the campus?</div></td></tr><tr><td class='col-num'>#81</td><td class='col-word'>open an account</td><td class='col-ipa'>/ˈoʊpən ən əˈkaʊnt/</td><td>开账户<div class='word-ex'>💬 I’d like to open an account at this branch.</div></td></tr><tr><td class='col-num'>#82</td><td class='col-word'>close an account</td><td class='col-ipa'>/kloʊz ən əˈkaʊnt/</td><td>销户<div class='word-ex'>💬 I need to close an account I no longer use.</div></td></tr><tr><td class='col-num'>#83</td><td class='col-word'>deposit slip</td><td class='col-ipa'>/dɪˈpɑzət slɪp/</td><td>存款单<div class='word-ex'>💬 Fill out a deposit slip before approaching the teller.</div></td></tr><tr><td class='col-num'>#84</td><td class='col-word'>safe deposit box</td><td class='col-ipa'>/seɪf dɪˈpɑzət bɑks/</td><td>保险箱<div class='word-ex'>💬 We keep important documents in a safe deposit box.</div></td></tr><tr><td class='col-num'>#85</td><td class='col-word'>security camera</td><td class='col-ipa'>/sɪˈkjʊrəti ˈkæmərə/</td><td>监控摄像头<div class='word-ex'>💬 A security camera records all transactions.</div></td></tr><tr><td class='col-num'>#86</td><td class='col-word'>customer service</td><td class='col-ipa'>/ˈkəstəmər ˈsərvɪs/</td><td>客户服务<div class='word-ex'>💬 Customer service is on your left.</div></td></tr></tbody></table></div></details><details><summary>Day 14 · 第 04 组｜自动取款机 (Banking ATM) / 邮局 (Post Office)（#87–#136 · 50 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#87</td><td class='col-word'>ATM</td><td class='col-ipa'>/ˌeɪ tiːˈem/</td><td>自动取款机<div class='word-ex'>💬 There’s an ATM outside the bank.</div></td></tr><tr><td class='col-num'>#88</td><td class='col-word'>envelope</td><td class='col-ipa'>/ˈɛnvəˌloʊp/</td><td>信封<div class='word-ex'>💬 No envelope is needed for this deposit.</div></td></tr><tr><td class='col-num'>#89</td><td class='col-word'>receipt</td><td class='col-ipa'>/rɪˈsit/</td><td>收据<div class='word-ex'>💬 Do you want a printed receipt?</div></td></tr><tr><td class='col-num'>#90</td><td class='col-word'>on-screen</td><td class='col-ipa'>/ɔn skrin/</td><td>屏幕上的<div class='word-ex'>💬 Follow the on-screen instructions.</div></td></tr><tr><td class='col-num'>#91</td><td class='col-word'>enter PIN</td><td class='col-ipa'>/ˈɛntər pɪn/</td><td>输入密码<div class='word-ex'>💬 Enter PIN to continue.</div></td></tr><tr><td class='col-num'>#92</td><td class='col-word'>swipe card</td><td class='col-ipa'>/swaɪp kɑrd/</td><td>刷卡<div class='word-ex'>💬 Swipe card and then enter your PIN.</div></td></tr><tr><td class='col-num'>#93</td><td class='col-word'>insert card</td><td class='col-ipa'>/ɪnˈsɜrt kɑrd/</td><td>插卡<div class='word-ex'>💬 Insert card into the slot.</div></td></tr><tr><td class='col-num'>#94</td><td class='col-word'>cash slot</td><td class='col-ipa'>/kæʃ slɑt/</td><td>出钞口<div class='word-ex'>💬 Take your cash from the cash slot.</div></td></tr><tr><td class='col-num'>#95</td><td class='col-word'>keypad</td><td class='col-ipa'>/ˈkiˌpæd/</td><td>键盘<div class='word-ex'>💬 Use the keypad to enter your amount.</div></td></tr><tr><td class='col-num'>#96</td><td class='col-word'>touch screen</td><td class='col-ipa'>/təʧ skrin/</td><td>触摸屏<div class='word-ex'>💬 The touch screen is very responsive.</div></td></tr><tr><td class='col-num'>#97</td><td class='col-word'>fee</td><td class='col-ipa'>/fi/</td><td>手续费<div class='word-ex'>💬 This ATM charges a two-dollar fee.</div></td></tr><tr><td class='col-num'>#98</td><td class='col-word'>transaction</td><td class='col-ipa'>/trænˈzækʃən/</td><td>交易<div class='word-ex'>💬 Please wait while your transaction is processed.</div></td></tr><tr><td class='col-num'>#99</td><td class='col-word'>checking</td><td class='col-ipa'>/ˈʧɛkɪŋ/</td><td>支票账户<div class='word-ex'>💬 I’m withdrawing from my checking account.</div></td></tr><tr><td class='col-num'>#100</td><td class='col-word'>daily limit</td><td class='col-ipa'>/ˈdeɪli ˈlɪmət/</td><td>每日限额<div class='word-ex'>💬 My daily limit has been reached.</div></td></tr><tr><td class='col-num'>#101</td><td class='col-word'>take cash</td><td class='col-ipa'>/teɪk kæʃ/</td><td>取现金<div class='word-ex'>💬 Remember to take cash and your card.</div></td></tr><tr><td class='col-num'>#102</td><td class='col-word'>remove card</td><td class='col-ipa'>/rɪˈmuv kɑrd/</td><td>拔卡<div class='word-ex'>💬 Remove card when prompted.</div></td></tr><tr><td class='col-num'>#103</td><td class='col-word'><strong class='prep'>out</strong> <strong class='prep'>of</strong> service</td><td class='col-ipa'>/aʊt əv ˈsərvɪs/</td><td>暂停服务<div class='word-ex'>💬 Sorry, this ATM is out of service.</div></td></tr><tr><td class='col-num'>#104</td><td class='col-word'>money</td><td class='col-ipa'>/ˈməni/</td><td>钱<div class='word-ex'>💬 Don’t count your money at the machine.</div></td></tr><tr><td class='col-num'>#105</td><td class='col-word'>location</td><td class='col-ipa'>/loʊˈkeɪʃən/</td><td>位置<div class='word-ex'>💬 Can I find an ATM at this location?</div></td></tr><tr><td class='col-num'>#106</td><td class='col-word'>bank</td><td class='col-ipa'>/bæŋk/</td><td>银行<div class='word-ex'>💬 This is a bank-owned ATM.</div></td></tr><tr><td class='col-num'>#107</td><td class='col-word'>touch-free</td><td class='col-ipa'>/təʧ fri/</td><td>无接触<div class='word-ex'>💬 This ATM has a touch-free option.</div></td></tr><tr><td class='col-num'>#108</td><td class='col-word'>stamp</td><td class='col-ipa'>/stæmp/</td><td>邮票<div class='word-ex'>💬 I need to buy a stamp for this letter.</div></td></tr><tr><td class='col-num'>#109</td><td class='col-word'>package</td><td class='col-ipa'>/ˈpækɪʤ/</td><td>包裹<div class='word-ex'>💬 I’d like to mail this package to another city.</div></td></tr><tr><td class='col-num'>#110</td><td class='col-word'>parcel</td><td class='col-ipa'>/ˈpɑrsəl/</td><td>包裹<div class='word-ex'>💬 Please weigh this parcel for me.</div></td></tr><tr><td class='col-num'>#111</td><td class='col-word'>postmark</td><td class='col-ipa'>/ˈpoʊstˌmɑrk/</td><td>邮戳<div class='word-ex'>💬 The postmark shows it was sent yesterday.</div></td></tr><tr><td class='col-num'>#112</td><td class='col-word'>mailbox</td><td class='col-ipa'>/ˈmeɪlˌbɑks/</td><td>邮筒<div class='word-ex'>💬 I dropped the letters into the mailbox.</div></td></tr><tr><td class='col-num'>#113</td><td class='col-word'>post office box</td><td class='col-ipa'>/poʊst ˈɔfəs bɑks/</td><td>邮政信箱<div class='word-ex'>💬 My company rents a post office box here.</div></td></tr><tr><td class='col-num'>#114</td><td class='col-word'>courier</td><td class='col-ipa'>/ˈkəriər/</td><td>快递员<div class='word-ex'>💬 The courier delivered the documents this morning.</div></td></tr><tr><td class='col-num'>#115</td><td class='col-word'>registered mail</td><td class='col-ipa'>/ˈrɛʤɪstərd meɪl/</td><td>挂号信<div class='word-ex'>💬 Send it by registered mail to ensure it arrives safely.</div></td></tr><tr><td class='col-num'>#116</td><td class='col-word'>express mail</td><td class='col-ipa'>/ɪkˈsprɛs meɪl/</td><td>特快专递<div class='word-ex'>💬 Express mail will get it there overnight.</div></td></tr><tr><td class='col-num'>#117</td><td class='col-word'>airmail</td><td class='col-ipa'>/ˈɛrˌmeɪl/</td><td>航空邮件<div class='word-ex'>💬 Airmail is faster but costs more.</div></td></tr><tr><td class='col-num'>#118</td><td class='col-word'>surface mail</td><td class='col-ipa'>/ˈsərfəs meɪl/</td><td>平邮<div class='word-ex'>💬 Surface mail takes longer by sea.</div></td></tr><tr><td class='col-num'>#119</td><td class='col-word'>zip code</td><td class='col-ipa'>/zɪp koʊd/</td><td>邮政编码<div class='word-ex'>💬 What’s the zip code for this area?</div></td></tr><tr><td class='col-num'>#120</td><td class='col-word'>address</td><td class='col-ipa'>/ˈædˌrɛs/</td><td>地址<div class='word-ex'>💬 Write the return address on the back.</div></td></tr><tr><td class='col-num'>#121</td><td class='col-word'>return address</td><td class='col-ipa'>/rɪˈtərn ˈædˌrɛs/</td><td>回信地址<div class='word-ex'>💬 Don’t forget to add a return address.</div></td></tr><tr><td class='col-num'>#122</td><td class='col-word'>postal clerk</td><td class='col-ipa'>/ˈpoʊstəl klərk/</td><td>邮局职员<div class='word-ex'>💬 The postal clerk weighed my package.</div></td></tr><tr><td class='col-num'>#123</td><td class='col-word'>scale</td><td class='col-ipa'>/skeɪl/</td><td>秤<div class='word-ex'>💬 Put your letter on the scale.</div></td></tr><tr><td class='col-num'>#124</td><td class='col-word'>priority mail</td><td class='col-ipa'>/praɪˈɔrəti meɪl/</td><td>优先邮件<div class='word-ex'>💬 Priority mail includes tracking.</div></td></tr><tr><td class='col-num'>#125</td><td class='col-word'>tracking number</td><td class='col-ipa'>/ˈtrækɪŋ ˈnəmbər/</td><td>追踪号码<div class='word-ex'>💬 I have a tracking number for my package.</div></td></tr><tr><td class='col-num'>#126</td><td class='col-word'>delivery</td><td class='col-ipa'>/dɪˈlɪvəri/</td><td>递送<div class='word-ex'>💬 Delivery usually takes two days.</div></td></tr><tr><td class='col-num'>#127</td><td class='col-word'>pickup</td><td class='col-ipa'>/ˈpɪkˌəp/</td><td>领取<div class='word-ex'>💬 I’ll schedule a pickup for the package.</div></td></tr><tr><td class='col-num'>#128</td><td class='col-word'>customs form</td><td class='col-ipa'>/ˈkəstəmz fɔrm/</td><td>海关申报表<div class='word-ex'>💬 You need a customs form for international mail.</div></td></tr><tr><td class='col-num'>#129</td><td class='col-word'>shipping</td><td class='col-ipa'>/ˈʃɪpɪŋ/</td><td>运送<div class='word-ex'>💬 Shipping costs depend on weight.</div></td></tr><tr><td class='col-num'>#130</td><td class='col-word'>mail carrier</td><td class='col-ipa'>/meɪl ˈkɛriər/</td><td>邮递员<div class='word-ex'>💬 Our mail carrier comes around noon.</div></td></tr><tr><td class='col-num'>#131</td><td class='col-word'>letter</td><td class='col-ipa'>/ˈlɛtər/</td><td>信<div class='word-ex'>💬 I’m sending a letter to my family.</div></td></tr><tr><td class='col-num'>#132</td><td class='col-word'>postcard</td><td class='col-ipa'>/ˈpoʊstˌkɑrd/</td><td>明信片<div class='word-ex'>💬 I bought a postcard from the gift shop.</div></td></tr><tr><td class='col-num'>#133</td><td class='col-word'>money order</td><td class='col-ipa'>/ˈməni ˈɔrdər/</td><td>汇票<div class='word-ex'>💬 You can purchase a money order at the counter.</div></td></tr><tr><td class='col-num'>#134</td><td class='col-word'>postage</td><td class='col-ipa'>/ˈpoʊstɪʤ/</td><td>邮资<div class='word-ex'>💬 How much postage do I need?</div></td></tr><tr><td class='col-num'>#135</td><td class='col-word'>sorting center</td><td class='col-ipa'>/ˈsɔrtɪŋ ˈsɛntər/</td><td>分拣中心<div class='word-ex'>💬 The package is at the sorting center now.</div></td></tr><tr><td class='col-num'>#136</td><td class='col-word'>forward</td><td class='col-ipa'>/ˈfɔrwərd/</td><td>转发<div class='word-ex'>💬 I asked them to forward my mail to the new address.</div></td></tr></tbody></table></div></details><details><summary>Day 14 · 第 05 组｜洗衣店 (Laundry)（#137–#166 · 30 词）</summary><div class='details-body flush'><table><thead><tr><th>#</th><th>英文表达</th><th>美式音标</th><th>中文</th></tr></thead><tbody><tr><td class='col-num'>#137</td><td class='col-word'>washing machine</td><td class='col-ipa'>/ˈwɑʃɪŋ məˈʃin/</td><td>洗衣机<div class='word-ex'>💬 All washing machines are in use.</div></td></tr><tr><td class='col-num'>#138</td><td class='col-word'>dryer</td><td class='col-ipa'>/draɪər/</td><td>烘干机<div class='word-ex'>💬 Put your clothes in the dryer next.</div></td></tr><tr><td class='col-num'>#139</td><td class='col-word'>detergent</td><td class='col-ipa'>/dɪˈtərʤənt/</td><td>洗衣剂<div class='word-ex'>💬 I forgot to buy detergent.</div></td></tr><tr><td class='col-num'>#140</td><td class='col-word'>fabric softener</td><td class='col-ipa'>/ˈfæbrɪk ˈsɔfənər/</td><td>柔顺剂<div class='word-ex'>💬 This fabric softener smells great.</div></td></tr><tr><td class='col-num'>#141</td><td class='col-word'>bleach</td><td class='col-ipa'>/bliʧ/</td><td>漂白剂<div class='word-ex'>💬 Use bleach only on white items.</div></td></tr><tr><td class='col-num'>#142</td><td class='col-word'>stain remover</td><td class='col-ipa'>/steɪn rɪˈmuvər/</td><td>去渍剂<div class='word-ex'>💬 Spray some stain remover on the collar.</div></td></tr><tr><td class='col-num'>#143</td><td class='col-word'>laundry basket</td><td class='col-ipa'>/ˈlɔndri ˈbæskət/</td><td>洗衣篮<div class='word-ex'>💬 My laundry basket is overflowing.</div></td></tr><tr><td class='col-num'>#144</td><td class='col-word'>hamper</td><td class='col-ipa'>/ˈhæmpər/</td><td>脏衣篓<div class='word-ex'>💬 Throw your dirty clothes in the hamper.</div></td></tr><tr><td class='col-num'>#145</td><td class='col-word'>load</td><td class='col-ipa'>/loʊd/</td><td>一缸衣服<div class='word-ex'>💬 I’m doing a load of towels.</div></td></tr><tr><td class='col-num'>#146</td><td class='col-word'>cycle</td><td class='col-ipa'>/ˈsaɪkəl/</td><td>洗衣周期<div class='word-ex'>💬 The gentle cycle is for delicate items.</div></td></tr><tr><td class='col-num'>#147</td><td class='col-word'>cold water</td><td class='col-ipa'>/koʊld ˈwɔtər/</td><td>冷水<div class='word-ex'>💬 Wash dark colors in cold water.</div></td></tr><tr><td class='col-num'>#148</td><td class='col-word'>hot water</td><td class='col-ipa'>/hɑt ˈwɔtər/</td><td>热水<div class='word-ex'>💬 Hot water is better for whites.</div></td></tr><tr><td class='col-num'>#149</td><td class='col-word'>dry clean</td><td class='col-ipa'>/draɪ klin/</td><td>干洗<div class='word-ex'>💬 This jacket is dry clean only.</div></td></tr><tr><td class='col-num'>#150</td><td class='col-word'>fold</td><td class='col-ipa'>/foʊld/</td><td>折叠<div class='word-ex'>💬 I’ll fold the laundry at home.</div></td></tr><tr><td class='col-num'>#151</td><td class='col-word'>hang</td><td class='col-ipa'>/hæŋ/</td><td>悬挂<div class='word-ex'>💬 Hang the shirts while they’re still warm.</div></td></tr><tr><td class='col-num'>#152</td><td class='col-word'>iron</td><td class='col-ipa'>/aɪərn/</td><td>熨斗<div class='word-ex'>💬 I need to iron this dress shirt.</div></td></tr><tr><td class='col-num'>#153</td><td class='col-word'>ironing board</td><td class='col-ipa'>/ˈaɪərnɪŋ bɔrd/</td><td>烫衣板<div class='word-ex'>💬 The ironing board is in the closet.</div></td></tr><tr><td class='col-num'>#154</td><td class='col-word'>lint</td><td class='col-ipa'>/lɪnt/</td><td>线絮<div class='word-ex'>💬 Clean the lint filter before you start.</div></td></tr><tr><td class='col-num'>#155</td><td class='col-word'>coin-operated</td><td class='col-ipa'>/kɔɪn ˈɑpəˌreɪtɪd/</td><td>投币式<div class='word-ex'>💬 This laundromat has coin-operated machines.</div></td></tr><tr><td class='col-num'>#156</td><td class='col-word'>coin</td><td class='col-ipa'>/kɔɪn/</td><td>硬币<div class='word-ex'>💬 I need quarters for the coin slot.</div></td></tr><tr><td class='col-num'>#157</td><td class='col-word'>change machine</td><td class='col-ipa'>/ʧeɪnʤ məˈʃin/</td><td>换钱机<div class='word-ex'>💬 The change machine is out of order.</div></td></tr><tr><td class='col-num'>#158</td><td class='col-word'>dry cleaning</td><td class='col-ipa'>/draɪ ˈklinɪŋ/</td><td>干洗(名词)<div class='word-ex'>💬 Pick up your dry cleaning by five.</div></td></tr><tr><td class='col-num'>#159</td><td class='col-word'>laundry bag</td><td class='col-ipa'>/ˈlɔndri bæg/</td><td>洗衣袋<div class='word-ex'>💬 I put the socks in a mesh laundry bag.</div></td></tr><tr><td class='col-num'>#160</td><td class='col-word'>pre-treat</td><td class='col-ipa'>/pri trit/</td><td>预处理<div class='word-ex'>💬 Pre-treat stains before washing.</div></td></tr><tr><td class='col-num'>#161</td><td class='col-word'>rinse</td><td class='col-ipa'>/rɪns/</td><td>漂洗<div class='word-ex'>💬 Select an extra rinse cycle.</div></td></tr><tr><td class='col-num'>#162</td><td class='col-word'>spin</td><td class='col-ipa'>/spɪn/</td><td>脱水<div class='word-ex'>💬 The spin cycle is very loud.</div></td></tr><tr><td class='col-num'>#163</td><td class='col-word'>delicates</td><td class='col-ipa'>/ˈdelɪkəts/</td><td>精细衣物<div class='word-ex'>💬 Wash delicates on a gentle cycle.</div></td></tr><tr><td class='col-num'>#164</td><td class='col-word'>permanent press</td><td class='col-ipa'>/ˈpɜrmənənt prɛs/</td><td>免烫<div class='word-ex'>💬 Use permanent press for mixed fabrics.</div></td></tr><tr><td class='col-num'>#165</td><td class='col-word'>air dry</td><td class='col-ipa'>/ɛr draɪ/</td><td>晾干<div class='word-ex'>💬 Let the sweater air dry.</div></td></tr><tr><td class='col-num'>#166</td><td class='col-word'>lost and found</td><td class='col-ipa'>/lɔst ənd faʊnd/</td><td>失物招领<div class='word-ex'>💬 A sock was in the lost and found.</div></td></tr></tbody></table></div></details>
+      </section>
+    </div>
+
+    <!-- ==================== 写作 ==================== -->
+    <div class="panel" id="panel-writing">
+      <div class="panel-banner" style="--banner-accent:var(--writing)">
+        <span class="panel-banner-title"><span class="dot dot-writing"></span>二、写作作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">今日任务</span><span class="stat-v">专项复习写作拼句错题库（02-写作拼句错题）</span></div>
+        <div class="stat"><span class="stat-k">本次复测</span><span class="stat-v accent-writing">12 组活跃错题重排定级</span></div>
+        <div class="stat"><span class="stat-k">流转结果</span><span class="stat-v">7 组升 🟡 · 4 组降 🔴 · 1 组留 🔥</span></div>
+        <div class="stat"><span class="stat-k">下次复查</span><span class="stat-v">🔥 12-26 / 🟡🔴 2027-01-04</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-writing">一、写作拼句错题库三态流转总表（2026-12-21 复测更新）</h2>
+        <div class="info-banner">
+          今日按备考错题清库机制集中重排 <code>02-写作拼句错题</code>：共 <strong>7 组</strong>盲排通过升入 🟡 隔周验证池（排期 <code>2027-01-04</code>）；<strong>4 组</strong>高频核心病灶（<code>wh-</code> 从句 <code>be</code> 置尾、固定搭配串位）从 🔥 降级为 🔴 继续巩固；仅剩 <strong>1 组</strong>顽固老坑（<code>BS-11</code>）保持 🔥，定于 <code>12-26</code> 周六摸底日复测。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:76px;">编号</th>
+                <th>错题来源与核心病灶</th>
+                <th style="width:94px;">最新状态</th>
+                <th style="width:106px;">下次复查</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BS-01 / 02</strong></td>
+                <td><code>wh-</code> 宾语/补语从句遇“名词主语 + be”，<code>be</code> 置尾（12-05 Q3 / 12-11 Q8）</td>
+                <td><span class="pill pill-err">🔴 待巩固</span></td>
+                <td>2027-01-04</td>
+              </tr>
+              <tr>
+                <td><strong>BS-03 / 04</strong></td>
+                <td>固定搭配 <code>in stock</code> 与双搭配串位（<code>get stuck in traffic</code> / <code>tied up in</code>）</td>
+                <td><span class="pill pill-err">🔴 待巩固</span></td>
+                <td>2027-01-04</td>
+              </tr>
+              <tr>
+                <td><strong>BS-05 ~ 10</strong></td>
+                <td>名词定语（<code>work deadline / morning session</code>）、漏短词 <code>my / in</code>、干扰词 <code>we / none</code>、形容词前置</td>
+                <td><span class="pill pill-ok">🟡 隔周验证</span></td>
+                <td>2027-01-04</td>
+              </tr>
+              <tr>
+                <td><strong>BS-14</strong></td>
+                <td>W03 单复数锁死 &amp; 语境切换（Mock 1 Q4 / Q6 &amp; Set 2 Q10）</td>
+                <td><span class="pill pill-ok">🟡 隔周验证</span></td>
+                <td>2027-01-04</td>
+              </tr>
+              <tr>
+                <td><strong>🔥 BS-11</strong></td>
+                <td>12-05 Set 2 Q1（伪高频语块 <code>have any spare time to help out</code>）&amp; Q8（<code>one of + 复数</code>）</td>
+                <td><span class="pill pill-warn">🔥 最高优先</span></td>
+                <td>2026-12-26</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-writing">二、重点复盘错句与锚点秒杀清单</h2>
+
+        <div class="q-card is-warn">
+          <div class="q-head">
+            <div class="q-prompt">🔥 [BS-11] 12-05 Set 2 Q1 &amp; Q8（保留 🔥 · 12-26 周六再测）</div>
+            <span class="pill pill-warn">顽固老坑</span>
+          </div>
+          <div class="q-ans"><span class="ans-label">Q1 正解：</span><strong class="ans-right">I don't have any spare time to help out.</strong></div>
+          <div class="q-ans"><span class="ans-label">Q8 正解：</span><strong class="ans-right">The band that performed is one of my favorites.</strong></div>
+          <div class="q-note">防坑铁律：① 别被太熟的 <code>don't have to</code> 吸走，先给名词块 <code>any spare time</code> 找动词宿主 <code>have</code>；② 结尾复数 <code>my favorites</code> 锁死 <code>one of + 复数</code>，绝不能写 <code>one of the band</code>。</div>
+        </div>
+
+        <div class="q-card is-err">
+          <div class="q-head">
+            <div class="q-prompt">[BS-01 / 02] wh- 从句陈述语序（be 动词置尾 · 下次复查 2027-01-04）</div>
+            <span class="pill pill-err">🔴 继续巩固</span>
+          </div>
+          <div class="q-ans"><span class="ans-label">BS-01：</span><strong class="ans-right">I am uncertain about who the keynote speakers will be.</strong></div>
+          <div class="q-ans"><span class="ans-label">BS-02：</span><strong class="ans-right">I'm not sure who the author is.</strong>（原错：<code>who is the author</code>）</div>
+          <div class="q-note">秒杀铁律：<code>wh-</code> 从句中只要同时出现“独立名词短语 + 系动词（<code>is / was / will be</code>）”，系动词一律放最后；<code>sure / certain</code> 接 <code>wh-</code> 从句时 <code>about</code> 常省。</div>
+        </div>
+
+        <div class="q-card is-err">
+          <div class="q-head">
+            <div class="q-prompt">[BS-03 / 04] 固定搭配与双积木防串位（下次复查 2027-01-04）</div>
+            <span class="pill pill-err">🔴 继续巩固</span>
+          </div>
+          <div class="q-ans"><span class="ans-label">BS-03：</span><strong class="ans-right">The bookstore I stopped by had the novel in stock.</strong>（非 <code>on stock</code>）</div>
+          <div class="q-ans"><span class="ans-label">BS-04a：</span><strong class="ans-right">I got stuck in traffic on the way to school.</strong></div>
+          <div class="q-ans"><span class="ans-label">BS-04b：</span><strong class="ans-right">I've been tied up in back-to-back classes.</strong></div>
+          <div class="q-note">秒杀铁律：先把固定搭配各自捆死（<code>get stuck in traffic</code> + <code>on the way to</code>；<code>be tied up in</code> + <code>back-to-back classes</code>），严禁把定语或介词插进搭配内部。</div>
+        </div>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">[BS-05 ~ 10 &amp; BS-14] 7 组盲排通过升入 🟡 隔周验证池</div>
+            <span class="pill pill-ok">🟡 已过关 · 01-04 复查</span>
+          </div>
+          <div class="q-note" style="margin-top:4px;">
+            <ul class="mini-list" style="margin:0;">
+              <li><strong>BS-05</strong>：<code>I had an urgent work deadline to meet.</code> / <code>The morning session that I'm attending begins at 10 a.m.</code></li>
+              <li><strong>BS-06 / 07</strong>：<code>I was caught up in my biology class.</code> / <code>He wanted to know what topics were covered in our discussion.</code></li>
+              <li><strong>BS-08 / 09 / 10</strong>：<code>He doesn't know when it is supposed to begin.</code> / <code>The one that focuses on renewable energy.</code> / <code>I'm sorry, but I do not have time to attend.</code></li>
+              <li><strong>BS-14</strong>：<code>I made my purchase in a popular store that sells the latest designs.</code> / <code>The one I bought has the best performance reviews.</code> / <code>The articles that I quoted are on a website.</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 听力 ==================== -->
+    <div class="panel" id="panel-listening">
+      <div class="panel-banner" style="--banner-accent:var(--listening)">
+        <span class="panel-banner-title"><span class="dot dot-listening"></span>三、听力作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">Academic Talk 复听</span><span class="stat-v accent-listening">复习 12-13 Consumerism（4/4 步）</span></div>
+        <div class="stat"><span class="stat-k">复测表现</span><span class="stat-v">零卡点通关（首听卡壳 extra shoes）</span></div>
+        <div class="stat"><span class="stat-k">原声 / 跟读时长</span><span class="stat-v">00:32 / 00:36</span></div>
+        <div class="stat"><span class="stat-k">进度说明</span><span class="stat-v">12-21~22 旧讲座回炉第 1 篇</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-listening">Academic Talk 精听复测：Consumerism（复习 12-13）</h2>
+        <div class="ok-banner">
+          <strong>回炉复测通关：</strong>12-13 首次精听本篇时 <code>like extra shoes</code> 连听 3 遍才反应过来；本次时隔 8 天盲听复测，主旨抓取准确、英文逻辑框架较首轮明显更完整，且第三遍<strong>无任何听不出来的句子</strong>，并重新录制完整全文跟读（<code>00:36</code>）。
+        </div>
+
+        <div class="card">
+          <div class="step-label">原声材料（00:32）</div>
+          <audio id="audio-orig" controls preload="none" src="assets/audio-01-9e002529ee.mp3"></audio>
+          <div class="speed-group" data-target="audio-orig">
+            <span>倍速</span>
+            <button type="button" class="speed-btn" data-rate="0.8">0.8x</button>
+            <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
+            <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+            <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+          </div>
+          <details open data-js-collapse="true" style="margin-top:12px;margin-bottom:0;">
+            <summary>讲座原文 · Consumerism（复习 12-13）</summary>
+            <div class="details-body" style="font-size:14px;line-height:1.8;color:#1f2937;">
+              <p style="margin:0;">Consumerism is when people buy a lot of things. We buy things we need, like food, clothes, and furniture. But sometimes we buy things we don't need, like <mark>extra shoes</mark> or a new phone. Shops and advertisements try to make people buy more. They show us new products and say, 'You need this!' Some people enjoy shopping, but spending too much money can be bad. Buying only what you really need is a good way to save money. It's also better for the environment because we throw away less.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第一遍 · 标主旨</div>
+          <div class="step-text">消费主义诱导我们买不需要的东西，浪费钱而且影响环境。</div>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第二遍 · 写框架</div>
+          <ul class="tree">
+            <li>
+              <span class="tree-tag">begin · definition</span> consumerism is when you buy many things.
+              <ul>
+                <li>
+                  <span class="tree-tag">needs</span> people buy things they really need
+                  <ul>
+                    <li><span class="tree-tag">example</span> like food, clothes and furniture</li>
+                  </ul>
+                </li>
+                <li>
+                  <span class="tree-tag">wants</span> but sometimes people buy things they don't need
+                  <ul>
+                    <li><span class="tree-tag">example</span> like extra shoes and smart phones</li>
+                    <li><span class="tree-tag">why</span> shops and advertisers tell people they should buy their products</li>
+                    <li>
+                      <span class="tree-tag">drawback</span> buy more things that aren't needed is bad.
+                      <ul>
+                        <li><span class="tree-tag">money</span> It's not good to save money.</li>
+                        <li><span class="tree-tag">environment</span> influence environment — more trash to throw away</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第三遍 · 听不出来的句子</div>
+          <div class="step-text">
+            <span class="pill pill-ok" style="margin-right:8px;">零卡点通关</span> 无（对比 12-13 首次卡壳词 <code>extra shoes</code>，本次复听全部一次听清）。
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="step-label">第四遍 · 全文跟读（00:36 · 最新复录）</div>
+          <audio id="audio-rec" controls preload="none" src="assets/audio-02-51aa606476.mp3"></audio>
+          <div class="speed-group" data-target="audio-rec">
+            <span>倍速</span>
+            <button type="button" class="speed-btn" data-rate="0.8">0.8x</button>
+            <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
+            <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+            <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 阅读 ==================== -->
+    <div class="panel" id="panel-reading">
+      <div class="panel-banner" style="--banner-accent:var(--reading)">
+        <span class="panel-banner-title"><span class="dot dot-reading"></span>四、阅读作业</span>
+        <a class="panel-top-link" href="#top">返回顶部 ↑</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-k">今日任务</span><span class="stat-v">专项复习阅读错题库（01-阅读错题）</span></div>
+        <div class="stat"><span class="stat-k">复测规模</span><span class="stat-v accent-reading">17 组错题全量过筛</span></div>
+        <div class="stat"><span class="stat-k">清库成果</span><span class="stat-v">2 组 ✅ 毕业 · 10 组升 🟡</span></div>
+        <div class="stat"><span class="stat-k">留档攻坚</span><span class="stat-v">5 组 C-Test 锁 🔥（12-26 再测）</span></div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">一、阅读错题库三态流转总表（2026-12-21 清库更新）</h2>
+        <div class="ok-banner">
+          <strong>清库进展显著：</strong>今日集中复测学术阅读、生活阅读与单词填空三大模块历史错题——学术插入题（<code>AR-01 / AR-02</code>）与全部生活阅读陷阱（<code>LR-01 ~ LR-05</code>）均已过关晋级 🟡 隔周验证池（排期 <code>2027-01-04</code>）；2 组老题（<code>AR-04 / LR-06</code>）正式 ✅ 毕业归档；5 组高难度学术 C-Test 错空（<code>CT-01 / 04 / 05 / 06 / 07</code>）继续保留 🔥 最高优先级，锁定 <code>12-26</code> 周六摸底日集中攻坚。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:92px;">模块</th>
+                <th>复测条目与核心考点</th>
+                <th style="width:94px;">最新状态</th>
+                <th style="width:106px;">下次复查</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>学术阅读</strong></td>
+                <td><code>AR-01</code> 冰川消退 Q5 插入题 · <code>AR-02</code> Urban Green Spaces Q5 插入题 · <code>AR-03</code> 冰川细节 2 题</td>
+                <td><span class="pill pill-ok">🟡 隔周验证</span></td>
+                <td>2027-01-04</td>
+              </tr>
+              <tr>
+                <td><strong>学术阅读</strong></td>
+                <td><code>AR-04</code> 11-13 REM 睡眠细节定位错位</td>
+                <td><span class="pill pill-ok">✅ 已毕业</span></td>
+                <td>N/A</td>
+              </tr>
+              <tr>
+                <td><strong>生活阅读</strong></td>
+                <td><code>LR-01</code> Annual Maintenance · <code>LR-02</code> Parking Lot Q11 · <code>LR-03</code> 会议变更 Q1&amp;2 · <code>LR-04</code> 软件缺少功能 · <code>LR-05</code> 12-04/05 3 题</td>
+                <td><span class="pill pill-ok">🟡 隔周验证</span></td>
+                <td>2027-01-04</td>
+              </tr>
+              <tr>
+                <td><strong>生活阅读</strong></td>
+                <td><code>LR-06</code> 11-11~18 早期生活阅读 5 处汇总</td>
+                <td><span class="pill pill-ok">✅ 已毕业</span></td>
+                <td>N/A</td>
+              </tr>
+              <tr>
+                <td><strong>单词填空</strong></td>
+                <td><code>CT-02</code> 12-14 冰川形成非谓语/分词 · <code>CT-03</code> 12-14 Study.com B2 错空合集</td>
+                <td><span class="pill pill-ok">🟡 隔周验证</span></td>
+                <td>2027-01-04</td>
+              </tr>
+              <tr>
+                <td><strong>单词填空</strong></td>
+                <td>🔥 <code>CT-01</code> 印度历史 · <code>CT-04</code> 保护生态学 · <code>CT-05</code> C1 错空 · <code>CT-06</code> C2 错空 · <code>CT-07</code> W03 欠账</td>
+                <td><span class="pill pill-warn">🔥 最高优先</span></td>
+                <td>2026-12-26</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">二、今日过关升 🟡 核心铁律复核（学术插入 + 生活阅读）</h2>
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">学术阅读 · 句子插入三把锁（AR-01 / AR-02 双双升 🟡）</div>
+            <span class="pill pill-ok">01-04 隔周复查</span>
+          </div>
+          <div class="q-note" style="margin-top:4px;">
+            <ul class="mini-list" style="margin:0;">
+              <li><strong>AR-01（冰川消退 Q5 → C）</strong>：插入句讲“完整动态过程（<code>dynamic process</code>）”对平衡的作用，必须放在完整铺陈完过程之后。</li>
+              <li><strong>AR-02（Urban Green Spaces Q5）</strong>：① 句首 <code>This</code> 回指前句核心动作；② 后句 <code>Despite the challenges involved</code> 紧接本句 <code>coordinated efforts</code>；③ 不在总结升华句后倒补细节。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="q-card is-ok">
+          <div class="q-head">
+            <div class="q-prompt">生活阅读 · 5 大高频陷阱全线通关（LR-01 ~ LR-05 升 🟡）</div>
+            <span class="pill pill-ok">01-04 隔周复查</span>
+          </div>
+          <div class="q-note" style="margin-top:4px;">
+            <ul class="mini-list" style="margin:0;">
+              <li><strong>LR-01</strong>：<code>annual maintenance</code> = <code>regular upkeep</code>（例行保养），绝非 <code>renovation</code>（翻修）。</li>
+              <li><strong>LR-02</strong>：<code>accommodating</code>（通融体贴）vs <code>indifferent</code>（冷漠漠不关心，绝非一视同仁）。</li>
+              <li><strong>LR-03</strong>：先圈题干主语（<code>the project</code> 非 <code>the meeting</code>）；读到 <code>Instead of A, ... B</code> 划掉 A，紧盯 <code>outstanding issues</code>（未决问题）。</li>
+              <li><strong>LR-04</strong>：问软件目前缺少什么（<code>lacks</code>），避开从有到优（<code>streamlined</code>），专找从无到有（<code>addition of integrated messaging</code>）。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title bar-reading">三、锁定 12-26 再测的 5 组 🔥 C-Test 高危病灶</h2>
+        <div class="q-card is-warn">
+          <div class="q-head">
+            <div class="q-prompt">🔥 CT-01 / CT-04 / CT-05 / CT-06 / CT-07（学术派生词缀 + 词性单复数）</div>
+            <span class="pill pill-warn">锁定 2026-12-26 复测</span>
+          </div>
+          <div class="q-note" style="margin-top:4px;">
+            <ul class="mini-list" style="margin:0;">
+              <li><strong>CT-01（Mock 5 历史）</strong>：<code>foundational</code> / <code>intellectual</code> / <code>philosophical</code> / <code>belief</code> / <code>profoundly</code> / <code>colonialism</code></li>
+              <li><strong>CT-04（TPO 8 保护生态）</strong>：<code>repercussions</code>（双 s）/ <code>activities</code> / <code>ecologists</code>（复数人称主语）/ <code>elucidate</code> / <code>resilience</code></li>
+              <li><strong>CT-05（Study.com C1）</strong>：<code>returns</code> / <code>characterized</code> / <code>oversight</code> / <code>criticized</code> / <code>overconfidence</code> / <code>impulsive</code> / <code>workshops</code></li>
+              <li><strong>CT-06（TPO 7 &amp; C2）</strong>：<code>Behavioral</code> / <code>rationality</code> / <code>heuristics</code> / <code>deepfakes</code> / <code>safeguards</code> / <code>compounding</code> / <code>substantial</code> / <code>forefront</code></li>
+              <li><strong>CT-07（W03 欠账）</strong>：<code>vast</code>（非动词 <code>vary</code>）/ <code>simultaneously</code> / <code>output</code> / <code>series</code> / <code>initiatives</code> / <code>residues</code> / <code>culinary</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img loading="lazy" id="lightbox-img" src="" alt="预览" />
+</div>
+
+<script>
+  const validTabs = ['overview', 'speaking', 'writing', 'listening', 'reading'];
+  function switchTab(tab, updateHash = true) {
+    if (!validTabs.includes(tab)) tab = 'overview';
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    document.querySelectorAll('.panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'panel-' + tab);
+    });
+    if (updateHash && location.hash !== '#' + tab) {
+      try {
+        history.replaceState(null, '', '#' + tab);
+      } catch (e) {}
+    }
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      switchTab(btn.dataset.tab);
+    });
+  });
+
+  document.querySelectorAll('[data-tab-jump]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      switchTab(el.dataset.tabJump);
+    });
+  });
+
+  document.querySelectorAll('details[data-js-collapse="true"]').forEach(d => {
+    d.removeAttribute('open');
+  });
+
+  function syncFromHash() {
+    const raw = location.hash.replace('#', '').replace(/^panel-/, '');
+    if (validTabs.includes(raw)) switchTab(raw, false);
+  }
+  window.addEventListener('hashchange', syncFromHash);
+  if (location.hash) syncFromHash();
+
+  document.querySelectorAll('.zoomable').forEach(img => {
+    img.addEventListener('click', () => {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  document.querySelectorAll('.speed-group').forEach(group => {
+    const audio = document.getElementById(group.dataset.target);
+    group.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        audio.playbackRate = parseFloat(btn.dataset.rate);
+        group.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  });
+</script>
+</body>
+</html>
